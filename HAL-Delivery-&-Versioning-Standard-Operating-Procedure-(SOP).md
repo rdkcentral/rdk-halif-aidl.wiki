@@ -135,7 +135,7 @@ Once the repo is restructured and the backlog is clear, we present the "New Worl
 | **AV Buffer** | **0.100.0** | Encrypted buffer discussion required with DRM / SVP inputs |
 | **Audio Mixer** | **0.100.0** | Under Review On PR |
 | **Broadcast** | **0.100.1** | Under Review On PR  |
-| **FFV** | 1/6 | **0.100.0** | Under Review On PR |
+| **FFV** | **0.100.0** | Under Review On PR |
 | **Deep Sleep** | **0.100.0** | Feedback Loop review required from current platform experiences |
 | **Plane Control** | **0.100.0** | Re-review required |
 | **Boot** | **0.100.0** | Release Candidate 1, Migrate name to RebootReason |
