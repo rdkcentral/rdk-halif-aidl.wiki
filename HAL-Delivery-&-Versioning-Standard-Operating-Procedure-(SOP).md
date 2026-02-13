@@ -102,7 +102,7 @@ Once the repo is restructured and the backlog is clear, we present the "New Worl
 
 *The following components are locked. SoC vendors are authorized to implement these baselines immediately.*
 
-| HAL Component | Legacy Phase (KILL THis) | **New Version** | Status |
+| HAL Component | Legacy Phase (Kill This) | **New Version** | Status |
 | --- | --- | --- | --- |
 | **Video Decoder** | 5/6 | **0.100.0** | Release Candidate 1, Clear Playback |
 | **Video Sink** | 5/6 | **0.100.0** | Frozen Baseline |
@@ -112,16 +112,15 @@ Once the repo is restructured and the backlog is clear, we present the "New Worl
 | **HDMI CEC** | 4/6 | **0.100.0** | Frozen Baseline |
 | **Device Info** | 4/6 | **0.100.0** | Frozen Baseline |
 | **HDMI Input** | 3/6 | **0.100.0** | Release Candidate 1 |
-| **HDMI Output** | 3/6 | **0.100.0** | Promoted to Green |
-| **Composite Input** | 3/6 | **0.100.0** | Promoted to Green |
-| **Panel** | Emerging | **0.100.0** | Promoted (Multi-View Changes Required) |
-| **Motion** | 3/6 | **0.100.0** | Promoted to Green |
-| **Thermal** | 3/6 | **0.100.0** | Promoted to Green |
+| **HDMI Output** | 3/6 | **0.100.0** | Release Candidate 1 |
+| **Composite Input** | 3/6 | **0.100.0** | Release Candidate 1 |
 
 ## OEM Functions
 
-| **Indicator** | 4/6 | **0.100.0** | Frozen Baseline |
-| **Boot** | 3/6 | **0.100.0** | Promoted to Green |
+| **Indicator** | 4/6 | **0.100.0** | Release Candidate 1 |
+| **Panel** | Emerging | **0.100.0** | Release Candidate 1 (Multi-View Changes Required) |
+| **Motion** | 3/6 | **0.100.0** | Release Candidate 1 |
+| **Thermal** | 3/6 | **0.100.0** | Release Candidate 1|
 
 ---
 
@@ -133,10 +132,21 @@ Once the repo is restructured and the backlog is clear, we present the "New Worl
 | --- | --- | --- | --- | --- |
 | **AV Buffer** | 4/6 | **0.100.0** | Encrypted buffer discussion required with DRM / SVP inputs |
 | **Audio Mixer** | 2/6 | **0.100.0** | Feb 20, 2026 | Under Review |
-| **Broadcast** | New | **0.100.1** | Feb 27, 2026 | Tuner abstraction |
+| **Broadcast** | New | **0.100.1** | Feb 27, 2026 | Frontend abstraction |
 | **FFV** | 1/6 | **0.100.0** | **Mar 06, 2026** | **Review configuration changes** |
 | **Deep Sleep** | 4/6 | **0.100.0** | Feedback Loop from current platform experiences |
-| **Plane Control** | 2/6 | **0.100.0** | Promoted to Green (MW Re-sync Required) |
+| **Plane Control** | 2/6 | **0.100.0** | Re-review required |
+| **Boot** | 3/6 | **0.100.0** | Release Candidate 1, Migrate to RebootReason |
+
+| System Interfaces OEM | Target Era | Status |
+| --- | --- | --- |
+| **Graphics Libraries** | 0.100.x | OpenGLES /Vulcan etc. Standard Linux Feature, Documentation Required|
+| **Bluetooth** | 0.100.x | Standard Linux Feature, Documentation Required |
+| **WPA Supplicant** | 0.100.x | Standard Linux Feature, Documentation Required |
+| **File System** | **0.100.x** | Needs review, and moving |
+| **Abstract File System** | 0.100.x | Standard Linux Feature, Documentation Required, DMCrypt, eCrypFS,  Gathering |
+| **Linux Input** | 0.100.x | Standard Linux Feature, Documentation Required |
+| **Kernel** | 0.100.x | Standard Linux Feature, Strategy Required, Use current kernels |
 
 ---
 
@@ -145,6 +155,7 @@ Once the repo is restructured and the backlog is clear, we present the "New Worl
 | HAL Component | Target Era | Status |
 | --- | --- | --- |
 | **DRM** | 0.100.x | Requirements Gathering |
+| **Crypto** | 0.100.x | HAL Interface Requirements Gathering |
 
 ---
 
