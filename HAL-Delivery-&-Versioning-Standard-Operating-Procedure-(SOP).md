@@ -100,27 +100,29 @@ Once the repo is restructured and the backlog is clear, we present the "New Worl
 
 ### 🟢 GREEN: Production Ready
 
-*The following components are locked. SoC vendors are authorized to implement these baselines immediately.*
+*SoC vendors can behind to implement.*
 
-| HAL Component | Legacy Phase (Kill This) | **New Version** | Status |
-| --- | --- | --- | --- |
-| **Video Decoder** | 5/6 | **0.100.0** | Release Candidate 1, Clear Playback |
-| **Video Sink** | 5/6 | **0.100.0** | Frozen Baseline |
-| **Audio Decoder** | 4/6 | **0.100.0** | Frozen Baseline |
-| **Audio Sink** | 4/6 | **0.100.0** | Release Candidate 1  |
-| **AV Clock** | 4/6 | **0.100.0** | Frozen Baseline |
-| **HDMI CEC** | 4/6 | **0.100.0** | Frozen Baseline |
-| **Device Info** | 4/6 | **0.100.0** | Frozen Baseline |
-| **HDMI Input** | 3/6 | **0.100.0** | Release Candidate 1 |
-| **HDMI Output** | 3/6 | **0.100.0** | Release Candidate 1 |
-| **Composite Input** | 3/6 | **0.100.0** | Release Candidate 1 |
+| HAL Component | **New Version** | Status |
+| --- | --- | --- |
+| **Video Decoder** |**0.100.0** | Release Candidate 1, Clear Playback |
+| **Video Sink** | **0.100.0** | Release Candidate 1, Clear Playback  |
+| **Audio Decoder** | **0.100.0** | Release Candidate 1, Clear Playback  |
+| **Audio Sink** | **0.100.0** | Release Candidate 1, Clear Playback  |
+| **AV Clock** | **0.100.0** | Release Candidate 1  |
+| **HDMI CEC** | **0.100.0** | Release Candidate 1 |
+| **HDMI Input** | *0.100.0** | Release Candidate 1 |
+| **HDMI Output** | **0.100.0** | Release Candidate 1 |
+| **Composite Input** | **0.100.0** | Release Candidate 1 |
 
 ## OEM Functions
 
-| **Indicator** | 4/6 | **0.100.0** | Release Candidate 1 |
-| **Panel** | Emerging | **0.100.0** | Release Candidate 1 (Multi-View Changes Required) |
-| **Motion** | 3/6 | **0.100.0** | Release Candidate 1 |
-| **Thermal** | 3/6 | **0.100.0** | Release Candidate 1|
+| HAL Component | **New Version** | Status |
+| --- | --- | --- |
+| **Indicator** |  **0.100.0** | Release Candidate 1 |
+| **Panel** | **0.100.0** | Release Candidate 1 (Multi-View Changes Required) |
+| **Motion** | **0.100.0** | Release Candidate 1 |
+| **Thermal** | **0.100.0** | Release Candidate 1|
+| **Device Info** | **0.100.0** | Release Candidate 1 |
 
 ---
 
@@ -128,23 +130,24 @@ Once the repo is restructured and the backlog is clear, we present the "New Worl
 
 *Feature complete. Within the **14+5 Day Review Window**. Implementation for early access only.*
 
-| HAL Component | Legacy Phase | **Target Version** | Window Closes | Key Requirement |
-| --- | --- | --- | --- | --- |
-| **AV Buffer** | 4/6 | **0.100.0** | Encrypted buffer discussion required with DRM / SVP inputs |
-| **Audio Mixer** | 2/6 | **0.100.0** | Feb 20, 2026 | Under Review |
-| **Broadcast** | New | **0.100.1** | Feb 27, 2026 | Frontend abstraction |
-| **FFV** | 1/6 | **0.100.0** | **Mar 06, 2026** | **Review configuration changes** |
-| **Deep Sleep** | 4/6 | **0.100.0** | Feedback Loop from current platform experiences |
-| **Plane Control** | 2/6 | **0.100.0** | Re-review required |
-| **Boot** | 3/6 | **0.100.0** | Release Candidate 1, Migrate to RebootReason |
-
-| System Interfaces OEM | Target Era | Status |
+| HAL Component | **Target Version** | Key Requirement |
 | --- | --- | --- |
-| **Graphics Libraries** | 0.100.x | OpenGLES /Vulcan etc. Standard Linux Feature, Documentation Required|
+| **AV Buffer** | **0.100.0** | Encrypted buffer discussion required with DRM / SVP inputs |
+| **Audio Mixer** | **0.100.0** | Under Review On PR |
+| **Broadcast** | **0.100.1** | Under Review On PR  |
+| **FFV** | 1/6 | **0.100.0** | Under Review On PR |
+| **Deep Sleep** | **0.100.0** | Feedback Loop review required from current platform experiences |
+| **Plane Control** | **0.100.0** | Re-review required |
+| **Boot** | **0.100.0** | Release Candidate 1, Migrate name to RebootReason |
+| **Flash** | **0.100.0** | Release Candidate 1, Migrate name to Image |
+
+| OEM System Interfaces | Target Era | Status |
+| --- | --- | --- |
+| **Graphics Libraries** | 0.100.x | Standard Linux Feature, OpenGLES /Vulcan etc.  Documentation Required|
 | **Bluetooth** | 0.100.x | Standard Linux Feature, Documentation Required |
 | **WPA Supplicant** | 0.100.x | Standard Linux Feature, Documentation Required |
-| **File System** | **0.100.x** | Needs review, and moving |
-| **Abstract File System** | 0.100.x | Standard Linux Feature, Documentation Required, DMCrypt, eCrypFS,  Gathering |
+| **File System** | **0.100.x** | Standard Linux Feature, Layout documentation and usage standards need reviewing |
+| **Abstract File System** | 0.100.x | Standard Linux Feature, Documentation Required, DMCrypt, eCrypFS etc |
 | **Linux Input** | 0.100.x | Standard Linux Feature, Documentation Required |
 | **Kernel** | 0.100.x | Standard Linux Feature, Strategy Required, Use current kernels |
 
@@ -152,9 +155,11 @@ Once the repo is restructured and the backlog is clear, we present the "New Worl
 
 ### 🔴 RED: Not for Implementation
 
+*Further Inputs required*
+
 | HAL Component | Target Era | Status |
 | --- | --- | --- |
-| **DRM** | 0.100.x | Requirements Gathering |
+| **DRM** | 0.100.x | HAL Interface Requirements Gathering |
 | **Crypto** | 0.100.x | HAL Interface Requirements Gathering |
 
 ---
