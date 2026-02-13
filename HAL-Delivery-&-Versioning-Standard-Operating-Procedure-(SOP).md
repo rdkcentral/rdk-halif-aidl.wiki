@@ -143,13 +143,13 @@ Once the repo is restructured and the backlog is clear, we present the "New Worl
 
 | OEM System Interfaces | Target Era | Status |
 | --- | --- | --- |
-| **Graphics Libraries** | 0.100.x | Standard Linux Feature, OpenGLES /Vulcan etc.  Documentation Required|
-| **Bluetooth** | 0.100.x | Standard Linux Feature, Documentation Required |
-| **WPA Supplicant** | 0.100.x | Standard Linux Feature, Documentation Required |
+| **Graphics Libraries** | **0.100.x** | Standard Linux Feature, OpenGLES /Vulcan etc.  Documentation Required|
+| **Bluetooth** | **0.100.x** | Standard Linux Feature, Documentation Required |
+| **WPA Supplicant** | **0.100.x** | Standard Linux Feature, Documentation Required |
 | **File System** | **0.100.x** | Standard Linux Feature, Layout documentation and usage standards need reviewing |
-| **Abstract File System** | 0.100.x | Standard Linux Feature, Documentation Required, DMCrypt, eCrypFS etc |
-| **Linux Input** | 0.100.x | Standard Linux Feature, Documentation Required |
-| **Kernel** | 0.100.x | Standard Linux Feature, Strategy Required, Use current kernels |
+| **Abstract File System** | **0.100.x** | Standard Linux Feature, Documentation Required, DMCrypt, eCrypFS etc |
+| **Linux Input** | **0.100.x** | Standard Linux Feature, Documentation Required |
+| **Kernel** | **0.100.x** | Standard Linux Feature, Strategy Required, Use current kernels |
 
 ---
 
