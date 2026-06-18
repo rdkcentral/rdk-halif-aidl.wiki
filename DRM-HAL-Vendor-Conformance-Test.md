@@ -347,3 +347,4 @@ Run bottom-up: a pass at rung _n_ means rung _n−1_ is solid.
 - `IDrmFactory.aidl`, `IDrmPlugin.aidl`, `ICryptoPlugin.aidl`
 - RDK SVP design specification (in-place vs handle-based decryption)
 - `gst-svp-ext` (secure buffer abstraction)
+- [https://github.com/rdkcentral/rdk-halif-aidl/wiki/VtsHalDrmTargetTest.cpp](https://github.com/rdkcentral/rdk-halif-aidl/wiki/VtsHalDrmTargetTest.cpp)
