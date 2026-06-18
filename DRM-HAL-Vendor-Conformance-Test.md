@@ -136,23 +136,193 @@ a production or test keybox.
 
 ---
 
-## Build & run
+## Code examples
 
-The AIDL must be built with the **NDK backend** (an `aidl_interface` module
-emitting `-ndk`), and the test linked against `libbinder_ndk` and `libgtest`.
+Excerpts from the full test (`VtsHalDrmTargetTest.cpp`, committed alongside this
+page). These use the **libbinder C++ backend** — namespace `com::rdk::hal::drm`,
+`android::sp<>`, `android::String16`, `android::binder::Status`,
+`defaultServiceManager()` — matching what `rdk-halif-aidl` generates.
 
-```sh
-# default: clearkey only (CI / x86 sim)
-./VtsHalDrmTargetTest
+### Connect and create the plugin
+
+```cpp
+namespace drm = ::com::rdk::hal::drm;
+using ::android::defaultServiceManager;
+using ::android::interface_cast;
+using ::android::sp;
+using ::android::String16;
+using ::android::binder::Status;
+
+String16 name(("com.rdk.hal.drm.IDrmFactory/" + instance_).c_str());  // e.g. ".../clearkey"
+ASSERT_TRUE(defaultServiceManager()->isDeclared(name));               // HAL.DRM.1
+sp<drm::IDrmFactory> factory =
+    interface_cast<drm::IDrmFactory>(defaultServiceManager()->waitForService(name));
+ASSERT_NE(factory, nullptr);
+
+sp<drm::IDrmPlugin> plugin;
+Status st = factory->createDrmPlugin(UuidFor(instance_), String16("vts.drm.test"), &plugin);
+ASSERT_TRUE(st.isOk()) << st.toString8().c_str();
+```
+
+Note the C++-backend call conventions: out-params are passed by pointer as the
+last argument, every method returns `android::binder::Status`, AIDL `String`
+maps to `String16`, `byte[]` to `std::vector<uint8_t>`, and `Uuid` (`byte[16]`)
+to `std::array<uint8_t,16>`.
+
+### The key-injection flow
+
+`provideKeyResponse` is where content keys enter the HAL. On ClearKey the
+response is fabricated locally; on Widevine it is the verbatim body from a real
+test license server.
+
+```cpp
+std::vector<uint8_t> sid;
+plugin->openSession(drm::SecurityLevel::SW_SECURE_CRYPTO, &sid);
+
+drm::KeyRequest req;
+std::vector<drm::KeyValue> opt;
+plugin->getKeyRequest(sid, /*initData=*/kid, String16("video/mp4"),
+                      drm::KeyType::STREAMING, opt, &req);   // req.request -> license server
+
+std::vector<uint8_t> response =
+    IsClearKey(instance_) ? FabricateClearKeyResponse()      // local headend stand-in
+                          : AcquireFromTestLicenseServer(req); // real, forwarded only
+
+drm::KeySetId keySetId;
+plugin->provideKeyResponse(sid, response, &keySetId);        // <-- keys now loaded
+```
+
+The ClearKey response is just a JWK Set mapping KID to key — the KID/key here
+must match what was used to package the test content:
+
+```cpp
+static std::vector<uint8_t> FabricateClearKeyResponse() {
+    std::string json =
+        "{\"keys\":[{\"kty\":\"oct\",\"kid\":\"" + B64Url(kCkKeyId) +
+        "\",\"k\":\"" + B64Url(kCkKey) + "\"}],\"type\":\"temporary\"}";
+    return {json.begin(), json.end()};
+}
+```
+
+### Decrypt — with the asymmetric assertion
+
+```cpp
+sp<drm::ICryptoPlugin> crypto;
+factory->createCryptoPlugin(UuidFor(instance_), /*initData=*/{}, &crypto);
+crypto->setMediaDrmSession(sid);                       // bind crypto ctx to keyed session
+
+bool secure = false;
+crypto->requiresSecureDecoderComponent(String16("video/mp4"), &secure);
+
+drm::DecryptArgs args;
+args.secure = secure;
+args.keyId   = kCkKeyId;                                // WV: KID from the PSSH
+args.iv      = std::vector<uint8_t>(16, 0x00);          // per-sample IV from senc
+args.mode    = drm::Mode::AES_CTR;                      // cenc; AES_CBC for cbcs
+args.pattern = drm::Pattern{0, 0};                      // 0/0 cenc; e.g. 1/9 cbcs
+args.subSamples = { drm::SubSample{/*clear*/32, /*enc*/(int32_t)cipher.size()} };
+args.sourceBufferHandle      = buf.srcHandle;           // SoC buffer seam (see below)
+args.destinationBufferHandle = buf.dstHandle;
+
+int32_t bytesDecrypted = 0;
+ASSERT_TRUE(crypto->decrypt(args, &bytesDecrypted).isOk());
+
+if (!secure && IsClearKey(instance_)) {
+    // non-secure: read the buffer back, assert bit-exact plaintext
+} else {
+    // secure/SVP: host cannot read plaintext; assert handle validity + downstream decode
+    EXPECT_GE(bytesDecrypted, 0);
+}
+```
+
+## Build
+
+`rdk-halif-aidl` is a two-stage CMake build against an in-tree Android Binder
+port (the `linux_binder` SDK). It does **not** use Android Soong / `aidl_interface`,
+and the generated C++ uses the **libbinder C++ backend** (links `binder` and
+`utils`) — not the NDK backend / `libbinder_ndk`. The conformance test is a
+downstream consumer of the generated `libdrm-vcurrent-cpp.so` plus that SDK.
+
+### 1. Build the Binder SDK (once)
+
+```bash
+./build_binder.sh            # Android Binder AIDL toolchain + binder libraries
+```
+
+### 2. Regenerate and build the DRM interface library
+
+The generated C++ under `drm/current/{src,include}` is gitignored toolchain
+output and is **not** present in a fresh clone — regenerate it first.
+
+```bash
+./build_interfaces.sh drm    # regenerate drm/current/{src,include}
+./build_modules.sh drm       # compile -> out/target/lib/halif/libdrm-vcurrent-cpp.so
+```
+
+Cross-compile for target with the usual compiler env vars:
+
+```bash
+CC=aarch64-linux-gnu-gcc CXX=aarch64-linux-gnu-g++ ./build_interfaces.sh drm
+```
+
+### 3. Build the test as a consumer of the DRM library
+
+The test's own `CMakeLists.txt` mirrors the module pattern: include the binder
+SDK headers and the DRM `include/`, point at the binder + halif lib dirs, and
+link `binder`, `utils`, `drm-vcurrent-cpp` and `gtest`.
+
+```cmake
+cmake_minimum_required(VERSION 3.16)
+project(VtsHalDrmTargetTest LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+
+add_executable(VtsHalDrmTargetTest VtsHalDrmTargetTest.cpp)
+
+target_include_directories(VtsHalDrmTargetTest PRIVATE
+    "${BINDER_SDK_DIR}/include/binder_sdk"
+    "${HALIF_INCLUDE_DIR}"                 # drm/current/include
+)
+target_link_directories(VtsHalDrmTargetTest PRIVATE
+    "${BINDER_SDK_DIR}/lib/binder"
+    "${HALIF_LIB_DIR}"                     # out/target/lib/halif
+)
+target_link_libraries(VtsHalDrmTargetTest PRIVATE
+    binder utils drm-vcurrent-cpp gtest gtest_main
+)
+```
+
+```bash
+cmake -S . -B build \
+    -DBINDER_SDK_DIR=/path/to/out/target \
+    -DBINDER_SDK_INCLUDE_DIR=/path/to/out/build \
+    -DHALIF_LIB_DIR=/path/to/out/target/lib/halif \
+    -DHALIF_INCLUDE_DIR=/path/to/drm/current/include
+cmake --build build
+```
+
+> **Backend note.** Because the bindings are the libbinder C++ backend, the test
+> uses `defaultServiceManager()` / `getService(String16("com.rdk.hal.drm.IDrmFactory/<instance>"))`,
+> the `com::rdk::hal::drm` namespace, `android::binder::Status`, and
+> `ProcessState::self()->startThreadPool()` — **not** the NDK
+> `AServiceManager_*` / `::ndk::ScopedAStatus` / `aidl::` APIs.
+
+## Run
+
+```bash
+# default: clearkey only (deterministic / x86 sim)
+./build/VtsHalDrmTargetTest
 
 # target silicon: both schemes, real Widevine test server
 VTS_DRM_INSTANCES=clearkey,widevine \
 VTS_WV_LICENSE_URL=https://<your-test-proxy>/wv \
-  ./VtsHalDrmTargetTest
+  ./build/VtsHalDrmTargetTest
 ```
 
-Wire the binary into the HPK / VTS runner so it reports alongside the other
-component certifications.
+This repo wires nothing into CI — its own checks are on-demand shell scripts
+(`tests/smoke_test.sh`, `tests/fake-yocto/`) that assert the libraries build.
+The conformance test is an additional consumer binary: run it by hand on target,
+or wire it into your integration rig / HPK certification flow. There is no
+Android-style VTS runner or `atest` in this repository.
 
 ---
 
