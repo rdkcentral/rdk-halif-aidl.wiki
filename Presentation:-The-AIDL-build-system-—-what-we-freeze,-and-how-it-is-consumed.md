@@ -1,23 +1,4 @@
----
-marp: true
-paginate: true
-title: The AIDL build system — what we freeze, and how it is consumed
-description: Walkthrough deck for the 11 September 2026 meeting
----
-
-<!--
-Editable source for the meeting deck. One slide per `---`.
-
-Generate the PPT from this file:
-    npx @marp-team/marp-cli 2026-09-11-slides.md --pptx
-    npx @marp-team/marp-cli 2026-09-11-slides.md --pdf
-
-Detail behind each slide is in the agenda (2026-09-11-aidl-build-system.md),
-the chair's running sheet (2026-09-11-chair-notes.md) and the shared facts
-(../reference/aidl-build-system-background.md).
--->
-
-# The AIDL build system
+# The AIDL build system - what we freeze and how it's consumed
 
 ## What we freeze, and how it is consumed
 
