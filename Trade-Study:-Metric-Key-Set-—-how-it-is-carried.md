@@ -1,5 +1,3 @@
-# Trade Study: Metric Key Set — how it is carried
-
 - **Type**: Trade Study
 - **Audience**: Architecture and engineering. Product and programme readers welcome
 - **Purpose**: To set out the ways a metric key set can be carried by an interface that will be
