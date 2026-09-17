@@ -121,16 +121,16 @@ anyway.
 ```mermaid
 flowchart TB
     ARCH["<b>Published vocabulary</b><br/>revisions, each carrying its<br/>declaration and generated header"]
-    R11["revision 1.1"]
-    R13["revision 1.3"]
+    R11["revision 1.1.0"]
+    R13["revision 1.3.0"]
     ARCH --> R11
     ARCH --> R13
-    VEN["<b>Vendor</b> builds against 1.1<br/>no generator run<br/>interface version unchanged"]
-    CON["<b>Consumer</b> builds against 1.3<br/>names identifiers from 1.3"]
+    VEN["<b>Vendor</b> builds against 1.1.0<br/>no generator run<br/>interface version unchanged"]
+    CON["<b>Consumer</b> builds against 1.3.0<br/>names identifiers from 1.3.0"]
     R11 --> VEN
     R13 --> CON
-    CON -->|"names a 1.3 key"| ANS
-    VEN -->|"serves 1.1"| ANS
+    CON -->|"names a 1.3.0 key"| ANS
+    VEN -->|"serves 1.1.0"| ANS
     ANS["<b>answered per value</b><br/>SUPPORTED where served<br/>NOT_SUPPORTED where not"]
     style ARCH fill:#FCF3CF,color:#1a1a1a,stroke:#8a6d1f
     style R11 fill:#EAECEE,color:#1a1a1a,stroke:#7b7d7d
@@ -389,6 +389,7 @@ about the data.
 | 3 | A feature profile names the vocabulary revision it was written against but is not validated against it. |
 | 4 | A frozen interface version carries `interface.yaml` but no `kvc` block, so it does not record which vocabulary revision it requires. The floor is declared in `current/` only. |
 | 5 | The pull-request body and the module documentation name four accessors where the interfaces carry one. |
+| 6 | The declarations and the floor carry two positions today rather than three, so the patch position has nowhere to record a documentation-only revision. |
 
 ---
 
@@ -525,10 +526,10 @@ videosink/
 │   └── com/rdk/hal/videosink/*.aidl
 │
 └── kvc/                               the vocabulary. beside the versions, never inside one
-    ├── 1.0/                           a vocabulary release
+    ├── 1.0.0/                         a vocabulary release
     │   ├── videosink.kvc              the declaration
     │   └── include/VideoSinkKeys.h    generated header, committed
-    ├── 1.1/                           a second vocabulary release. 1.0 keeps serving
+    ├── 1.1.0/                         a second vocabulary release. 1.0.0 keeps serving
     │   ├── videosink.kvc
     │   └── include/VideoSinkKeys.h
     └── current/                       unfrozen. header regenerated on build, not committed
@@ -539,13 +540,30 @@ videosink/
 `.hash`. Everything inside is fixed from that moment, and a consumer names it exactly:
 `imports: videosink@0.2.0.0`.
 
-**A vocabulary release** creates a new `kvc/x.y/` directory holding the declaration and its
+**A vocabulary release** creates a new `kvc/x.y.z/` directory holding the declaration and its
 generated header. No `a.b.c.d/` directory is touched and no `.hash` moves. A consumer names it as a
-floor: `minimum: 1.1`.
+floor: `minimum: 1.1.0`.
 
 The two therefore release independently, by construction rather than by process. Today only
 `kvc/current/` exists — no vocabulary revision has been published yet, so the mechanism is
 described and not exercised.
+
+**The version has three positions**, each defined by the compatibility rule it corresponds to.
+
+| Position | Moves when | Effect on a consumer built against an earlier version in the same major |
+|---|---|---|
+| **Major** — `2.0.0` | a key is removed, a key's meaning or type changes, or a closed-vocabulary member's meaning or number changes | an identifier it computed may no longer be served, or may now mean something else |
+| **Minor** — `1.2.0` | a key, an event kind or a closed-vocabulary member is added | none. Every existing identifier is unchanged, and a key it does not know about it does not name |
+| **Patch** — `1.1.3` | documentation only, such as a description or a population rule reworded | none. No identifier moves |
+
+Because an identifier is derived from the composed path together with the unit and the kind,
+changing any of those three yields a different identifier rather than the same identifier meaning
+something new. That is why a unit change sits in the major position: the old identifier does not
+change meaning, it stops being served.
+
+**A floor holds within a major.** `minimum: 1.1.0` is satisfied by 1.1.0, by 1.2.0 and by 1.3.4,
+and not by 2.0.0. The major position is therefore where a vocabulary is permitted to break, and an
+interface frozen against a `1.x.y` floor needs a new floor to follow the vocabulary past it.
 
 ```mermaid
 flowchart LR
@@ -553,14 +571,14 @@ flowchart LR
         direction TB
         subgraph KVC["kvc/ — the vocabulary"]
             direction TB
-            K10["1.0<br/>videosink.kvc<br/>include/VideoSinkKeys.h"]
-            K11["1.1<br/>videosink.kvc<br/>include/VideoSinkKeys.h"]
+            K10["1.0.0<br/>videosink.kvc<br/>include/VideoSinkKeys.h"]
+            K11["1.1.0<br/>videosink.kvc<br/>include/VideoSinkKeys.h"]
             KC["current<br/>regenerated on build<br/>not committed"]
         end
         subgraph IFC["interface versions"]
             direction TB
-            I1["0.1.0.0<br/>kvc: videosink >= 1.0"]
-            I2["0.2.0.0<br/>kvc: videosink >= 1.1"]
+            I1["0.1.0.0<br/>kvc: videosink >= 1.0.0"]
+            I2["0.2.0.0<br/>kvc: videosink >= 1.1.0"]
             IC["current"]
         end
     end
@@ -577,7 +595,7 @@ flowchart LR
     style MOD fill:#FFFFFF,color:#1a1a1a,stroke:#7b7d7d
 ```
 
-Publishing revision 1.2 creates `kvc/1.2/` and touches no interface directory, so a vocabulary
+Publishing revision 1.2.0 creates `kvc/1.2.0/` and touches no interface directory, so a vocabulary
 revision cannot release an interface even by accident. A frozen revision commits its generated
 header, so a consumer pinned to it reads the bytes the generator produced rather than a claim about
 them.
@@ -596,11 +614,11 @@ A vocabulary is named as a floor, because adding a key is compatible by construc
 ```yaml
 kvc:
   vocabulary: videosink
-  minimum: 1.1
+  minimum: 1.1.0
 ```
 
-A floor does not multiply the matrix. An interface frozen against 1.1 keeps serving when the
-vocabulary reaches 1.3, and a caller built from 1.3 names a key the older platform lacks and is told
+A floor does not multiply the matrix. An interface frozen against 1.1.0 keeps serving when the
+vocabulary reaches 1.3.4, and a caller built from 1.3.0 names a key the older platform lacks and is told
 so on that value.
 
 **The capability question sits on the value, not the version.** A consumer names a key, or passes
