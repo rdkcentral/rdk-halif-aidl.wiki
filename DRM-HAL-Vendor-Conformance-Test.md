@@ -1,5 +1,3 @@
-# DRM HAL — Vendor Conformance Test
-
 A guide to testing a vendor's `com.rdk.hal.drm` implementation directly, below
 OCDM and the media pipeline, using a VTS-style binder client.
 

@@ -1,5 +1,3 @@
-# RDK-E Testing & Raft Command Model – Technical Requirements Document (TRD)
-
 **Document Status:** Draft  
 **Date Created:** 2025-09-05  
 **Author(s):** G. Weatherup  

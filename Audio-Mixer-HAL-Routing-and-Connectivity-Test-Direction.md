@@ -1,5 +1,3 @@
-# Audio Mixer HAL — Routing & Connectivity Test (Initial Direction)
-
 A proposed direction for testing a vendor's `com.rdk.hal.audiomixer`
 implementation: verify that each configured input reaches exactly the mixers
 and output ports it is routed to, at the commanded level, and nowhere else.

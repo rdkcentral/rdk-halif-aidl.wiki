@@ -1,5 +1,3 @@
-# The AIDL build system - what we freeze and how it's consumed
-
 ## What we freeze, and how it is consumed
 
 **Friday 11 September 2026 · 110 minutes · discussion**

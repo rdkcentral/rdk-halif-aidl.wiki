@@ -1,5 +1,3 @@
-# Whitepaper: Backwards Compatibility — the promise, the cost, and the platform decision
-
 - **Type**: Product Whitepaper
 - **Audience**: Product and programme. Technical readers welcome; no engineering background assumed
 - **Purpose**: To explain what our interface contracts promise, what that promise costs us, and
