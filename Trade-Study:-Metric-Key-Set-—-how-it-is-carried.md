@@ -387,7 +387,8 @@ about the data.
 | 1 | The capture control available today is selection at read time and a declared cadence. Filtering before serialisation is designed, not built. |
 | 2 | The vocabulary floor each component declares is configuration no tool reads, and the generator runs in no continuous-integration job. |
 | 3 | A feature profile names the vocabulary revision it was written against but is not validated against it. |
-| 4 | The pull-request body and the module documentation name four accessors where the interfaces carry one. |
+| 4 | A frozen interface version carries `interface.yaml` but no `kvc` block, so it does not record which vocabulary revision it requires. The floor is declared in `current/` only. |
+| 5 | The pull-request body and the module documentation name four accessors where the interfaces carry one. |
 
 ---
 
@@ -506,6 +507,45 @@ duplicate what that number states.
 
 **The placement is the mechanism.** A vocabulary sits beside the frozen interface versions, never
 inside one.
+
+```text
+videosink/
+├── metadata.yaml                      component name, current version
+│
+├── 0.1.0.0/                           an interface release — ABI fixed here
+│   ├── .hash                          the frozen hash. this file is what "frozen" means
+│   ├── interface.yaml                 imports pinned exactly
+│   ├── com/rdk/hal/videosink/*.aidl   the interface
+│   ├── include/  src/                 generated bindings, committed
+│   ├── hfp-videosink.yaml             what a product declares against it
+│   └── docs/
+├── 0.2.0.0/                           a second interface release. 0.1.0.0 keeps serving
+├── current/                           unfrozen. no .hash, generated output not committed
+│   ├── interface.yaml                 imports pinned, and the vocabulary floor named here
+│   └── com/rdk/hal/videosink/*.aidl
+│
+└── kvc/                               the vocabulary. beside the versions, never inside one
+    ├── 1.0/                           a vocabulary release
+    │   ├── videosink.kvc              the declaration
+    │   └── include/VideoSinkKeys.h    generated header, committed
+    ├── 1.1/                           a second vocabulary release. 1.0 keeps serving
+    │   ├── videosink.kvc
+    │   └── include/VideoSinkKeys.h
+    └── current/                       unfrozen. header regenerated on build, not committed
+        └── videosink.kvc
+```
+
+**An interface release** cuts a new `a.b.c.d/` directory, copies the interface forward and writes a
+`.hash`. Everything inside is fixed from that moment, and a consumer names it exactly:
+`imports: videosink@0.2.0.0`.
+
+**A vocabulary release** creates a new `kvc/x.y/` directory holding the declaration and its
+generated header. No `a.b.c.d/` directory is touched and no `.hash` moves. A consumer names it as a
+floor: `minimum: 1.1`.
+
+The two therefore release independently, by construction rather than by process. Today only
+`kvc/current/` exists — no vocabulary revision has been published yet, so the mechanism is
+described and not exercised.
 
 ```mermaid
 flowchart LR
