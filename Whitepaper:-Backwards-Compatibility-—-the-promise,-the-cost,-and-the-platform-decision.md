@@ -67,6 +67,29 @@ same rule, for the same reason.
 > **The consequence product should hear: a tidy-up is never available to us. A frozen interface
 > only ever grows.**
 
+```mermaid
+flowchart LR
+    v1["Version 1<br/>A, B"]
+    v2["Version 2<br/>A, B, C"]
+    v3["Version 3<br/>A, B, C, D"]
+    v1 -->|"add C"| v2
+    v2 -->|"add D"| v3
+    no1["Remove B"]
+    no2["Rename A"]
+    no3["Change what C means"]
+    v2 -.->|"never"| no1
+    v2 -.->|"never"| no2
+    v2 -.->|"never"| no3
+
+    classDef ok fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    classDef bad fill:#ffebee,stroke:#c62828,color:#b71c1c,stroke-dasharray:4 3
+    class v1,v2,v3 ok
+    class no1,no2,no3 bad
+```
+
+*A frozen interface only ever gains. Everything already in it stays, and keeps meaning what it
+meant.*
+
 ---
 
 ## 3. How we change our mind
@@ -76,6 +99,27 @@ We publish a second interface beside the first.
 The original keeps working and keeps its consumers. The new one carries the redesign. Consumers
 move when their own plans allow, and nothing breaks on the way across. In time the old one falls
 out of use — but it stays published, because it must.
+
+```mermaid
+flowchart LR
+    built["Vendor who built<br/>against the original"]
+    newc["New consumer"]
+
+    old["<b>Original interface</b><br/>unchanged, still published"]
+    new["<b>Second interface</b><br/>carries the redesign"]
+
+    built -->|"keeps working, unchanged"| old
+    newc -->|"starts here"| new
+    built -.->|"migrates on its own schedule"| new
+
+    classDef keep fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    classDef fresh fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    class old keep
+    class new fresh
+```
+
+*Nobody is forced to move, and nothing breaks while they decide. That is the whole benefit — and
+the reason we carry both for as long as it takes.*
 
 This is well understood and entirely manageable. What it is not is free.
 
@@ -108,6 +152,28 @@ survived that, holding it open buys nothing and costs everyone the ability to re
 interface, permanently.** That is the entire argument for spending the effort now, while it is
 still only a rebuild.
 
+```mermaid
+flowchart LR
+    pre["<b>Pre-freeze</b><br/>we are here<br/><br/>breaking changes allowed<br/>a correction costs a rebuild"]
+    ready["<b>Ready</b><br/>reviewed, and running on<br/>a second and third silicon platform"]
+    frozen["<b>Frozen</b><br/><br/>additions only<br/>a correction costs a second interface"]
+    prod["<b>Production</b><br/><br/>every interface frozen<br/>by this point"]
+
+    pre --> ready
+    ready -->|"the last pre-freeze version becomes<br/>the first frozen version, unchanged"| frozen
+    frozen --> prod
+
+    classDef open fill:#fff8e1,stroke:#f9a825,color:#e65100
+    classDef gate fill:#eceff1,stroke:#546e7a,color:#263238
+    classDef shut fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    class pre open
+    class ready gate
+    class frozen,prod shut
+```
+
+*The window is open now and shuts at production. Freezing is a promotion, not a redesign — the
+version we stop at is the version that ships.*
+
 Two things about this are easy to get wrong, and both matter for planning:
 
 **Freezing is per component, not a programme milestone.** A component freezes when it is ready.
@@ -131,6 +197,36 @@ be bolted onto the existing shape without disfiguring it.
 
 We have the first half of that model and not the second. We have a firm rule that individual
 interfaces may not break, and **no defined place where the platform is allowed to.**
+
+```mermaid
+flowchart TB
+    need["<b>A change too large to add</b><br/>a new graphics baseline<br/>a new security model"]
+
+    subgraph platform["Platform release — where a deliberate break belongs"]
+        gap["RDK9?  RDK10?<br/><b>not defined</b><br/>nothing to plan against"]
+    end
+
+    subgraph interfaces["Interfaces — may never break once frozen"]
+        i1["Interface"]
+        i2["Interface"]
+        i3["Interface"]
+    end
+
+    need -.->|"has nowhere<br/>to land"| gap
+    need ==>|"lands here<br/>instead"| i2
+
+    classDef missing fill:#ffebee,stroke:#c62828,color:#b71c1c,stroke-dasharray:5 4
+    classDef solid fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    classDef src fill:#fff8e1,stroke:#f9a825,color:#e65100
+    class gap missing
+    class i1,i2,i3 solid
+    class need src
+    style platform fill:#fafafa,stroke:#b0bec5,color:#37474f
+    style interfaces fill:#fafafa,stroke:#b0bec5,color:#37474f
+```
+
+*The dotted route is the one that should exist. Because it does not, the pressure takes the solid
+one — onto interfaces we have promised never to break.*
 
 The failure mode is predictable, and the timing makes it urgent. Today, while everything is still
 pre-freeze, a clean break is cheap — so the absence of a platform major costs us little. The
@@ -179,4 +275,4 @@ engineering one.
 | Date | Author | Comments |
 | --- | --- | --- |
 | 16th September 2026 | G. Weatherup | Initial revision |
-| 17th September 2026 | G. Weatherup | Freeze intent stated: interfaces freeze as early as they responsibly can, and all of them before production; the last pre-freeze version becomes the first frozen one |
+| 17th September 2026 | G. Weatherup | Freeze intent stated: interfaces freeze as early as they responsibly can, and all of them before production; the last pre-freeze version becomes the first frozen one. Diagrams added to sections 2, 3, 4 and 5 |
