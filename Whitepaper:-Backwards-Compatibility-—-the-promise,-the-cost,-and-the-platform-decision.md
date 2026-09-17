@@ -17,8 +17,11 @@ remove.** When we genuinely need to change our mind, we do not edit the interfac
 second one beside the first and let consumers move at their own pace. That works, and it costs us
 two of everything for as long as both are in use.
 
-We have not made the permanent promise yet, and that is deliberate. Getting the shape right now
-costs a rebuild; getting it wrong and correcting it later costs a second interface, forever.
+We have not made the permanent promise yet, and the window in which we can still shape an
+interface is closing. The intent is to freeze each one as early as it can responsibly be frozen,
+and to have every one of them frozen **before we reach production** — the last pre-freeze version
+simply becomes the first frozen version. Getting the shape right now costs a rebuild; the same
+correction after freeze costs a second interface, permanently.
 
 The gap is one layer up. Every one of these rules governs a single interface. **Nothing defines
 where the platform is allowed to break.** Android does this deliberately at V12, V13, V14. We
@@ -84,25 +87,32 @@ frozen rather than after. It is the same correction either way; only the price c
 
 ---
 
-## 4. Where we are today
+## 4. Where we are today, and how long that lasts
 
-We have not made the permanent promise yet, and that is a deliberate position rather than a
-delay.
+Every component is currently **pre-freeze**, which means breaking changes are still allowed. That
+is the only window in which they are, and it is not open indefinitely.
 
-Every component is currently in a **pre-freeze** state where breaking changes are still allowed.
-We are still learning what each interface should be — from the vendors implementing it, from the
-middleware consuming it, and above all from the second and third silicon platform, which is where
-the assumptions baked in by the first one become visible.
+> **The intent is to freeze each interface as soon as it can responsibly be frozen, and to have
+> every one of them frozen before we reach production.**
+
+Freezing is not a redesign. The last pre-freeze version becomes the first frozen version
+unchanged — we simply stop being allowed to alter it. There is no separate rewrite at the
+boundary, and nothing should be planned as though there were.
+
+What we are waiting on is evidence, not time. An interface is ready when it has been reviewed and
+— the part that matters most — implemented on more than one silicon platform, because the second
+and third platform are where the assumptions baked in by the first become visible. Once it has
+survived that, holding it open buys nothing and costs everyone the ability to rely on it.
 
 **A change made now costs a rebuild. The same change made after freezing costs a second
-interface, permanently.** That difference is why we are in no hurry to freeze.
+interface, permanently.** That is the entire argument for spending the effort now, while it is
+still only a rebuild.
 
 Two things about this are easy to get wrong, and both matter for planning:
 
-**Freezing is per component, not a programme milestone.** A component freezes when it is ready —
-reviewed, implemented on more than one silicon platform, signed off. It does not wait for the
-others. We will run a mixed estate of frozen and unfrozen components for a long time. That is the
-intended state, not a transitional mess to be cleared.
+**Freezing is per component, not a programme milestone.** A component freezes when it is ready.
+It does not wait for the others, and we will run a mixed estate of frozen and unfrozen components
+until the last one lands. That is the intended state, not a transitional mess to be cleared.
 
 **"Everything frozen" is a milestone, not a gate.** Nothing is held back waiting for it, and no
 plan should be built on it as a dependency.
@@ -122,10 +132,13 @@ be bolted onto the existing shape without disfiguring it.
 We have the first half of that model and not the second. We have a firm rule that individual
 interfaces may not break, and **no defined place where the platform is allowed to.**
 
-The failure mode is predictable, and we are already close to it. A genuine need to make a clean
-break has nowhere to land, so one of two things happens: it is absorbed as yet another addition
-to an interface that is already carrying too many, or it is argued about indefinitely because
-there is no forum in which "yes, and it lands in the next major" is an available answer.
+The failure mode is predictable, and the timing makes it urgent. Today, while everything is still
+pre-freeze, a clean break is cheap — so the absence of a platform major costs us little. The
+moment interfaces begin freezing, which is the plan and is soon, that stops being true. From then
+on a genuine need to make a clean break has nowhere to land, and one of two things happens: it is
+absorbed as yet another addition to an interface already carrying too many, or it is argued about
+indefinitely, because there is no forum in which *"yes, and it lands in the next major"* is an
+available answer.
 
 > **What is needed is a definition of what RDK9 is, and what RDK10 is — not dates, but a
 > statement of what each major release is permitted to change.**
@@ -140,11 +153,14 @@ long series of quiet engineering compromises that nobody ever chose.
 ## 6. Decisions requested
 
 1. **Agree that platform majors exist and are allowed to break.** Without somewhere for pressure
-   to go, the only place it can go is into interfaces we have promised not to break.
+   to go, the only place it can go is into interfaces we have promised not to break. This becomes
+   pressing the moment interfaces start freezing, which is soon and by intent.
 2. **Decide what defines an RDK major** — which classes of change earn one, and what a consumer
    should expect to re-do when one lands.
-3. **Accept the cost of getting the shape right before freeze.** Time spent now is the cheapest
-   this correction will ever be.
+3. **Recognise that the window for shaping interfaces closes at production.** Every interface is
+   expected to be frozen by then, and the last pre-freeze version becomes the first frozen one.
+   Effort spent on shape now is the cheapest it will ever be; the same correction after freeze is
+   a second interface, permanently.
 
 ---
 
@@ -163,3 +179,4 @@ engineering one.
 | Date | Author | Comments |
 | --- | --- | --- |
 | 16th September 2026 | G. Weatherup | Initial revision |
+| 17th September 2026 | G. Weatherup | Freeze intent stated: interfaces freeze as early as they responsibly can, and all of them before production; the last pre-freeze version becomes the first frozen one |

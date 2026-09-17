@@ -1,13 +1,32 @@
-# RDK HAL Aidl Interface
+# RDK HAL AIDL Interface
 
-RDK-HALIF-AIDL is an open-source framework that standardises hardware abstraction layers using Android AIDL. It provides a structured, IPC-driven interface for seamless communication between system components and hardware devices.
+RDK-HALIF-AIDL is an open-source framework that standardises hardware abstraction layers using
+Android AIDL. It provides a structured, IPC-driven interface for communication between system
+components and hardware devices.
 
-Designed for embedded platforms, RDK-HALIF-AIDL ensures efficient hardware interaction, modular development, and interoperability with Android-based ecosystems.
+Designed for embedded platforms, RDK-HALIF-AIDL supports efficient hardware interaction, modular
+development, and interoperability with Android-based ecosystems.
 
 ## Documentation
 
-All documentation and build instructions for RDK Hardware Porting Kit can be found here: [Documentation](https://rdkcentral.github.io/rdk-halif-aidl/) To build the interface please follow this [link](https://rdkcentral.github.io/rdk-halif-aidl/introduction/interface_generation/)
+| | |
+|---|---|
+| [Documentation site](https://rdkcentral.github.io/rdk-halif-aidl/) | The published documentation set. The link always resolves to the latest released version. |
+| [`docs/` on `develop`](https://github.com/rdkcentral/rdk-halif-aidl/tree/develop/docs) | The source of truth. Use this when the published site is behind the repository. |
+| [Building the interfaces](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/introduction/interface_generation.md) | How to generate and build the interfaces. |
+
+Where the published site and the repository disagree, the repository is correct.
+
+## Start here
+
+| | |
+|---|---|
+| [Whitepaper: Backwards Compatibility](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-Backwards-Compatibility-%E2%80%94-the-promise,-the-cost,-and-the-platform-decision) | What our interface contracts promise and what that costs. Written for product and programme readers — no engineering background assumed. |
+| [HAL Delivery & Versioning SOP](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Delivery-&-Versioning-Standard-Operating-Procedure-(SOP)) | How components are structured, versioned and released. |
+
+Every page on this wiki is listed in the sidebar.
 
 ## Copyright and License
 
-RDK-HALIF-AIDL is Copyright 2024 RDK Management and licensed under the Apache License, Version 2.0. See the LICENSE and NOTICE files in the top-level directory for further details.
+RDK-HALIF-AIDL is Copyright 2024 RDK Management and licensed under the Apache License, Version
+2.0. See the LICENSE and NOTICE files in the top-level directory for further details.
