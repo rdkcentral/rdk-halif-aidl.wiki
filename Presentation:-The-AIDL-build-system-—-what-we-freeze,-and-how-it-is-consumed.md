@@ -1,23 +1,5 @@
 ## What we freeze, and how it is consumed
 
----
-
-## How this runs
-
-| # | Item | Time |
-|---|---|---|
-| **1** | **What are the requirements?** Do the six stand, and is anything missing | 25 min |
-| **2** | **Packaging for consumers.** The CMake files upgraded to ship proper packages | 25 min |
-| **3** | **Generated code in the release directories.** Three premises justified it; all three are now open | 25 min |
-| **4** | **Build files in the release directories.** Freeze the contract, not the recipe | 20 min |
-
-First we state the requirements and walk through how they are used in practice —
-*presented, not discussed*. Then the four items, and five minutes to close.
-
-**I hold a settled view on item 4 and will speak last on it.** Open on 1 to 3.
-
----
-
 ## Background — what a consumer has to be able to do
 
 A consumer **chooses a version to write code against**. You cannot implement or call an
