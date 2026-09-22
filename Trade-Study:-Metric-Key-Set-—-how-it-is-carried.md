@@ -1,27 +1,21 @@
 - **Type**: Trade Study
 - **Audience**: Architecture and engineering. Product and programme readers welcome
 - **Purpose**: To set out the ways a metric key set can be carried by an interface that will be
-  frozen, what each one costs once it is, and the decisions the group is asked to take before the
-  metrics surface lands
+  frozen, what each one costs once it is, what Android's HALs do at the same boundary, and the
+  conditions under which each option wins
 
-A metrics interface carries a **vocabulary** — the list of figures a component measures — rather
-than a capability. A capability set is settled once the hardware is understood. A vocabulary keeps
-moving for as long as anything downstream asks new questions of the data, and that difference is
-what decides where the vocabulary should live.
-
----
-
-**Decision required.** Whether `getMetrics()` freezes taking a generated enum array or an
-identifier array. AIDL has no method overloading and no parameter-type evolution, so whichever type
-is frozen is the type for the life of the interface. The surface is unmerged and no released
-version carries it, so the decision is open until the branch lands.
+A metrics interface carries a **key set** — the list of figures a component measures — rather than
+a capability. A capability set is settled once the hardware is understood. A key set keeps moving
+for as long as anything downstream asks new questions of the data, and that difference is what
+decides where the key set should live.
 
 ---
+
+**Decision required.** Whether the metric key set is carried inside each interface's AIDL source set or generated beside it on its own cadence. The surface is unmerged and no released version carries it, so the decision is open until the branch lands.
 
 ## What the interface carries today
 
-The metrics types module carries no service, no manager and no vocabulary. Every figure crosses as
-a derived identifier with a status beside it, inside a fixed envelope.
+The `metrics` module is types only — no service, no manager, no key set. Every figure crosses as a derived identifier with a status beside it, inside a fixed envelope.
 
 ```mermaid
 flowchart LR
@@ -47,78 +41,86 @@ flowchart LR
 
 Four consequences follow.
 
-- **Adding a figure adds no member to any parcelable.** The envelope is fixed so the contents can
-  be free, and a consumer walks a group without code written for that particular element.
-- **Identity is derived, not allocated.** The identifier is a truncated hash over the composed path
-  with the unit and, for a value, the kind. Nothing consults a registry, so two layers reach the
-  same identifier for the same figure without co-ordinating, and a product serving microseconds
-  where the declaration says milliseconds yields a different identifier rather than a figure
-  quietly wrong by a factor of a thousand.
-- **Capability is answered per value.** `NOT_SUPPORTED` is a property of the implementation,
-  `NOT_AVAILABLE` a property of the moment, and both ride the value rather than needing a separate
-  query.
-- **Ownership follows production.** Each component declares the keys for the values it measures and
-  the metrics module declares none, so a new decoder figure is a change to the decoder's own
-  vocabulary.
+- **Adding a figure adds no member to any parcelable.** The envelope is fixed so the contents can be free, and a consumer walks a group without code written for that element.
+- **Identity is derived, not allocated.** The identifier is a truncated hash over the composed path with the unit and, for a value, the kind. Nothing consults a registry, so six components share one identifier space without allocating from it, and a product serving microseconds where the declaration says milliseconds yields a different identifier rather than a figure quietly wrong by a factor of a thousand.
+- **Capability is answered per value.** `NOT_SUPPORTED` is a property of the implementation, `NOT_AVAILABLE` a property of the moment, and both ride the value rather than needing a separate query.
+- **Ownership follows production.** Each component declares the keys for the values it measures and the metrics module declares none, so a new decoder figure is a change to the decoder's own key set.
 
-**One place in the interface still names a vocabulary.** Five interfaces declare
-`getMetrics(in @nullable Metric[] metrics)`, where `Metric` is an enum the generator writes into the
-component's own AIDL source directory. A vocabulary revision therefore changes the interface's
-source set, and nothing measures that only because the working version carries no frozen hash.
+**The selector names identifiers.** Six interfaces declare `getMetrics(in @nullable long[] metricIds)`, the same `long` the snapshot returns in `MetricValue.id`, and an identifier the product does not know comes back `NOT_SUPPORTED`. What still ties the key set to the interface is a file: the generator writes each component's `Metric` enum into that component's own AIDL source directory, so a key-set revision changes the interface's source set, and nothing measures that only because the working version carries no frozen hash yet.
 
-**The recommended call does not use it.** Passing null asks for everything the resource serves, and
-the contract names that as the call a consumer polling at a cadence should use: one round trip, one
-sampling instant, figures the product cannot measure simply absent. The enum exists so a caller can
-name a subset instead, and the reason to name rather than filter client-side is that a named key the
-product cannot measure comes back `NOT_SUPPORTED`. An identifier array preserves that exactly.
+**The recommended call names nothing.** Passing null asks for everything the resource serves, and the contract names that as the call a consumer polling at a cadence should use: one round trip, one sampling instant, figures the product cannot measure simply absent. A caller names a subset by generated constant, and the reason to name rather than filter client-side is that a named key the product cannot measure comes back `NOT_SUPPORTED`.
 
-The coupling is **formal rather than functional** — a selector on one method, optional at the call
-site, consumed by nothing in the data path. At the freeze it becomes permanent.
-
----
+The coupling is therefore **a file in the source set, named by no signature** — a generated enum the interface compiles and nothing in the data path consumes. At the freeze it is in the hash.
 
 ## Options
 
-**A — Freeze with the selector enum.** `getMetrics()` keeps `Metric[]`. A new key regenerates a file
-inside the interface's source set, so once the version freezes the vocabulary and the interface move
-together. This is the default if nothing is decided.
+**A′ — a hand-maintained enum inside the interface.** The `.kvc` declarations and the generator are deleted, and each component's four enum files inside its AIDL sources, plus the constants for consumers not built from AIDL, are edited by hand and kept in step. A new key is an enumerator in a file the interface compiles, so the key set and the interface move together.
 
-**B — The Android atom pattern.** One generic `oneway` carrier, the vocabulary in `.proto` files
-outside every interface, and a field's identity given by its position in the message. Selection,
-aggregation and bucketing are decided downstream by configuration pushed to the collector at
-runtime.
+**A — a generated enum inside the interface.** What the branch carries. `scripts/kvcc.py` reads each component's `.kvc` and writes four `.aidl` enums into that component's own source directory. A new key regenerates a file the interface compiles, so the key set and the interface still move together. This is the default if nothing is decided.
 
-**C — Freeze with an identifier array.** `getMetrics()` takes `long[]`. Callers name keys with the
-generated `static const int64_t` constants, exactly as they name them with enumerators today. Once
-no signature names the enum, the generator stops emitting it and a vocabulary revision touches no
-interface file.
+**B — a generated enum in a sibling AIDL package.** `Metric` moves into a types-only package beside the component, `com.rdk.hal.videosink.keys`, with its own version and no methods. The generator writes it there. A new key is a version of the keys package, which a vendor adopts with nothing to implement. This is the shape Android's vehicle HAL moved to at Android 14 and gralloc chose at Android 11.
 
----
+**C — a generated key set beside the interface, outside AIDL.** The generator writes the key constants to the module's own header and emits nothing into any interface's source set. Callers name keys by generated constant. A key-set revision releases on its own cadence and moves no interface hash.
 
 ## How a figure reaches a product
 
-What decides the cost is how many parties must act before the figure exists on a product that needs
-it, and whether any of them is electing an interface migration to deliver it.
+What decides the cost is how many parties must act before the figure exists on a product that needs it, and whether any of them is electing an interface migration to deliver it.
 
-**Under A, a figure lands in a new interface version and a vendor picks it up by migrating.**
-Migration is all or nothing: taking one counter means taking every other change in that version, on
-that vendor's schedule and against that vendor's risk appetite. The platform can require the figure.
-It cannot require the migration. Availability across the estate is the union of several independent
-decisions with no date attached, and the middleware carries a mixed estate for as long as that
-takes.
+**Under A′ and A, a figure lands in a new interface version and a vendor picks it up by migrating.** Migration is all or nothing: taking one counter means taking every other change in that version, on that vendor's schedule and against that vendor's risk appetite. The platform can require the figure. It cannot require the migration. Availability across the estate is the union of several independent decisions with no date attached, and the middleware carries a mixed estate for as long as that takes.
 
-**Under C, the vocabulary is published and a vendor adopts a published revision.** A revision
-releases on its own cadence as a directory carrying the declaration and its generated header,
-committed. A vendor runs no generator: it selects the revision it builds against and compiles
-against the header as published, so every implementation of that revision compiles against the same
-bytes. Implementing the counter is an internal change inside a release the vendor was shipping
-anyway.
+```mermaid
+flowchart LR
+    REQ["<b>figure required</b>"]
+    NEWV["<b>interface 0.2.0.0</b><br/>carries the figure<br/>and every other change"]
+    VA["<b>Vendor A</b> on 0.2.0.0<br/>figure served"]
+    VB["<b>Vendor B</b> on 0.1.0.0<br/>figure absent until it moves"]
+    VC["<b>Vendor C</b> on 0.1.0.0<br/>figure absent"]
+    MW["<b>Middleware</b><br/>carries both interface versions<br/>while the estate is mixed"]
+    REQ --> NEWV
+    NEWV -->|"migrates"| VA
+    NEWV -.->|"migrates later"| VB
+    NEWV -.->|"does not migrate"| VC
+    VA --> MW
+    VB --> MW
+    VC --> MW
+    style REQ fill:#FCF3CF,color:#1a1a1a,stroke:#8a6d1f
+    style NEWV fill:#F5B7B1,color:#1a1a1a,stroke:#922b21
+    style VA fill:#ABEBC6,color:#1a1a1a,stroke:#1e7a4d
+    style VB fill:#FDEBD0,color:#1a1a1a,stroke:#b9770e
+    style VC fill:#FADBD8,color:#1a1a1a,stroke:#922b21
+    style MW fill:#D6EAF8,color:#1a1a1a,stroke:#1f618d
+```
+
+**Under B and C, a key-set revision is published and a vendor adopts it.** Under C the revision is a directory carrying the declaration and its generated header, committed; a vendor selects it and compiles against the header as published. Under B it is a frozen version of the keys package, which a vendor imports; the package has no methods, so adopting it changes nothing the vendor implements. Either way, implementing the counter is an internal change inside a release the vendor was shipping anyway.
+
+```mermaid
+flowchart LR
+    REQ["<b>figure required</b>"]
+    REV["<b>key set 1.1.0</b> published<br/>declaration and header, committed<br/>no interface file touched"]
+    VA["<b>Vendor A</b> on 0.1.0.0<br/>figure served"]
+    VB["<b>Vendor B</b> on 0.1.0.0<br/>answers NOT_SUPPORTED"]
+    VC["<b>Vendor C</b> on 0.1.0.0<br/>answers NOT_SUPPORTED"]
+    MW["<b>Middleware</b><br/>carries one interface version<br/>reads the answer per value"]
+    REQ --> REV
+    REV -->|"selects 1.1.0, adds the counter"| VA
+    REV -.->|"stays on 1.0.0"| VB
+    REV -.->|"cannot measure it"| VC
+    VA --> MW
+    VB --> MW
+    VC --> MW
+    style REQ fill:#FCF3CF,color:#1a1a1a,stroke:#8a6d1f
+    style REV fill:#ABEBC6,color:#1a1a1a,stroke:#1e7a4d
+    style VA fill:#ABEBC6,color:#1a1a1a,stroke:#1e7a4d
+    style VB fill:#FDEBD0,color:#1a1a1a,stroke:#b9770e
+    style VC fill:#EAECEE,color:#1a1a1a,stroke:#7b7d7d
+    style MW fill:#D6EAF8,color:#1a1a1a,stroke:#1f618d
+```
 
 **Producer and consumer select independently, which is what the floor is for.**
 
 ```mermaid
 flowchart TB
-    ARCH["<b>Published vocabulary</b><br/>revisions, each carrying its<br/>declaration and generated header"]
+    ARCH["<b>Architecture</b><br/>publishes key-set revisions<br/>declaration + generated header, committed"]
     R11["revision 1.1.0"]
     R13["revision 1.3.0"]
     ARCH --> R11
@@ -138,283 +140,154 @@ flowchart TB
     style ANS fill:#ABEBC6,color:#1a1a1a,stroke:#1e7a4d
 ```
 
-Neither side waits for the other and neither side needs a toolchain, because the interface names a
-vocabulary floor rather than a pin. Availability is bounded by whether the vendor implemented the
-counter.
+Neither side waits for the other, because the interface names a key-set floor rather than a pin. Availability is bounded by whether the vendor implemented the counter.
 
-**Backwards compatibility answers disruption, not availability.** A version bump breaks nobody,
-which is true and is a different problem. A figure required by a date is needed on that date. The
-property that makes adoption safe — a vendor moves when it chooses — is the property that makes
-availability unpredictable.
+**Backwards compatibility answers disruption, not availability.** A version bump breaks nobody, which is true and is a different problem. A certification figure is needed by a date someone else set. The property that makes adoption safe — a vendor moves when it chooses — is the property that makes availability unpredictable.
 
-### What the Android history measures
+### Who moves the set, and on whose schedule
 
-**The interface went from ten methods to one.** The HIDL `android.frameworks.stats@1.0::IStats`
-declared ten `oneway` methods — nine named for particular events, plus a generic carrier:
+The figures are not ours to specify. Each traces to a consumer publishing on its own schedule, and the field dictionary names them key by key.
 
-```
-reportSpeakerImpedance      reportBatteryHealthSnapshot    reportUsbPortOverheatEvent
-reportHardwareFailed        reportSlowIo                   reportSpeechDspStat
-reportPhysicalDropDetected  reportBatteryCausedShutdown    reportChargeCycles
-                            reportVendorAtom
-```
+- **CMCDv2.** `underflowed` carries `bsa`, `underflow_duration_ms` carries `bsda`, `buffer_depth_ms` carries `bl`, `first_frame_presented` maps `s` to `p`, `state_changed` carries `sta`. CMCDv2 is in development at CTA-WAVE rather than ratified, so of the five it is the set most likely to move, and a key renamed or added there lands in our declaration.
+- **CTA-2066**, revising independently of CMCD.
+- **Partner certification programmes**, each re-issued on its own schedule, none synchronised with the others.
+- **QoE and CSAT requirements**, which are ours, and which move when the product does rather than when a standard does.
 
-Each of the nine pulled its own parcelable and its own enumerations into an interface every device
-implements, so a device with no speaker still implemented `reportSpeakerImpedance`. The AIDL
-rewrite kept one method:
+Five clocks terminate in one field set. The component declarations carry 77 items today — 51 polled keys, 10 event kinds and 16 event fields — before CMCDv2 ratifies or any certification re-issue lands.
 
-```aidl
-@VintfStability
-interface IStats {
-    oneway void reportVendorAtom(in VendorAtom vendorAtom);
-}
-```
+### What Android HALs do at the same boundary
 
-The nine typed methods were dropped and the events they carried became ordinary atoms in a
-vocabulary outside the interface.
+Every Android HAL is a static interface: methods, parcelables and a hash frozen per version. They differ in whether the list of what can be asked for is part of what freezes. At `android-17.0.0_r1` both shapes are in use, each HAL's owning team chose its own, and no owner is shared between the two groups. The HAL-by-HAL detail, the owners and the method behind every figure are in [Trade Study: Metric Key Set — Android HAL evidence](Trade-Study:-Metric-Key-Set-%E2%80%94-Android-HAL-evidence).
 
-**The vocabulary lives in one directory per producing module.** Three units carry across, and the
-rest of this section uses them.
-
-| Unit | In Android | In a key-value declaration |
+| | **List typed into the interface — A′, A** | **List beside the interface — B, C** |
 |---|---|---|
-| **Event kind** — a declared kind of occurrence | a pushed atom | an `events:` entry |
-| **Field** — one datum an occurrence carries | a field in that atom's message | an attribute or value on the event |
-| **Key** — a polled value | a field on a pulled atom | a `keys:` entry |
+| HALs and owners | TV tuner and TV media quality — one team; thermal and power — one team; health; sensors | power stats; Codec2; camera; vehicle; gralloc |
+| The read | tuner: `getStatus(in FrontendStatusType[] statusTypes)` | power stats: `getStateResidency(in int[] powerEntityIds)`; Codec2: `query(in int[] indices, …)` |
+| Where the list is | an enum, or one parcelable member per figure, in the interface's own package | a separate AIDL package (vehicle, gralloc — shape B); a header in another repository (Codec2), a schema file with its own generator (camera), or data the product returns (power stats) — shape C |
+| Size | 21 – 112 | 146, 374, unbounded |
+| Who adds to it | one owner | the owner and vendors |
+| When it moves | once, with the yearly platform release | off the interface's cadence |
+| One new item costs | a frozen interface version | nothing to the interface |
 
-Six Android modules cover the ground an A/V HAL covers, so they are the set to hold against an A/V
-declaration rather than the platform total.
+**The typed shape's cost is measured in the same tree.** Power version 6 → 7 is one enumerator, `AUDIO_PERFORMANCE`. Sensors 2 → 3 is `MOISTURE_INTRUSION`. Power stats 1 → 2 is `CAMERA`, added to the one closed enum in a HAL whose measurable lists are otherwise runtime data. Tuner 2 → 3 is one status type. Health cut a version at every release from Android 13 to 17. And once a list is frozen and the language cannot extend it, the cost is a second enum and a second method: `tuner@1.1` added `getStatusExt1_1(vec<FrontendStatusTypeExt1_1>)` beside `getStatus` to carry 15 more status types.
 
-| Android module | Event kinds 2023 | Event kinds 2026 | Fields 2023 | Fields 2026 |
-|---|---|---|---|---|
-| `media` | 5 | 19 | 73 | 233 |
-| `audioproxy` | 0 | 7 | 0 | 17 |
-| `display` | 1 | 9 | 5 | 85 |
-| `hdmi` | 2 | 3 | 8 | 13 |
-| `tv` | 2 | 2 | 12 | 12 |
-| `camera` | 0 | 1 | 0 | 5 |
-| **Total** | **10** | **41** | **98** | **365** |
+**Two teams moved a list out, and both gave cadence as the reason.** Power statistics were methods on the Power HAL until Android 10 replaced them with product-returned lists read by id. The vehicle team shipped its property list inside the interface at Android 13 and moved it to a separate package at Android 14; the commit, written by that HAL's principal author, says: *"so that we can update the property separatly. This allows us to backport new property definition to older releases more easily."* Gralloc recorded the same reasoning when it chose the shape: a HIDL enum *"would have required a new IMapper version just to add future standard buffer metadata types"*. No team has moved the other way, and both moves went into another AIDL package rather than a second definition language.
 
-Those six declare no pulled atoms at all, so they carry no keys. Android's A/V vocabulary is
-entirely event-driven and holds state as fields inside events. An A/V declaration of six components
-currently holds 51 keys, 10 event kinds and 16 fields on those events — the same domain modelled the
-other way up, and 77 declared items against Android's 406.
+Android's guidance states the rule both groups follow, not a direction: *"Enums should be closed sets. Note: only the interface owner can add enum elements"*, and *"for system-to-vendor APIs, this should happen with the yearly platform revision"*.
 
-Android's set went from 108 declared items to 406 across twenty-seven months while the interface
-carrying it did not change. Its module boundaries are not drawn where ours are, so this is an
-analogue rather than a forecast.
+**Which group the `getMetrics()` key set belongs in** is decided by ownership and cadence, not size:
 
-### How often the vocabulary moves
+| Property | Typed-in lists | Lists beside | The `getMetrics()` key set |
+|---|---|---|---|
+| Size | 21 – 112 | 146, 374, unbounded | 77 |
+| Who adds to it | one owner | the owner and vendors | five sources |
+| When it moves | once, with the yearly release | off the interface's cadence | five unsynchronised clocks |
+| Variance per product | none declared | vendor ranges, runtime lists | per-value `NOT_SUPPORTED` across several SoCs |
 
-**The unit that matters is the declared item.** Under A the selector enums are generated from the
-declaration — one for keys, one for event kinds, one for event attributes — and all of them land in
-the interface's source set, so adding a key, an event kind or a field alike regenerates a file the
-interface compiles.
+### What one added key costs, measured
 
-Distinct occasions on which those six modules changed, counted as commits touching those
-directories:
+Both runs were made against the branch as it stands, adding the same counter to `videosink.kvc` and running the generator. The hash is the AIDL surface hash the release script computes — `sha256` over every `*.aidl` file in the component — and it is the figure the release gate reads to decide whether a version bump is warranted.
 
-| Year | Occasions the vocabulary moved | Distinct months in which it moved |
+| | **A — as the branch stands** | **C — key set beside the interface** |
 |---|---|---|
-| 2023 | 26 | 8 |
-| 2024 | 9 | 4 |
-| 2025 | 37 | 10 |
+| Tracked files changed | `videosink.kvc`, and `Metric.aidl` inside the interface's source set | `videosink.kvc` and the module's key header |
+| AIDL surface hash before | `6e013919197d3593…` | `7b4666cd11066de6…` |
+| AIDL surface hash after | `649f83caa192b633…` | `7b4666cd11066de6…` |
+| Verdict the release gate reaches | CHANGED — a version is cut | unchanged — no bump is warranted |
+| Identifier the key derives | `0x7739b47f68e6770c` | `0x7739b47f68e6770c` |
 
-Read against a tolerance for delay, that gives:
+The identifier is the same under both, because it derives from the key's path, unit and kind rather than from where it is declared. What differs is whether declaring it moves a file the interface compiles. Under B the component's own hash is likewise unmoved; whether the release script then forces the component to bump because its import moved is open item 8, and it decides whether B delivers the property in this repository.
 
-| If a required figure may wait | Interface releases a year under A | Under C |
-|---|---|---|
-| not at all | 24 | 0 |
-| up to a month | 7 | 0 |
-| up to a quarter | 4 — the cap | 0 |
+Moving to C from the branch head is twenty generated enum files leaving the interface tree — about 1,500 lines — and one edit to the generator's output path. No signature changes.
 
-Under A each occasion that cannot wait is an interface release, and each release is then a migration
-decision for every vendor carrying the requirement. Under C the count is zero on every row, because
-a vocabulary revision is not an interface release.
+### What a version bump costs here
 
-The middle row is the one that does not collapse. The vocabulary moved in eight, four and ten
-distinct months of those three years, so even a month of tolerance leaves roughly seven interface
-releases a year, each carrying whatever else is in the version.
+Bumps batch. Several additions in one release window become one version, not several, so the cost is not a count of releases: the repository froze components on 2026-05-26, on 2026-07-07, and took two patch releases on 2026-07-10.
 
-Two things bound the measurement rather than extend it. Android's set is five times the size of an
-A/V declaration, so its absolute rate does not transfer. And it grew 3.8 times across the window,
-which is build-out rather than steady state.
-
----
-
-## The same mechanism above the HAL
-
-A field is a name, a type, a unit, a kind and an identifier derived from those, none of which is
-specific to a vendor boundary. The identifier is derived from the composed path rather than
-allocated by whoever declares it, so the same figure carries the same identifier at every layer
-that handles it.
-
-```mermaid
-flowchart LR
-    DRV["<b>Driver</b><br/>declares and measures"]
-    HAL["<b>Vendor HAL</b><br/>getMetrics"]
-    MW["<b>Middleware</b><br/>session state, denominators"]
-    AGG["<b>Aggregation</b><br/>derives reportable events"]
-    EXP["<b>Export</b><br/>telemetry, diagnostics, test"]
-    DRV --> HAL --> MW --> AGG --> EXP
-    ID["one derived identifier<br/>name · unit · kind<br/>unchanged at every crossing"]
-    ID -.-> HAL
-    ID -.-> MW
-    ID -.-> AGG
-    style DRV fill:#FDEBD0,color:#1a1a1a,stroke:#b9770e
-    style HAL fill:#FCF3CF,color:#1a1a1a,stroke:#8a6d1f
-    style MW fill:#D5F5E3,color:#1a1a1a,stroke:#1e7a4d
-    style AGG fill:#D5F5E3,color:#1a1a1a,stroke:#1e7a4d
-    style EXP fill:#D6EAF8,color:#1a1a1a,stroke:#1f618d
-    style ID fill:#ABEBC6,color:#1a1a1a,stroke:#1e7a4d
-```
-
-A reportable event is usually assembled above the HAL rather than at it, so a figure crosses at
-least two boundaries before it becomes a payload. A figure that changes name or unit at a boundary
-has its provenance re-established at every release.
-
-Whether an ingestion layer takes the same declaration as its input belongs to whoever owns one. The
-claim here does not depend on any particular one existing: a declared, discoverable field set is
-what any ingestion layer needs of its sources, because a wildcard read over a path space only works
-where the namespace is declared.
-
----
+The cost is what each release then asks of everyone else. A new enum value is a `Minor Change`, and post-baseline every additive change "goes through a standard 14+5 review cycle. The AIDL version integer is incremented." Test suites are bound to the interface by `MAJOR.MINOR` and "must be cloned or branched per `MAJOR.MINOR` version". A vendor adopts a version whole or not at all, so taking one counter means taking everything else in it, on that vendor's release train rather than on the certification date.
 
 ## Criteria
 
-1. **Getting a figure onto the products that need it.** How many parties must act, and whether any
-   of them is choosing an interface migration to deliver it.
+1. **Getting a figure onto the products that need it.** How many parties must act, and whether any of them is choosing an interface migration to deliver it.
 2. **Cost to change now.** One-off, and the window closes at the freeze.
-3. **Cross-layer identity and capability variance.** Does a figure mean the same at each layer, and
-   can a product say it does not serve one?
+3. **Identity and capability variance.** Does a figure keep one identity across six components, and can a product say it does not serve one?
 4. **Hot-path cost.** The first ground on which enums were chosen.
 5. **Compile-time safety and testability.** The second.
-6. **Runtime capture control.** Can a product carry more during a development cycle without an
-   interface change?
+6. **What has to be owned.** The toolchain, the governance and the debugging story each option obliges someone to carry.
 
-Criteria 1 and 2 are the trade. Criteria 4 and 5 are the stated objection. Criterion 3 is where an
-estate with several silicon vendors differs from Android's. Criterion 6 is where option C is
-weakest.
-
----
+Criteria 1 and 2 are the trade. Criteria 4 and 5 are the stated objection, and neither separates the options. Criterion 6 is where B and C cost most.
 
 ## Effort
 
 | Option | Effort | What the estimate includes and excludes |
 |---|---|---|
-| **A** | None now | Excludes every later addition. Once frozen, each one regenerates a file the interface compiles. |
-| **B** | Large, not scoped here | A carrier method, a proto toolchain, a collector with runtime config push, and a per-vendor identifier range. Excludes cross-layer identity, which the model does not provide. |
-| **C step 1 — before merge** | **An edit to the unmerged branch** | `Metric[]` to `long[]` on the five interfaces that carry it. No frozen version carries `getMetrics` or any generated `Metric` enum: the whole surface sits in `current/`, which holds no hash. The wire format is unchanged because the enum is already long-backed, so callers keep naming keys by generated constant. |
-| **C step 2 — same branch** | Delete a generator branch | Stop emitting the selector enum. Nothing in the data path consumes it. |
-| **C step 3 — later** | Medium, deferrable | Read the vocabulary floor in tooling, run the generator in continuous integration, scoped subscription, declared delivery, batched push. |
+| **A′** | Deleting 437 lines, then paying for them | Removes the generator. Each later addition is then edited by hand into four `.aidl` files in the component, and into the constants used by consumers not built from AIDL, with nothing checking the two agree. Identity becomes allocated rather than derived, so a number registry and a collision rule are needed, and unit and kind stop being part of identity. |
+| **A** | None now | Excludes every later addition. Once frozen, each one regenerates a file the interface compiles, so the key set cannot be revised without an interface version. |
+| **B** | Small before the freeze; a freeze per revision after | Six new types-only modules, one per component, each with `metadata.yaml`, `current/` and its own release. The generator's output path changes; the signature does not. Every key-set revision then goes through the AIDL freeze — snapshot, hash, review — with no methods to implement or test. Open item 9 must close first. |
+| **C — before the freeze** | **An edit to the unmerged branch** | Measured: twenty generated enum files removed, one generator edit, no signature touched. No frozen version carries `getMetrics` or any generated enum — the whole surface sits in `current/`, which holds no hash. Callers already name keys by generated constant. |
+| **C — the remaining work** | Medium, and it is real | Publish a `kvc/x.y.z/` revision with its header committed; run the generator in continuous integration; record the key-set floor in frozen `interface.yaml`; validate feature profiles against it; scan published key sets for identifier collisions; settle an alias and deprecation rule for renames. None of it blocks the signature, and none of it is optional if the key set becomes the contract. |
 
----
+**An owner is the honest cost of B and C.** The generator is 437 lines in one file and runs in no continuous-integration job today. Under either, that toolchain, its release process and its governance become a standing responsibility. Under A the same generator is already in use, so the difference is the ownership, not the existence. B's release process is the one the repository already runs; C's is new.
 
 ## Comparison
 
-| | **A — selector enum frozen** | **B — Android atoms** | **C — identifier array** |
-|---|---|---|---|
-| **Getting a figure onto the products that need it** | A file the interface compiles regenerates, so a frozen version cannot absorb it. Each vendor then elects whether to migrate, and migration carries every other change in that version. | A proto edit. No interface file moves, no hash, no version cut. | A revision publishes with its header committed. A vendor selects it and implements the counter inside a release it was already shipping, with no interface migration and no generator to run. Consumers select their revision separately. |
-| **Cost to change now** | None. | Large. | An edit to a branch that has not merged. Nothing is frozen and nothing has shipped, so there is no compatibility cost. After the freeze the same outcome needs a second method beside the first, permanently. |
-| **Cross-layer identity and capability variance** | Derived and per-value. | **Fails.** Identity is positional and meaning lives only in the producer's proto, which is why vendor atoms are opaque to any tool without that file. An atom never reported is indistinguishable from one that does not exist. | Derived and per-value. |
-| **Hot-path cost** | Identical. The polling call passes null and names nothing. | A positional index. | Identical. |
-| **Compile-time safety and testability** | A generated enumerator per key, committed inside the frozen interface version. Comparing two vocabulary states means comparing two interface versions, so a vocabulary change and an ABI change diff as one thing. | None in the payload. No unit, no scale, no range, and summability asserted by the registrant and checked by nobody. | A generated constant per key, and a frozen revision commits its header as a frozen interface version commits its bindings. Compatibility between two revisions is a diff of committed bytes, scoped to the vocabulary. |
-| **Runtime capture control** | Selection at read time and a declared per-element cadence. | **Strongest.** Matchers, predicates, metric kinds, bucketing and alerts, all pushed as configuration. | The same as A. Filtering before serialisation is designed, not built. |
+| | **A′ — hand-maintained enum, in the interface** | **A — generated enum, in the interface** | **B — generated enum, sibling AIDL package** | **C — generated key set, outside AIDL** |
+|---|---|---|---|---|
+| **Getting a figure onto the products that need it** | A file the interface compiles is edited, so a frozen version cannot absorb it. Each vendor elects whether to migrate, and migration carries every other change in that version. | The same, with the file written by a generator rather than by hand. | A version of the keys package, with nothing to implement. A vendor imports it and writes the counter inside a release it was already shipping — if open item 8 closes in B's favour. | A key-set revision publishes with its header committed. A vendor selects it and writes the counter inside a release it was already shipping, with no interface migration and no generator to run. |
+| **Cost to change now** | Deleting the generator and the declarations, then hand-maintaining what they produced. | None. | Six new modules and a generator path. | Twenty generated files removed and one generator edit, on a branch that has not merged. After the freeze the same change is one new version, once. |
+| **Identity and capability variance** | Allocated per component, so a number is unique only within its own group and the shared envelope carries no source. Unit and kind are not part of identity. Needs a registry. | Derived from path, unit and kind; per-value tri-state. | Identical to A. | Identical to A. |
+| **Hot-path cost** | Identical. The polling call passes null and names nothing. | Identical. | Identical. | Identical. |
+| **Compile-time safety and testability** | A hand-written enumerator per key, and nothing checks it against a declaration. | A generated enumerator per key, committed inside the frozen interface version. A key-set change and an ABI change diff as one thing. | A generated enumerator per key, committed inside a frozen keys-package version. A key-set change diffs as its own version. | A generated constant per key, committed inside a frozen key-set revision. A key-set comparison is scoped to the key set. |
+| **Android precedent** | TV tuner `getStatus(in FrontendStatusType[])`, health, thermal, sensors, power. | The same HALs; none generates its enum. | Vehicle from Android 14, with the reason in the commit; gralloc; `graphics.common`. | Codec2, camera, power stats. Camera is the one with its own schema language and generator. |
+| **What has to be owned** | No toolchain. A number registry, a collision rule, and four files kept in step by hand. | The generator, already written and already in use. | The generator, plus six modules on the existing release process. | The generator, plus a new release process, its continuous-integration check and its governance. Raw identifiers in logs need the decode table the generator already emits. |
 
-Four rows do not separate A from C. The identity model, the hot path and the capability answer are
-what a declared vocabulary asks for under either signature, and neither option carries a
-compatibility cost today because neither has shipped. Two rows separate them. One is the ongoing
-cost of getting a figure onto products. The other is testability, which differs in kind rather than
-degree: both commit their generated output, and what differs is whether a vocabulary comparison is
-scoped to the vocabulary or arrives inside an interface version.
+The hot path does not separate any of them, and neither does compile-time safety in the sense the objection means it: a generated constant and a generated enumerator are both compile-time artefacts, and both fail the build on a name the pinned revision does not carry. What separates them is where a new key lands, and what that obliges.
 
----
+## Recommendation
 
-## What the choice turns on
+**C, taken before the freeze.** Adding a key is not a change to what the interface can do, and the measurement above is the whole argument: the same key, the same derived identifier, and an interface hash that moves in one case and not the other. Where the key set is written decides whether every vendor is asked to adopt an interface version in order to field a counter. The Android teams whose list has one owner and one yearly revision type it in; the teams whose list moves on another cadence keep it out, and the two that changed their minds changed in that direction. This key set has five sources and no shared date.
 
-**Neither ground on which enums were chosen separates the options.** The polling call names nothing,
-so the hot path is byte-identical under either signature. A generated constant and a generated
-enumerator are both compile-time artefacts, and both fail the build on a name the pinned revision
-does not carry.
+**B is the same property with the tooling the interface already uses.** If the objection that holds is a second definition language rather than the coupling, B keeps AIDL, `checkapi` and generated `toString`, at the cost of six more modules, the freeze ceremony per revision, and open item 8. It is the shape both Android moves went to. After the freeze, B and C each cost one new version to reach, once, so neither closes at the freeze.
 
-**The case for A, as its proponents put it.** The interface maintains backwards compatibility and
-runs on its own cadence, so a version bump breaks nobody and a vendor adopts only when a product
-requires it. An enumerator is the natural way to express a closed set in an interface language, it
-reads better at a call site than a hashed constant, and it lets a reviewer see the vocabulary in the
-interface rather than having to find the file beside it. The existing entries are stable, are
-declared across nine components and anchor imminent test-suite work. A declared vocabulary is itself
-a normative artefact whose additions are reviewed, so the alternative is not free. And single
-responsibility argues that a module's contract should state what that module serves, in its own
-interface, rather than deferring it to a file alongside.
+**The strongest argument against C, as its proponents put it.** Android does exactly this on an AV HAL: the TV tuner selects status by an enum array and has grown its list through three frozen versions, and the same team used the shape again for media quality at Android 16 with 112 parameter names. Where Android did move a list out, it moved it into another AIDL package, never into a second definition language, and Android's own guidance says to prefer typed parcelables over serialised data. The AIDL HAL maintains backwards compatibility and runs on its own cadence, so a version bump breaks nobody and a vendor adopts only when a product requires it. An enumerator is the natural way to express a closed set in an interface language, it reads better at a call site than a hashed constant, and it lets a reviewer see the key set in the interface rather than having to find the file beside it. The existing entries are stable, are declared across nine HALs and anchor imminent test-suite work. A declared key set is itself a normative artefact whose additions are reviewed, so the alternative is not free. And single responsibility argues that a module's contract should state what that module serves, in its own interface, rather than deferring it to a file alongside.
 
-**The case for C, as its proponents put it.** The selector is the last thing in the interface that
-names a vocabulary, it is optional at the call site, and nothing in the data path consumes it, so
-freezing it fixes a coupling that carries no function. A vocabulary revision then releases on its
-own cadence with its header committed, a vendor adopts by selecting a revision rather than migrating
-an interface, and a consumer selects independently against the floor. A figure required by a date
-then reaches a product through a counter added to a release the vendor was shipping anyway, rather
-than through that vendor's decision to migrate.
+## What would change the answer
 
-**What is fixed regardless of the choice.** AIDL has no method overloading and no parameter-type
-evolution, so the parameter type frozen is the type for the life of the interface. The surface is not
-frozen: no released version carries `getMetrics`. Both options are therefore available now, one as no
-edit and the other as an edit to an unmerged branch. After the freeze the second becomes a second
-method beside the first, permanently. The asymmetry is a property of AIDL rather than a judgement
-about the data.
-
----
-
-## Decisions requested
-
-1. **Decide what the read parameter freezes as** — a generated enum or an identifier array. The
-   window closes when the surface freezes, and after that the same outcome costs a second method
-   living beside the first for the life of the interface.
-2. **If the identifier array is chosen, agree that the generator stops emitting the enum.** Moving
-   the signature and continuing to emit it pays the cost without delivering the property.
-3. **Agree a tolerance for how long a required figure may wait.** That tolerance, not the rate of
-   change, is what sets the interface release count under option A.
-4. **Decide whether the selector has a job the identifier does not do.** A generated switch a vendor
-   must exhaust would be one. If it has one, option A is right.
-
----
+- **Engineering says a `Minor Change` bump costs a vendor, middleware and the test suite nothing in practice.** Then criterion 1 does not separate the options and A wins on effort. This is the row an impact analysis settles, and the study cannot settle it alone.
+- **The key set can be held to one owner and one revision a year.** If certification re-issues and CMCDv2 additions can wait for the next interface release, the key set is in the tuner's position and A is right.
+- **The selector has a job the identifier does not do.** A generated switch a vendor must exhaust would be one. If it has one, A is right.
+- **Open item 9 closes in B's favour, and the objection to C is the second definition language.** Then B delivers the property with the existing release process, and C's remaining advantage is a lighter revision than an AIDL freeze.
+- **Open item 9 closes against B.** Then a sibling package bumps the component anyway, and C is the only option that keeps the interface still.
 
 ## Open items
 
 | # | Item |
 |---|---|
 | 1 | The capture control available today is selection at read time and a declared cadence. Filtering before serialisation is designed, not built. |
-| 2 | The vocabulary floor each component declares is configuration no tool reads, and the generator runs in no continuous-integration job. |
-| 3 | A feature profile names the vocabulary revision it was written against but is not validated against it. |
-| 4 | A frozen interface version carries `interface.yaml` but no `kvc` block, so it does not record which vocabulary revision it requires. The floor is declared in `current/` only. |
-| 5 | The pull-request body and the module documentation name four accessors where the interfaces carry one. |
+| 2 | The key set floor each component declares is configuration no tool reads, the generator runs in no continuous-integration job, and no key set has been revised. |
+| 3 | A feature profile names the key set revision it was written against but is not validated against it. |
+| 4 | A frozen interface version carries `interface.yaml` but no `kvc` block, so it does not record which key set revision it requires. The floor is declared in `current/` only. |
+| 5 | HAL.METRICS.19 specifies `setMetric`, which no interface carries. |
 | 6 | The declarations and the floor carry two positions today rather than three, so the patch position has nowhere to record a documentation-only revision. |
+| 7 | A rename derives a new identifier, so names are part of identity. An alias and deprecation rule is needed before a key is renamed rather than after. |
+| 8 | Whether a component must bump when an imported types-only package bumps. `release.sh:1786` says importers bump with the imported module; the hash gate at `:3213` suppresses a bump when the importer's own `.aidl` is byte-identical; and `videosink/0.2.0.0` pins a `videodecoder` version released three days after it. A `release.sh` dry-run on a scratch worktree settles it. |
 
 ---
 
-## Appendix A — adding a figure, step by step
+# Appendix A — adding a figure, step by step
 
-A requirement calls for a new figure at the sink, counting frames dropped because their presentation
-deadline had passed.
+A certification clause requires a new figure at the sink, counting frames dropped because their presentation deadline had passed.
 
-**Common to both options.** The figure is specified, typed, given its unit and kind, and traced to
-its requirement. A key is added to the component's vocabulary and the identifier is derived from the
-composed path with the unit and kind. No parcelable gains a member. The vendor that measures it
-implements the counter. A product that does not measure it answers `NOT_SUPPORTED` on that value if a
-caller names it, and omits it if the caller passed null.
+**Common to both options.** The figure is specified, typed, given its unit and kind, and traced to its clause. A key is added to the component's vocabulary and the identifier is derived from the composed path with the unit and kind. No parcelable gains a member. The vendor that measures it implements the counter. A product that does not measure it answers `NOT_SUPPORTED` on that value if a caller names it, and omits it if the caller passed null.
 
 **Under A, once the version is frozen.**
 
-1. The selector enum regenerates into the path the interface declares as its sources, so the
-   interface has changed.
-2. A frozen version cannot absorb it, so a new interface version directory is cut and the interface
-   copied forward.
+1. The selector enum regenerates into the path the interface declares as its sources, so the interface has changed.
+2. A frozen version cannot absorb it, so a new interface version directory is cut and the interface copied forward.
 3. The change goes through interface governance.
-4. Each vendor decides whether to migrate. The decision sits on that vendor's release train rather
-   than on the date the figure is needed, and migration is all or nothing, so taking this figure
-   means taking every other change in the version.
+4. Each vendor decides whether to migrate. The decision sits on that vendor's release train rather than on the certification date, and migration is all or nothing, so taking this figure means taking every other change in the version.
 5. The middleware carries code for both versions while products on the old one remain in the field.
 6. The test suite gains a version-scoped increment.
-7. Every layer above tracks which product carries which interface version.
 
 ```mermaid
 flowchart TB
@@ -427,7 +300,6 @@ flowchart TB
     VC["Vendor C — migrate?<br/>takes the whole version"]
     MW["middleware carries<br/>both versions"]
     TS["test suite gains a<br/>version increment"]
-    TRK["layers above track<br/>a version per product"]
     PROD["figure on a product"]
     DECL --> GEN --> NEWV --> GOV
     GOV --> VA --> PROD
@@ -435,7 +307,6 @@ flowchart TB
     GOV --> VC --> PROD
     GOV --> MW
     GOV --> TS
-    GOV --> TRK
     style DECL fill:#FCF3CF,color:#1a1a1a,stroke:#8a6d1f
     style GEN fill:#FADBD8,color:#1a1a1a,stroke:#922b21
     style NEWV fill:#F5B7B1,color:#1a1a1a,stroke:#922b21
@@ -445,21 +316,15 @@ flowchart TB
     style VC fill:#FDEBD0,color:#1a1a1a,stroke:#b9770e
     style MW fill:#D6EAF8,color:#1a1a1a,stroke:#1f618d
     style TS fill:#D6EAF8,color:#1a1a1a,stroke:#1f618d
-    style TRK fill:#D6EAF8,color:#1a1a1a,stroke:#1f618d
     style PROD fill:#ABEBC6,color:#1a1a1a,stroke:#1e7a4d
 ```
 
 **Under C.**
 
-1. The vocabulary revision publishes as a directory beside the interface versions, carrying the
-   declaration and its generated header. No interface file changes, no frozen hash moves, no
-   interface version is cut.
+1. Architecture publishes the vocabulary revision, on its cadence, as a directory beside the interface versions carrying the declaration and its generated header. No interface file changes, no frozen hash moves, no interface version is cut.
 2. The change goes through vocabulary review.
-3. The vendor that measures the figure selects that revision, compiles against the published header,
-   implements the counter and ships a driver build. It runs no generator, its interface version does
-   not change, and no other vendor does anything.
-4. The consumer selects the revision it wants, independently of what any vendor has adopted, and
-   names the identifier from the same published header.
+3. The vendor that measures the figure selects that revision, compiles against the published header, implements the counter and ships a driver build. It runs no generator, its interface version does not change, and no other vendor does anything.
+4. The consumer selects the revision it wants, independently of what any vendor has adopted, and names the identifier from the same published header.
 5. The test suite binds to the revision the product declares.
 
 ```mermaid
@@ -488,24 +353,15 @@ flowchart TB
     style NOOP fill:#EAECEE,color:#1a1a1a,stroke:#7b7d7d
 ```
 
-The declaration step is shared. What follows it differs: one path reaches a product through a new
-interface version and a migration decision per vendor, the other through a build the vendor was
-already shipping.
+The declaration step is shared. What follows it differs: one path reaches a product through a new interface version and a migration decision per vendor, the other through a build the vendor was already shipping.
 
----
+# Appendix B — one versioning system, or two
 
-## Appendix B — one versioning system, or two
+**The objection.** One number answers everything today. A product states its interface version and that settles what it implements. Separate the vocabulary and there are two numbers, the compatibility matrix gains a dimension, and every consumer reasons about both.
 
-**The objection.** One number answers everything today. A product states its interface version and
-that settles what it implements. Separate the key set and there are two numbers, the compatibility
-matrix gains a dimension, and every consumer reasons about both.
+**The second number already exists.** Each vocabulary carries a version and each component declares a minimum it requires. What is being decided is whether the interface signature continues to duplicate what that number states.
 
-**The second number already exists.** Each vocabulary carries a version and each component declares
-a minimum it requires. What is being decided is whether the interface signature continues to
-duplicate what that number states.
-
-**The placement is the mechanism.** A vocabulary sits beside the frozen interface versions, never
-inside one.
+**The placement is the mechanism.** A vocabulary sits beside the frozen interface versions, never inside one.
 
 ```text
 videosink/
@@ -593,13 +449,9 @@ flowchart LR
     style MOD fill:#FFFFFF,color:#1a1a1a,stroke:#7b7d7d
 ```
 
-Publishing revision 1.2.0 creates `kvc/1.2.0/` and touches no interface directory, so a vocabulary
-revision cannot release an interface even by accident. A frozen revision commits its generated
-header, so a consumer pinned to it reads the bytes the generator produced rather than a claim about
-them.
+Publishing revision 1.2.0 creates `kvc/1.2.0/` and touches no interface directory, so a key-set revision cannot release an interface even by accident. A frozen revision commits its generated header, so a consumer pinned to it reads the bytes the generator produced rather than a claim about them.
 
-**The two are not the same kind of statement**, and the declarations say so. Imports pin exactly,
-because ABI compatibility is exact:
+**The two are not the same kind of statement**, and the declarations say so. Imports pin exactly, because ABI compatibility is exact:
 
 ```yaml
 imports:
@@ -615,27 +467,22 @@ kvc:
   minimum: 1.1.0
 ```
 
-A floor does not multiply the matrix. An interface frozen against 1.1.0 keeps serving when the
-vocabulary reaches 1.3.4, and a caller built from 1.3.0 names a key the older platform lacks and is told
-so on that value.
+A floor does not multiply the matrix. An interface frozen against 1.1.0 keeps serving when the vocabulary reaches 1.3.4, and a caller built from 1.3.0 names a key the older platform lacks and is told so on that value.
 
-**The capability question sits on the value, not the version.** A consumer names a key, or passes
-null, and reads `SUPPORTED`, `NOT_SUPPORTED` or `NOT_AVAILABLE` per figure. `instance` is an
-attribute rather than part of an element's identifier for the same reason: how many decoders are live
-is a property of the moment, not of the contract. For an estate holding one contract across several
-silicon vendors with real capability variance, the per-value answer is what a version number was
-standing in for.
+**The capability question sits on the value, not the version.** A consumer names a key, or passes null, and reads `SUPPORTED`, `NOT_SUPPORTED` or `NOT_AVAILABLE` per figure. `instance` is an attribute rather than part of an element's identifier for the same reason: how many decoders are live is a property of the moment, not of the contract. For an estate holding one contract across several SoCs with real capability variance, the per-value answer is what a version number was standing in for.
 
-**A feature profile binds a product to a revision.** It is an instance of a vocabulary and names the
-revision it was written against, so it is the artefact a test suite binds to.
+**A feature profile binds a product to a revision.** It is an instance of a vocabulary and names the revision it was written against, so it is the artefact a test suite binds to.
 
 | | States | Varies by | Owner |
 |---|---|---|---|
 | Vocabulary (`.kvc`) | that `supportsAVSync` is a key, its type, and what it means | vocabulary revision | the module |
 | Feature profile (`hfp-*.yaml`) | that *this* product's video sink has `supportsAVSync: true` at 2 ms | product | the integration |
 
-Holding both in one file would couple a per-product value to a cross-product definition and force one
-release cadence on two owners who change for different reasons.
+Holding both in one file would couple a per-product value to a cross-product definition and force one release cadence on two owners who change for different reasons.
+
+**The cost.** Two artefacts are reviewed and versioned rather than one. The remaining gaps are in [Open items](#open-items).
+
+---
 
 ---
 
@@ -644,3 +491,7 @@ release cadence on two owners who change for different reasons.
 | Date | Author | Comments |
 | --- | --- | --- |
 | 17th September 2026 | G. Weatherup | Initial revision |
+| 17th September 2026 | G. Weatherup | Option C effort restated as two steps. |
+| 21st September 2026 | G. Weatherup | The Android atom pattern studied as a precedent and not a candidate. |
+| 22nd September 2026 | G. Weatherup | Rewritten against the Android 17 HAL tree. Both shapes Android uses are stated, with what each version bump carried, which teams changed shape and why, and Android's published guidance. Options are now A′, A, B (a sibling AIDL package, on the vehicle and gralloc precedent) and C. The release-count table and the Android atom section are withdrawn; the cost is per-release adoption, measured on the branch. A "What would change the answer" section replaces the decisions list. |
+| 22nd September 2026 | G. Weatherup | The selector is `long[]` on the branch. The parameter type is no longer part of the decision; what remains is where the generated enum file lives. |
