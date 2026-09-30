@@ -104,12 +104,12 @@ Breaking changes are permitted, so the major has to match on both sides.
 
 ```mermaid
 flowchart LR
-    C["client built against 0.2.2"]
-    C -. "unsupported — major not aligned" .-> A["vendor 0.1.x"]
-    C -. "unsupported — vendor behind client" .-> B["vendor 0.2.1"]
-    C -- "ok — exact" --> D["vendor 0.2.2"]
-    C -- "ok — vendor ahead" --> E["vendor 0.2.3"]
-    C -. "unsupported — major not aligned" .-> F["vendor 0.3.x"]
+    C["client built against 0.2.2.0"]
+    C -. "unsupported — major not aligned" .-> A["vendor 0.1.x.x"]
+    C -. "unsupported — vendor behind client" .-> B["vendor 0.2.1.0"]
+    C -- "ok — exact" --> D["vendor 0.2.2.0"]
+    C -- "ok — vendor ahead" --> E["vendor 0.2.3.0"]
+    C -. "unsupported — major not aligned" .-> F["vendor 0.3.x.x"]
 ```
 
 **The rule is alignment plus ordering:** `same major` **and** `vendor >= client`.
