@@ -267,7 +267,7 @@ flowchart LR
 
 **OK.** Each layer builds from its own manifest. One library per `(component, version)`, installed to that layer's mount.
 
-Requirements: VER-5, BLD-1, BLD-2, BLD-5, BLD-8
+Requirements: VER-5, VER-9, BLD-1, BLD-2, BLD-5, BLD-8
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -386,7 +386,8 @@ flowchart LR
 | VER-2 | A backwards-compatible pre-release change **MUST** bump **minor**. | 2, 3, 4, 7 | Met |
 | VER-3 | A pre-release change **MAY** break compatibility, and **MUST** bump **major**. The new major is developed while clients keep consuming the older released major. | 5, 6, 8–12 | Met |
 | VER-4 | A bugfix bump **MUST NOT** change the interface surface. | 3 | Met |
-| VER-5 | A released snapshot `<component>/<version>/` **MUST NOT** be modified after release. This applies to pre-release snapshots, not only to stable versions. | 14 | Gap #787, #828 |
+| VER-5 | A released snapshot `<component>/<version>/` **MUST NOT** be modified after release. This applies to pre-release snapshots, not only to stable versions. | 14 | Met |
+| VER-9 | A released snapshot **MUST** carry the contract only: AIDL, declared pins, hash and documentation. Its build files **MUST** be a symlink to the shared build, not a copy inside the snapshot. | 14 | Gap #828 |
 | VER-6 | Every service **MUST** report its version and contract hash. A client **MUST** check compatibility with `isCompatible()` before use. A development build (`notfrozen`) **MUST** be rejected in production. | 7–9, 16 | Met |
 | VER-7 | A component **MAY** be frozen to stable AIDL once its freeze criteria are met (SOP §7). From then its version is an integer from `V1`, changes are additive only, and every client/server pairing is compatible. A client ahead of the server **MUST** do full version checking and fallback. | 18 | Gap #857 |
 | VER-8 | A pre-release side and a stable side of the same component **MUST** be treated as incompatible. | 17 | Met |
