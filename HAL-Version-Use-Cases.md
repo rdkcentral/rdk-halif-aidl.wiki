@@ -1,8 +1,11 @@
-There are two kinds of freeze:
+Every version of an interface is **released** the same way: the version is tagged, and a new
+`<component>/<version>/` directory is created for it. That released directory never changes.
+This is what "frozen" means, and it is the same before and after stable AIDL. What changes at
+stable AIDL is the compatibility rule, not how a version is released:
 
-| Freeze | Version | What it guarantees |
+| Era | Version | Compatibility rule |
 |---|---|---|
-| **Pre-release** (era `0`, today) | `0.<major>.<minor>.<bugfix>` | A fixed released snapshot. Compatible within one major only |
+| **Pre-release** (era `0`, today) | `0.<major>.<minor>.<bugfix>` | A breaking change is allowed and bumps the major. Compatible within one major only |
 | **Stable AIDL** (era `1`+) | Single integer counting up: `V1`, `V2`, `V3` … | Additive only. Every version stays backwards compatible, so every pairing is compatible |
 
 In era `0` the vendor must be on the **same major** as the MW, **at or above** its minor
@@ -304,7 +307,7 @@ flowchart LR
 
 ### 16. Development build
 
-**Not supported in production.** A build from `current/` reports hash `notfrozen`. It is accepted only on dev images, with `allowUnfrozen`.
+**Not supported in production.** A build from `current/` is unreleased and reports hash `notfrozen`. It is accepted only on dev images, with `allowUnfrozen`.
 
 Requirements: VER-6, BLD-7, BLD-8
 
@@ -382,14 +385,14 @@ flowchart LR
 
 | ID | Requirement | UC | Status |
 |---|---|---|---|
-| VER-1 | Each component **MUST** be versioned and released independently, as `0.<major>.<minor>.<bugfix>` before the stable freeze. A component's version **MUST NOT** move because another component changed, except through a declared import (`common@0.2.0.0`). | 1–3 | Met |
+| VER-1 | Each component **MUST** be versioned and released independently, as `0.<major>.<minor>.<bugfix>` before stable AIDL. A component's version **MUST NOT** move because another component changed, except through a declared import (`common@0.2.0.0`). | 1–3 | Met |
 | VER-2 | A backwards-compatible pre-release change **MUST** bump **minor**. | 2, 3, 4, 7 | Met |
 | VER-3 | A pre-release change **MAY** break compatibility, and **MUST** bump **major**. The new major is developed while clients keep consuming the older released major. | 5, 6, 8–12 | Met |
 | VER-4 | A bugfix bump **MUST NOT** change the interface surface. | 3 | Met |
 | VER-5 | A released snapshot `<component>/<version>/` **MUST NOT** be modified after release. This applies to pre-release snapshots, not only to stable versions. | 14 | Met |
 | VER-9 | A released snapshot **MUST** carry the contract only: AIDL, declared pins, hash and documentation. Its build files **MUST** be a symlink to the shared build, not a copy inside the snapshot. | 14 | Gap #828 |
-| VER-6 | Every service **MUST** report its version and contract hash. A client **MUST** check compatibility with `isCompatible()` before use. A development build (`notfrozen`) **MUST** be rejected in production. | 7–9, 16 | Met |
-| VER-7 | A component **MAY** be frozen to stable AIDL once its freeze criteria are met (SOP §7). From then its version is an integer from `V1`, changes are additive only, and every client/server pairing is compatible. A client ahead of the server **MUST** do full version checking and fallback. | 18 | Gap #857 |
+| VER-6 | Every service **MUST** report its version and contract hash. A client **MUST** check compatibility with `isCompatible()` before use. An unreleased build (hash `notfrozen`) **MUST** be rejected in production. | 7–9, 16 | Met |
+| VER-7 | A component **MAY** move to stable AIDL once its criteria are met (SOP §7). Its first stable release is `V1`; from then its version is an integer from `V1`, changes are additive only, and every client/server pairing is compatible. A client ahead of the server **MUST** do full version checking and fallback. | 18 | Gap #857 |
 | VER-8 | A pre-release side and a stable side of the same component **MUST** be treated as incompatible. | 17 | Met |
 
 ### Consumption
