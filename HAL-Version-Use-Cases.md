@@ -378,7 +378,7 @@ flowchart LR
     S --> P["MW and vendor pins<br/>per layer manifest"]
     P --> C{"Same major,<br/>vendor ≥ MW?"}
     C -- "yes" --> OK["Runs"]
-    C -- "no" --> NO["Rejected at runtime<br/>and at integration"]
+    C -- "no" --> NO["Rejected by<br/>halcompat::isCompatible()"]
 ```
 
 ### Versioning
@@ -417,7 +417,7 @@ flowchart LR
 | <a id="bld-3"></a>BLD-3 | Client and server **MUST** each be buildable and testable in isolation against a chosen version, without the other side or a full product build. | 1 | Met |
 | <a id="bld-4"></a>BLD-4 | A common integration build **MUST** build MW and vendor against one baseline and call every interface over binder. | 4, 5 | Gap [#817](https://github.com/rdkcentral/rdk-halif-aidl/issues/817), [#815](https://github.com/rdkcentral/rdk-halif-aidl/issues/815) |
 | <a id="bld-5"></a>BLD-5 | Each layer **MUST** resolve its own libraries at runtime (per-layer `RUNPATH`). | 14 | Met |
-| <a id="bld-6"></a>BLD-6 | The integration build **MUST** fail when a vendor manifest is not aligned with the MW manifest per [CON-2](#con-2). Today the mismatch is found only at runtime. | 6, 12 | Gap: no ticket yet |
+| <a id="bld-6"></a>BLD-6 | The alignment in [CON-2](#con-2) **MUST** be checked with `halcompat::isCompatible()`, so a mismatch is reported, not found by failure. | 6, 12 | Met |
 | <a id="bld-7"></a>BLD-7 | Development builds (CI and merges to `develop`) **MAY** build any revision, pre-release and `current/` included. They are the development cycle and release nothing. | 16 | Met |
 | <a id="bld-8"></a>BLD-8 | The tip of the interface repository is not for consumption. A production build **MUST** consume approved, released, versioned component snapshots, chosen per component by that component's release strategy. It **MUST NOT** consume `develop` or `current/`. | 14, 16 | Met |
 
