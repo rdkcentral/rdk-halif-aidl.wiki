@@ -9,6 +9,8 @@ In era `0` the vendor must be on the **same major** as the MW, **at or above** i
 ([Versioning Guide](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/standards/versioning-guide.md)).
 Cases 1–16 are era `0`.
 
+Requirement IDs refer to [HAL Version Requirements](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Requirements).
+
 Blue = MW. Amber = vendor. Solid arrow = works. Dotted arrow = does not.
 
 ---
@@ -18,6 +20,8 @@ Blue = MW. Amber = vendor. Solid arrow = works. Dotted arrow = does not.
 ### 1. Same version
 
 **OK.**
+
+Requirements: VER-1, CON-1, CON-2, BLD-3
 
 ```mermaid
 flowchart LR
@@ -30,6 +34,8 @@ flowchart LR
 
 **OK.**
 
+Requirements: VER-1, VER-2, CON-2
+
 ```mermaid
 flowchart LR
     MW["MW<br/>videodecoder 0.2.1.0"]:::mw -- "ok — vendor ahead" --> V["Vendor<br/>videodecoder 0.2.3.0"]:::ven
@@ -41,6 +47,8 @@ flowchart LR
 
 **OK.**
 
+Requirements: VER-1, VER-2, VER-4, CON-2
+
 ```mermaid
 flowchart LR
     MW["MW<br/>videodecoder 0.2.1.0"]:::mw -- "ok — interface unchanged" --> V["Vendor<br/>videodecoder 0.2.1.1"]:::ven
@@ -51,6 +59,8 @@ flowchart LR
 ### 4. Several MW consumers on different minors
 
 **OK.** The vendor is at or above every consumer.
+
+Requirements: VER-2, CON-1, BLD-4
 
 ```mermaid
 flowchart LR
@@ -70,6 +80,8 @@ flowchart LR
 ### 5. SoC and OEM layers deliver on different cadences
 
 **OK.** Alignment is per component, not per layer.
+
+Requirements: VER-3, CON-2, CON-4, BLD-4
 
 ```mermaid
 flowchart LR
@@ -105,6 +117,8 @@ flowchart LR
 
 **OK.** The MW pins the lowest minor that every platform delivers.
 
+Requirements: VER-3, CON-3, BLD-6
+
 ```mermaid
 flowchart LR
     MW["Common MW<br/>videodecoder 0.2.1.0"]:::mw
@@ -122,6 +136,8 @@ flowchart LR
 
 **Not supported.** The MW may call methods the vendor does not implement. `isCompatible()` rejects it.
 
+Requirements: VER-2, VER-6
+
 ```mermaid
 flowchart LR
     MW["MW<br/>videodecoder 0.2.3.0"]:::mw -. "rejected — vendor behind" .-> V["Vendor<br/>videodecoder 0.2.1.0"]:::bad
@@ -133,6 +149,8 @@ flowchart LR
 
 **Not supported.**
 
+Requirements: VER-3, VER-6, CON-7
+
 ```mermaid
 flowchart LR
     MW["MW<br/>videodecoder 0.3.0.0"]:::mw -. "rejected — major not aligned" .-> V["Vendor<br/>videodecoder 0.2.3.0"]:::bad
@@ -143,6 +161,8 @@ flowchart LR
 ### 9. Vendor higher major
 
 **Not supported.**
+
+Requirements: VER-3, VER-6, CON-7
 
 ```mermaid
 flowchart LR
@@ -158,6 +178,8 @@ flowchart LR
 ### 10. One MW consumer moves to the next major
 
 **Undecided.** One vendor server serves one major. Either every consumer moves together, or the vendor serves both majors.
+
+Requirements: VER-3, CON-1, CON-6, CON-7, CON-8
 
 ```mermaid
 flowchart LR
@@ -176,6 +198,8 @@ flowchart LR
 ### 11. One vendor layer late on a major bump
 
 **OK.** The MW moves the components that are delivered and holds the rest.
+
+Requirements: VER-3, CON-2, CON-4, CON-7, CON-8
 
 ```mermaid
 flowchart LR
@@ -199,6 +223,8 @@ flowchart LR
 
 **Undecided.** Either the MW holds `0.2.x.x` everywhere, or it carries both majors and selects one at runtime, or it is built per platform.
 
+Requirements: VER-3, CON-3, CON-6, CON-7, CON-8, BLD-6
+
 ```mermaid
 flowchart LR
     subgraph MW["Common MW"]
@@ -216,6 +242,8 @@ flowchart LR
 ### 13. Two versions of a shared component in one process
 
 **Not supported.** Both libraries export identical symbols. The first one loaded wins, silently.
+
+Requirements: CON-5
 
 ```mermaid
 flowchart LR
@@ -239,6 +267,8 @@ flowchart LR
 
 **OK.** Each layer builds from its own manifest. One library per `(component, version)`, installed to that layer's mount.
 
+Requirements: VER-5, BLD-1, BLD-2, BLD-5, BLD-8
+
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
@@ -254,6 +284,8 @@ flowchart LR
 ### 15. Cross-layer import at a different version
 
 **OK across processes. Not supported in one process** (case 13).
+
+Requirements: CON-5, BLD-2
 
 ```mermaid
 flowchart LR
@@ -274,6 +306,8 @@ flowchart LR
 
 **Not supported in production.** A build from `current/` reports hash `notfrozen`. It is accepted only on dev images, with `allowUnfrozen`.
 
+Requirements: VER-6, BLD-7, BLD-8
+
 ```mermaid
 flowchart LR
     MW["MW<br/>videodecoder 0.2.1.0"]:::mw
@@ -291,6 +325,8 @@ flowchart LR
 
 **Not supported.** The era must match.
 
+Requirements: VER-8
+
 ```mermaid
 flowchart LR
     MW["MW<br/>videodecoder 0.2.3.0"]:::mw -. "rejected — era not aligned" .-> V["Vendor<br/>videodecoder V1"]:::bad
@@ -301,6 +337,8 @@ flowchart LR
 ### 18. Both in era 1
 
 **OK, in either direction.** A vendor ahead serves every earlier client. An MW ahead is supported only if it implements the full stable AIDL version check and fallback in [Client Usage of Stable AIDL](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/whitepapers/client_usage_of_stable_aidl.md).
+
+Requirements: VER-7
 
 ```mermaid
 flowchart LR

@@ -24,6 +24,7 @@ Where the published site and the repository disagree, the repository is correct.
 | [Whitepaper: Backwards Compatibility](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-Backwards-Compatibility-%E2%80%94-the-promise,-the-cost,-and-the-platform-decision) | What our interface contracts promise and what that costs. Written for product and programme readers — no engineering background assumed. |
 | [HAL Delivery & Versioning SOP](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Delivery-&-Versioning-Standard-Operating-Procedure-(SOP)) | How components are structured, versioned and released. |
 | [HAL Version Use Cases](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases) | Every MW/vendor version pairing, per layer and per platform, and whether it works. One diagram per case. |
+| [HAL Version Requirements](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Requirements) | Draft. Versioning, consumption, build, change control, prioritisation and RAG requirements, traced to the use cases. |
 
 Every page on this wiki is listed in the sidebar.
 
