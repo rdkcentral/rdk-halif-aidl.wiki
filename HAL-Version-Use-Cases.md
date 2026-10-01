@@ -24,7 +24,7 @@ Blue = MW. Amber = vendor. Solid arrow = works. Dotted arrow = does not.
 
 **OK.**
 
-Requirements: VER-1, CON-1, CON-2, BLD-3
+Requirements: [VER-1](#ver-1), [CON-1](#con-1), [CON-2](#con-2), [BLD-3](#bld-3)
 
 ```mermaid
 flowchart LR
@@ -37,7 +37,7 @@ flowchart LR
 
 **OK.**
 
-Requirements: VER-1, VER-2, CON-2
+Requirements: [VER-1](#ver-1), [VER-2](#ver-2), [CON-2](#con-2)
 
 ```mermaid
 flowchart LR
@@ -50,7 +50,7 @@ flowchart LR
 
 **OK.**
 
-Requirements: VER-1, VER-2, VER-4, CON-2
+Requirements: [VER-1](#ver-1), [VER-2](#ver-2), [VER-4](#ver-4), [CON-2](#con-2)
 
 ```mermaid
 flowchart LR
@@ -63,7 +63,7 @@ flowchart LR
 
 **OK.** The vendor is at or above every consumer.
 
-Requirements: VER-2, CON-1, BLD-4
+Requirements: [VER-2](#ver-2), [CON-1](#con-1), [BLD-4](#bld-4)
 
 ```mermaid
 flowchart LR
@@ -84,7 +84,7 @@ flowchart LR
 
 **OK.** Alignment is per component, not per layer.
 
-Requirements: VER-3, CON-2, CON-4, BLD-4
+Requirements: [VER-3](#ver-3), [CON-2](#con-2), [CON-4](#con-4), [BLD-4](#bld-4)
 
 ```mermaid
 flowchart LR
@@ -120,7 +120,7 @@ flowchart LR
 
 **OK.** The MW pins the lowest minor that every platform delivers.
 
-Requirements: VER-3, CON-3, BLD-6
+Requirements: [VER-3](#ver-3), [CON-3](#con-3), [BLD-6](#bld-6)
 
 ```mermaid
 flowchart LR
@@ -139,7 +139,7 @@ flowchart LR
 
 **Not supported.** The MW may call methods the vendor does not implement. `isCompatible()` rejects it.
 
-Requirements: VER-2, VER-6
+Requirements: [VER-2](#ver-2), [VER-6](#ver-6)
 
 ```mermaid
 flowchart LR
@@ -152,7 +152,7 @@ flowchart LR
 
 **Not supported.**
 
-Requirements: VER-3, VER-6, CON-7
+Requirements: [VER-3](#ver-3), [VER-6](#ver-6), [CON-7](#con-7)
 
 ```mermaid
 flowchart LR
@@ -165,7 +165,7 @@ flowchart LR
 
 **Not supported.**
 
-Requirements: VER-3, VER-6, CON-7
+Requirements: [VER-3](#ver-3), [VER-6](#ver-6), [CON-7](#con-7)
 
 ```mermaid
 flowchart LR
@@ -182,7 +182,7 @@ flowchart LR
 
 **Undecided.** One vendor server serves one major. Either every consumer moves together, or the vendor serves both majors.
 
-Requirements: VER-3, CON-1, CON-6, CON-7, CON-8
+Requirements: [VER-3](#ver-3), [CON-1](#con-1), [CON-6](#con-6), [CON-7](#con-7), [CON-8](#con-8)
 
 ```mermaid
 flowchart LR
@@ -202,7 +202,7 @@ flowchart LR
 
 **OK.** The MW moves the components that are delivered and holds the rest.
 
-Requirements: VER-3, CON-2, CON-4, CON-7, CON-8
+Requirements: [VER-3](#ver-3), [CON-2](#con-2), [CON-4](#con-4), [CON-7](#con-7), [CON-8](#con-8)
 
 ```mermaid
 flowchart LR
@@ -226,7 +226,7 @@ flowchart LR
 
 **Undecided.** Either the MW holds `0.2.x.x` everywhere, or it carries both majors and selects one at runtime, or it is built per platform.
 
-Requirements: VER-3, CON-3, CON-6, CON-7, CON-8, BLD-6
+Requirements: [VER-3](#ver-3), [CON-3](#con-3), [CON-6](#con-6), [CON-7](#con-7), [CON-8](#con-8), [BLD-6](#bld-6)
 
 ```mermaid
 flowchart LR
@@ -246,7 +246,7 @@ flowchart LR
 
 **Not supported.** Both libraries export identical symbols. The first one loaded wins, silently.
 
-Requirements: CON-5
+Requirements: [CON-5](#con-5)
 
 ```mermaid
 flowchart LR
@@ -270,7 +270,7 @@ flowchart LR
 
 **OK.** Each layer builds from its own manifest. One library per `(component, version)`, installed to that layer's mount.
 
-Requirements: VER-5, VER-9, BLD-1, BLD-2, BLD-5, BLD-8
+Requirements: [VER-5](#ver-5), [VER-9](#ver-9), [BLD-1](#bld-1), [BLD-2](#bld-2), [BLD-5](#bld-5), [BLD-8](#bld-8)
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -288,7 +288,7 @@ flowchart LR
 
 **OK across processes. Not supported in one process** (case 13).
 
-Requirements: CON-5, BLD-2
+Requirements: [CON-5](#con-5), [BLD-2](#bld-2)
 
 ```mermaid
 flowchart LR
@@ -309,7 +309,7 @@ flowchart LR
 
 **Not supported in production.** A build from `current/` is unreleased and reports hash `notfrozen`. It is accepted only on dev images, with `allowUnfrozen`.
 
-Requirements: VER-6, BLD-7, BLD-8
+Requirements: [VER-6](#ver-6), [BLD-7](#bld-7), [BLD-8](#bld-8)
 
 ```mermaid
 flowchart LR
@@ -328,7 +328,7 @@ flowchart LR
 
 **Not supported.** The era must match.
 
-Requirements: VER-8
+Requirements: [VER-8](#ver-8)
 
 ```mermaid
 flowchart LR
@@ -341,7 +341,7 @@ flowchart LR
 
 **OK, in either direction.** A vendor ahead serves every earlier client. An MW ahead is supported only if it implements the full stable AIDL version check and fallback in [Client Usage of Stable AIDL](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/whitepapers/client_usage_of_stable_aidl.md).
 
-Requirements: VER-7
+Requirements: [VER-7](#ver-7)
 
 ```mermaid
 flowchart LR
@@ -385,65 +385,65 @@ flowchart LR
 
 | ID | Requirement | UC | Status |
 |---|---|---|---|
-| VER-1 | Each component **MUST** be versioned and released independently, as `0.<major>.<minor>.<bugfix>` before stable AIDL. A component's version **MUST NOT** move because another component changed, except through a declared import (`common@0.2.0.0`). | 1–3 | Met |
-| VER-2 | A backwards-compatible pre-release change **MUST** bump **minor**. | 2, 3, 4, 7 | Met |
-| VER-3 | A pre-release change **MAY** break compatibility, and **MUST** bump **major**. The new major is developed while clients keep consuming the older released major. | 5, 6, 8–12 | Met |
-| VER-4 | A bugfix bump **MUST NOT** change the interface surface. | 3 | Met |
-| VER-5 | A released snapshot `<component>/<version>/` **MUST NOT** be modified after release. This applies to pre-release snapshots, not only to stable versions. | 14 | Met |
-| VER-9 | A released snapshot **MUST** carry the contract only: AIDL, declared pins, hash and documentation. Its build files **MUST** be a symlink to the shared build, not a copy inside the snapshot. | 14 | Gap [#828](https://github.com/rdkcentral/rdk-halif-aidl/issues/828) |
-| VER-6 | Every service **MUST** report its version and contract hash. A client **MUST** check compatibility with `isCompatible()` before use. An unreleased build (hash `notfrozen`) **MUST** be rejected in production. | 7–9, 16 | Met |
-| VER-7 | A component **MAY** move to stable AIDL once its criteria are met (SOP §7). Its first stable release is `V1`; from then its version is an integer from `V1`, changes are additive only, and every client/server pairing is compatible. A client ahead of the server **MUST** do full version checking and fallback. | 18 | Gap [#857](https://github.com/rdkcentral/rdk-halif-aidl/issues/857) |
-| VER-8 | A pre-release side and a stable side of the same component **MUST** be treated as incompatible. | 17 | Met |
+| <a id="ver-1"></a>VER-1 | Each component **MUST** be versioned and released independently, as `0.<major>.<minor>.<bugfix>` before stable AIDL. A component's version **MUST NOT** move because another component changed, except through a declared import (`common@0.2.0.0`). | 1–3 | Met |
+| <a id="ver-2"></a>VER-2 | A backwards-compatible pre-release change **MUST** bump **minor**. | 2, 3, 4, 7 | Met |
+| <a id="ver-3"></a>VER-3 | A pre-release change **MAY** break compatibility, and **MUST** bump **major**. The new major is developed while clients keep consuming the older released major. | 5, 6, 8–12 | Met |
+| <a id="ver-4"></a>VER-4 | A bugfix bump **MUST NOT** change the interface surface. | 3 | Met |
+| <a id="ver-5"></a>VER-5 | A released snapshot `<component>/<version>/` **MUST NOT** be modified after release. This applies to pre-release snapshots, not only to stable versions. | 14 | Met |
+| <a id="ver-9"></a>VER-9 | A released snapshot **MUST** carry the contract only: AIDL, declared pins, hash and documentation. Its build files **MUST** be a symlink to the shared build, not a copy inside the snapshot. | 14 | Gap [#828](https://github.com/rdkcentral/rdk-halif-aidl/issues/828) |
+| <a id="ver-6"></a>VER-6 | Every service **MUST** report its version and contract hash. A client **MUST** check compatibility with `isCompatible()` before use. An unreleased build (hash `notfrozen`) **MUST** be rejected in production. | 7–9, 16 | Met |
+| <a id="ver-7"></a>VER-7 | A component **MAY** move to stable AIDL once its criteria are met (SOP §7). Its first stable release is `V1`; from then its version is an integer from `V1`, changes are additive only, and every client/server pairing is compatible. A client ahead of the server **MUST** do full version checking and fallback. | 18 | Gap [#857](https://github.com/rdkcentral/rdk-halif-aidl/issues/857) |
+| <a id="ver-8"></a>VER-8 | A pre-release side and a stable side of the same component **MUST** be treated as incompatible. | 17 | Met |
 
 ### Consumption
 
 | ID | Requirement | UC | Status |
 |---|---|---|---|
-| CON-1 | Each consumer **MUST** choose, per component, the version it builds against: current, next, or both through a transition. The choice **MUST** stay in effect until that consumer changes it. | 1, 4, 10 | Met |
-| CON-2 | The vendor **MUST** deliver, per component, the same major as the MW, at or above the MW's minor. | 1–3, 5, 11 | Met (runtime check) |
-| CON-3 | The MW is common across vendor verticals. Its pin per component **MUST** be at or below the lowest minor that every target vertical delivers, on the same major. | 6, 12 | Proposed |
-| CON-4 | Alignment **MUST** be per component, not per layer or per vertical. A layer late on one component **MUST NOT** hold back the others. | 5, 11 | Met |
-| CON-5 | One process **MUST** hold one version of each component, until symbols are made version-distinct. | 13, 15 | Gap: decision needed |
-| CON-6 | A consumer moving to a new major while others stay on the old one **MUST** have a declared outcome: lockstep, or the vendor serves both majors. | 10, 12 | Gap: decision needed |
-| CON-7 | Every released major **MUST** stay available for consumption until every party consuming it has moved off it. | 8–12 | Proposed |
-| CON-8 | Moving to a later major **MUST** be planned across every party: each MW consumer and each vendor layer in each vertical. The plan states where each party is, the version it needs to reach, and when. | 10–12 | Proposed |
+| <a id="con-1"></a>CON-1 | Each consumer **MUST** choose, per component, the version it builds against: current, next, or both through a transition. The choice **MUST** stay in effect until that consumer changes it. | 1, 4, 10 | Met |
+| <a id="con-2"></a>CON-2 | The vendor **MUST** deliver, per component, the same major as the MW, at or above the MW's minor. | 1–3, 5, 11 | Met (runtime check) |
+| <a id="con-3"></a>CON-3 | The MW is common across vendor verticals. Its pin per component **MUST** be at or below the lowest minor that every target vertical delivers, on the same major. | 6, 12 | Proposed |
+| <a id="con-4"></a>CON-4 | Alignment **MUST** be per component, not per layer or per vertical. A layer late on one component **MUST NOT** hold back the others. | 5, 11 | Met |
+| <a id="con-5"></a>CON-5 | One process **MUST** hold one version of each component, until symbols are made version-distinct. | 13, 15 | Gap: decision needed |
+| <a id="con-6"></a>CON-6 | A consumer moving to a new major while others stay on the old one **MUST** have a declared outcome: lockstep, or the vendor serves both majors. | 10, 12 | Gap: decision needed |
+| <a id="con-7"></a>CON-7 | Every released major **MUST** stay available for consumption until every party consuming it has moved off it. | 8–12 | Proposed |
+| <a id="con-8"></a>CON-8 | Moving to a later major **MUST** be planned across every party: each MW consumer and each vendor layer in each vertical. The plan states where each party is, the version it needs to reach, and when. | 10–12 | Proposed |
 
 ### Build
 
 | ID | Requirement | UC | Status |
 |---|---|---|---|
-| BLD-1 | Each layer **MUST** build from its own versions manifest. The manifest is identifiable and reproducible: the released cohort at a repo tag. | 14 | Met |
-| BLD-2 | The closure **MUST** build every `(component, version)` a dependent links, one `lib<comp>-v<ver>-cpp.so` per version, installed under that layer's mount. | 14, 15 | Met |
-| BLD-3 | Client and server **MUST** each be buildable and testable in isolation against a chosen version, without the other side or a full product build. | 1 | Met |
-| BLD-4 | A common integration build **MUST** build MW and vendor against one baseline and call every interface over binder. | 4, 5 | Gap [#817](https://github.com/rdkcentral/rdk-halif-aidl/issues/817), [#815](https://github.com/rdkcentral/rdk-halif-aidl/issues/815) |
-| BLD-5 | Each layer **MUST** resolve its own libraries at runtime (per-layer `RUNPATH`). | 14 | Met |
-| BLD-6 | The integration build **MUST** fail when a vendor manifest is not aligned with the MW manifest per CON-2. Today the mismatch is found only at runtime. | 6, 12 | Gap: no ticket yet |
-| BLD-7 | Development builds (CI and merges to `develop`) **MAY** build any revision, pre-release and `current/` included. They are the development cycle and release nothing. | 16 | Met |
-| BLD-8 | The tip of the interface repository is not for consumption. A production build **MUST** consume approved, released, versioned component snapshots, chosen per component by that component's release strategy. It **MUST NOT** consume `develop` or `current/`. | 14, 16 | Met |
+| <a id="bld-1"></a>BLD-1 | Each layer **MUST** build from its own versions manifest. The manifest is identifiable and reproducible: the released cohort at a repo tag. | 14 | Met |
+| <a id="bld-2"></a>BLD-2 | The closure **MUST** build every `(component, version)` a dependent links, one `lib<comp>-v<ver>-cpp.so` per version, installed under that layer's mount. | 14, 15 | Met |
+| <a id="bld-3"></a>BLD-3 | Client and server **MUST** each be buildable and testable in isolation against a chosen version, without the other side or a full product build. | 1 | Met |
+| <a id="bld-4"></a>BLD-4 | A common integration build **MUST** build MW and vendor against one baseline and call every interface over binder. | 4, 5 | Gap [#817](https://github.com/rdkcentral/rdk-halif-aidl/issues/817), [#815](https://github.com/rdkcentral/rdk-halif-aidl/issues/815) |
+| <a id="bld-5"></a>BLD-5 | Each layer **MUST** resolve its own libraries at runtime (per-layer `RUNPATH`). | 14 | Met |
+| <a id="bld-6"></a>BLD-6 | The integration build **MUST** fail when a vendor manifest is not aligned with the MW manifest per [CON-2](#con-2). Today the mismatch is found only at runtime. | 6, 12 | Gap: no ticket yet |
+| <a id="bld-7"></a>BLD-7 | Development builds (CI and merges to `develop`) **MAY** build any revision, pre-release and `current/` included. They are the development cycle and release nothing. | 16 | Met |
+| <a id="bld-8"></a>BLD-8 | The tip of the interface repository is not for consumption. A production build **MUST** consume approved, released, versioned component snapshots, chosen per component by that component's release strategy. It **MUST NOT** consume `develop` or `current/`. | 14, 16 | Met |
 
 ### Change control
 
 | ID | Requirement | Status |
 |---|---|---|
-| CHG-1 | Every change **MUST** start as a GitHub issue, on a branch `feature/{issue}-{synopsis}`, merged through a PR. | Met |
-| CHG-2 | Every PR **MUST** carry exactly one change-class label. The label determines the version bump. | Met |
-| CHG-3 | The project's Interface Effect field (Major, CR-Major, New Interface, Minor, BugFix, Documentation, Infrastructure) **MUST** agree with the labels. One of the two is authoritative for the bump. | Gap [#825](https://github.com/rdkcentral/rdk-halif-aidl/issues/825), [#827](https://github.com/rdkcentral/rdk-halif-aidl/issues/827) |
-| CHG-4 | A Major or CR-Major change **MUST** link to the adoption plan for its new major (CON-8). | Proposed |
-| CHG-5 | Every programme ticket **MUST** carry its Jira link in the project's Jira field, and its committed date in End date. | Met |
+| <a id="chg-1"></a>CHG-1 | Every change **MUST** start as a GitHub issue, on a branch `feature/{issue}-{synopsis}`, merged through a PR. | Met |
+| <a id="chg-2"></a>CHG-2 | Every PR **MUST** carry exactly one change-class label. The label determines the version bump. | Met |
+| <a id="chg-3"></a>CHG-3 | The project's Interface Effect field (Major, CR-Major, New Interface, Minor, BugFix, Documentation, Infrastructure) **MUST** agree with the labels. One of the two is authoritative for the bump. | Gap [#825](https://github.com/rdkcentral/rdk-halif-aidl/issues/825), [#827](https://github.com/rdkcentral/rdk-halif-aidl/issues/827) |
+| <a id="chg-4"></a>CHG-4 | A Major or CR-Major change **MUST** link to the adoption plan for its new major ([CON-8](#con-8)). | Proposed |
+| <a id="chg-5"></a>CHG-5 | Every programme ticket **MUST** carry its Jira link in the project's Jira field, and its committed date in End date. | Met |
 
 ### Prioritisation
 
 | ID | Requirement | Status |
 |---|---|---|
-| PRI-1 | Every ticket scheduled into a milestone **MUST** carry a Priority (P0–P3) and a T-shirt estimate. | Proposed |
-| PRI-2 | Priority **MUST** follow delivery impact. **P0**: blocks a vendor or MW delivery of an aligned major. **P1**: an open breaking change against a GREEN component. **P2**: additive change. **P3**: documentation and infrastructure. | Proposed |
-| PRI-3 | A ticket closed or merged **MUST** carry the current milestone, never a future one, on both the PR and its linked issue. | Proposed |
+| <a id="pri-1"></a>PRI-1 | Every ticket scheduled into a milestone **MUST** carry a Priority (P0–P3) and a T-shirt estimate. | Proposed |
+| <a id="pri-2"></a>PRI-2 | Priority **MUST** follow delivery impact. **P0**: blocks a vendor or MW delivery of an aligned major. **P1**: an open breaking change against a GREEN component. **P2**: additive change. **P3**: documentation and infrastructure. | Proposed |
+| <a id="pri-3"></a>PRI-3 | A ticket closed or merged **MUST** carry the current milestone, never a future one, on both the PR and its linked issue. | Proposed |
 
 ### RAG
 
 | ID | Requirement | Status |
 |---|---|---|
-| RAG-1 | Every component **MUST** carry RED / AMBER / GREEN in `metadata.yaml` per SOP §4. GREEN means implementable by vendors at its current version. | Met |
-| RAG-2 | The RAG report **MUST** show open Major or CR changes against a GREEN component. | Gap [#802](https://github.com/rdkcentral/rdk-halif-aidl/issues/802) |
-| RAG-3 | A major bump on a GREEN component **MUST** go through a new review cycle before it merges. | Met (SOP §4) |
-| RAG-4 | Every RAG change **MUST** be diffed against the previous snapshot, so each upgrade and downgrade is explicit. | Met (daily snapshots) |
+| <a id="rag-1"></a>RAG-1 | Every component **MUST** carry RED / AMBER / GREEN in `metadata.yaml` per SOP §4. GREEN means implementable by vendors at its current version. | Met |
+| <a id="rag-2"></a>RAG-2 | The RAG report **MUST** show open Major or CR changes against a GREEN component. | Gap [#802](https://github.com/rdkcentral/rdk-halif-aidl/issues/802) |
+| <a id="rag-3"></a>RAG-3 | A major bump on a GREEN component **MUST** go through a new review cycle before it merges. | Met (SOP §4) |
+| <a id="rag-4"></a>RAG-4 | Every RAG change **MUST** be diffed against the previous snapshot, so each upgrade and downgrade is explicit. | Met (daily snapshots) |
