@@ -390,9 +390,9 @@ flowchart LR
 | VER-3 | A pre-release change **MAY** break compatibility, and **MUST** bump **major**. The new major is developed while clients keep consuming the older released major. | 5, 6, 8–12 | Met |
 | VER-4 | A bugfix bump **MUST NOT** change the interface surface. | 3 | Met |
 | VER-5 | A released snapshot `<component>/<version>/` **MUST NOT** be modified after release. This applies to pre-release snapshots, not only to stable versions. | 14 | Met |
-| VER-9 | A released snapshot **MUST** carry the contract only: AIDL, declared pins, hash and documentation. Its build files **MUST** be a symlink to the shared build, not a copy inside the snapshot. | 14 | Gap #828 |
+| VER-9 | A released snapshot **MUST** carry the contract only: AIDL, declared pins, hash and documentation. Its build files **MUST** be a symlink to the shared build, not a copy inside the snapshot. | 14 | Gap [#828](https://github.com/rdkcentral/rdk-halif-aidl/issues/828) |
 | VER-6 | Every service **MUST** report its version and contract hash. A client **MUST** check compatibility with `isCompatible()` before use. An unreleased build (hash `notfrozen`) **MUST** be rejected in production. | 7–9, 16 | Met |
-| VER-7 | A component **MAY** move to stable AIDL once its criteria are met (SOP §7). Its first stable release is `V1`; from then its version is an integer from `V1`, changes are additive only, and every client/server pairing is compatible. A client ahead of the server **MUST** do full version checking and fallback. | 18 | Gap #857 |
+| VER-7 | A component **MAY** move to stable AIDL once its criteria are met (SOP §7). Its first stable release is `V1`; from then its version is an integer from `V1`, changes are additive only, and every client/server pairing is compatible. A client ahead of the server **MUST** do full version checking and fallback. | 18 | Gap [#857](https://github.com/rdkcentral/rdk-halif-aidl/issues/857) |
 | VER-8 | A pre-release side and a stable side of the same component **MUST** be treated as incompatible. | 17 | Met |
 
 ### Consumption
@@ -415,9 +415,9 @@ flowchart LR
 | BLD-1 | Each layer **MUST** build from its own versions manifest. The manifest is identifiable and reproducible: the released cohort at a repo tag. | 14 | Met |
 | BLD-2 | The closure **MUST** build every `(component, version)` a dependent links, one `lib<comp>-v<ver>-cpp.so` per version, installed under that layer's mount. | 14, 15 | Met |
 | BLD-3 | Client and server **MUST** each be buildable and testable in isolation against a chosen version, without the other side or a full product build. | 1 | Met |
-| BLD-4 | A common integration build **MUST** build MW and vendor against one baseline and call every interface over binder. | 4, 5 | Gap #817, #815 |
-| BLD-5 | Each layer **MUST** resolve its own libraries at runtime (per-layer `RUNPATH`). | 14 | Gap linux_binder_idl#62 |
-| BLD-6 | The integration build **MUST** fail when a vendor manifest is not aligned with the MW manifest per CON-2. Today the mismatch is found only at runtime. | 6, 12 | Gap: new issue |
+| BLD-4 | A common integration build **MUST** build MW and vendor against one baseline and call every interface over binder. | 4, 5 | Gap [#817](https://github.com/rdkcentral/rdk-halif-aidl/issues/817), [#815](https://github.com/rdkcentral/rdk-halif-aidl/issues/815) |
+| BLD-5 | Each layer **MUST** resolve its own libraries at runtime (per-layer `RUNPATH`). | 14 | Met |
+| BLD-6 | The integration build **MUST** fail when a vendor manifest is not aligned with the MW manifest per CON-2. Today the mismatch is found only at runtime. | 6, 12 | Gap: no ticket yet |
 | BLD-7 | Development builds (CI and merges to `develop`) **MAY** build any revision, pre-release and `current/` included. They are the development cycle and release nothing. | 16 | Met |
 | BLD-8 | The tip of the interface repository is not for consumption. A production build **MUST** consume approved, released, versioned component snapshots, chosen per component by that component's release strategy. It **MUST NOT** consume `develop` or `current/`. | 14, 16 | Met |
 
@@ -427,7 +427,7 @@ flowchart LR
 |---|---|---|
 | CHG-1 | Every change **MUST** start as a GitHub issue, on a branch `feature/{issue}-{synopsis}`, merged through a PR. | Met |
 | CHG-2 | Every PR **MUST** carry exactly one change-class label. The label determines the version bump. | Met |
-| CHG-3 | The project's Interface Effect field (Major, CR-Major, New Interface, Minor, BugFix, Documentation, Infrastructure) **MUST** agree with the labels. One of the two is authoritative for the bump. | Gap #825, #827 |
+| CHG-3 | The project's Interface Effect field (Major, CR-Major, New Interface, Minor, BugFix, Documentation, Infrastructure) **MUST** agree with the labels. One of the two is authoritative for the bump. | Gap [#825](https://github.com/rdkcentral/rdk-halif-aidl/issues/825), [#827](https://github.com/rdkcentral/rdk-halif-aidl/issues/827) |
 | CHG-4 | A Major or CR-Major change **MUST** link to the adoption plan for its new major (CON-8). | Proposed |
 | CHG-5 | Every programme ticket **MUST** carry its Jira link in the project's Jira field, and its committed date in End date. | Met |
 
@@ -444,6 +444,6 @@ flowchart LR
 | ID | Requirement | Status |
 |---|---|---|
 | RAG-1 | Every component **MUST** carry RED / AMBER / GREEN in `metadata.yaml` per SOP §4. GREEN means implementable by vendors at its current version. | Met |
-| RAG-2 | The RAG report **MUST** show open Major or CR changes against a GREEN component. | Gap #802 |
+| RAG-2 | The RAG report **MUST** show open Major or CR changes against a GREEN component. | Gap [#802](https://github.com/rdkcentral/rdk-halif-aidl/issues/802) |
 | RAG-3 | A major bump on a GREEN component **MUST** go through a new review cycle before it merges. | Met (SOP §4) |
 | RAG-4 | Every RAG change **MUST** be diffed against the previous snapshot, so each upgrade and downgrade is explicit. | Met (daily snapshots) |

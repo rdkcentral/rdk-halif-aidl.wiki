@@ -246,6 +246,5 @@ are installed and where they look**.
 **Without this the failure is silent:** both stacks load the same library, and nothing
 reports an error.
 
-`linux_binder_idl#62` is open; PR #63 implements it and has been waiting since 3 September.
-A prerequisite for the client `.so`, not a tidy-up.
+Fixed by [linux_binder_idl PR #63](https://github.com/rdkcentral/linux_binder_idl/pull/63), merged 22 September ([#62](https://github.com/rdkcentral/linux_binder_idl/issues/62)).
 
