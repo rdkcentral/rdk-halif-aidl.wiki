@@ -2,6 +2,8 @@
 
 *How the RDK stack is built, versioned, tested and released.*
 
+*This is the idea behind the RDK-E model of component release: every component is released on its own, with a version number, and a product is assembled only from released components.*
+
 *A picture guide for product teams. Component names are real HAL modules; version numbers are examples.*
 
 ## Why this matters
