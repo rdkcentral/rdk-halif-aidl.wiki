@@ -21,6 +21,7 @@ Where the published site and the repository disagree, the repository is correct.
 
 | | |
 |---|---|
+| [Whitepaper: The Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-The-Brick-Model-%E2%80%94-how-the-RDK-stack-is-built,-versioned,-tested-and-released) | How the stack is built, versioned, tested and released, told in pictures. Written for product and programme readers — no engineering background assumed. |
 | [Whitepaper: Backwards Compatibility](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-Backwards-Compatibility-%E2%80%94-the-promise,-the-cost,-and-the-platform-decision) | What our interface contracts promise and what that costs. Written for product and programme readers — no engineering background assumed. |
 | [HAL Delivery & Versioning SOP](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Delivery-&-Versioning-Standard-Operating-Procedure-(SOP)) | How components are structured, versioned and released. |
 | [HAL Version Use Cases](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases) | Every MW/vendor version pairing, per layer and per platform, and whether it works, and the requirements behind them. One diagram per case. |
