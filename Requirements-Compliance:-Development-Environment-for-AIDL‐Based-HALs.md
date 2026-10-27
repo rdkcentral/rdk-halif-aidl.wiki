@@ -20,13 +20,87 @@ flowchart LR
 
 Each layer states, for each module, the interface version it builds and whether it implements that interface (the service side) or uses it (the client side). The vendor layer implements; the middleware uses.
 
+Each layer checks out the interface repository at the highest release tag that contains every version its manifest names. Every release keeps all earlier versions in their own `<module>/<version>/` subdirectories, so the highest tag serves older versions as well as new ones. The manifest together with that tag identifies the baseline.
+
+From V1 the major versions no longer have to match. Every version is backward compatible, so any pairing works, and a client newer than the service checks the service's version before calling newer methods ([VER-7](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#ver-7)).
+
+### Vendor layer
+
+```mermaid
+sequenceDiagram
+    participant VB as Vendor build
+    participant R as rdk-halif-aidl (release tag)
+    participant Img as Vendor image
+    participant SI as sysinit
+    participant SM as servicemanager
+    VB->>R: check out the highest tag holding<br/>every version in versions_baseline.yaml
+    VB->>R: build the interface library of each<br/>listed module and its dependencies
+    VB->>VB: build the HAL implementation<br/>of each listed module
+    VB->>Img: install libraries and services
+    Note over Img: a module not listed is not<br/>built, installed or registered
+    SI->>Img: start each installed HAL service
+    Img->>SM: register the service
+```
+
 The vendor layer owns the build baseline. Its `versions_baseline.yaml` names one exact released version for each module the vendor layer implements. The vendor layer builds the interface libraries at those versions, provides the implementation of each, and installs and registers the modules at sysinit. The file need not list every module: a module it does not list is not implemented by that vendor layer and has no service on the device.
 
-Each layer checks out the interface repository at the highest release tag that contains every version its manifest names. Every release keeps all earlier versions in their own `<module>/<version>/` subdirectories, so the highest tag serves older versions as well as new ones. The manifest together with that tag identifies the baseline.
+### Middleware
+
+```mermaid
+sequenceDiagram
+    participant MB as Middleware build
+    participant VB as Vendor baseline
+    participant R as rdk-halif-aidl (release tag)
+    participant C as Middleware client
+    participant S as Vendor HAL service
+    MB->>VB: read versions_baseline.yaml
+    MB->>MB: choose each module's version:<br/>same major, minor at or below the vendor's
+    MB->>R: check out the highest tag holding<br/>every chosen version
+    MB->>R: build the interface library<br/>of each module it uses
+    MB->>MB: build the clients
+    Note over C,S: at runtime
+    C->>S: look up the service
+    C->>S: getInterfaceVersion()
+    S-->>C: the service's version
+    alt isCompatible()
+        C->>S: use the interface
+    else incompatible, or no service registered
+        C->>C: reject and report the mismatch
+    end
+```
 
 The middleware builds its own manifest from the vendor's baseline. For each module, it uses the same major version as the vendor and a minor version at or below the vendor's, as set out in [HAL Version Use Cases](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases) ([CON-2](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#con-2)). A middleware build shared by several vendor verticals stays at or below the lowest minor version that every vertical delivers ([CON-3](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#con-3)). At runtime the client checks each pairing with `halcompat::isCompatible()` before use.
 
-From V1 the major versions no longer have to match. Every version is backward compatible, so any pairing works, and a client newer than the service checks the service's version before calling newer methods ([VER-7](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#ver-7)).
+### Worked example
+
+A vendor layer that implements three modules, built from release tag `0.23.0`:
+
+```yaml
+# versions_baseline.yaml (vendor layer)
+components:
+  avclock:      0.3.0.0
+  deepsleep:    0.1.1.0
+  videodecoder: 0.3.0.0
+```
+
+`avclock@0.3.0.0` imports `common@0.3.0.0`, so the vendor build also builds `common` at that version without listing it. `hdmicec` is not listed, so this device has no HDMI-CEC service.
+
+A middleware manifest built from that baseline:
+
+```yaml
+# middleware manifest
+components:
+  avclock:      0.3.0.0
+  deepsleep:    0.1.0.0
+  videodecoder: 0.2.0.1
+```
+
+| Module | Vendor implements | Middleware uses | Result |
+|---|---|---|---|
+| `avclock` | `0.3.0.0` | `0.3.0.0` | Valid: same version |
+| `deepsleep` | `0.1.1.0` | `0.1.0.0` | Valid: same major (1), middleware minor 0 is at or below the vendor's 1 |
+| `videodecoder` | `0.3.0.0` | `0.2.0.1` | Invalid: major 2 differs from the vendor's 3. The middleware has to move to `0.3.x.x`, and `isCompatible()` rejects the pairing at runtime |
+| `hdmicec` | not listed | must not be used | No service is registered, so the client finds nothing to connect to |
 
 ## Compliance
 
