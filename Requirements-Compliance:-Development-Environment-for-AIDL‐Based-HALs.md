@@ -22,7 +22,7 @@ Each layer states, for each module, the interface version it builds and whether 
 
 Each layer checks out the interface repository at the highest release tag that contains every version its manifest names. Every release keeps all earlier versions in their own `<module>/<version>/` subdirectories, so the highest tag serves older versions as well as new ones. The manifest together with that tag identifies the baseline.
 
-From V1 the major versions no longer have to match. Every version is backward compatible, so any pairing works, and a client newer than the service checks the service's version before calling newer methods ([VER-7](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#ver-7)).
+From V1 the major versions no longer have to match. Every version is backward compatible, so any pairing works, and a client newer than the service checks the service's version before calling newer methods ([VER-7](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#ver-7); [Client Usage of Stable AIDL](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/whitepapers/client_usage_of_stable_aidl.md)).
 
 ### Vendor layer
 
@@ -42,7 +42,7 @@ sequenceDiagram
     Img->>SM: register the service
 ```
 
-The vendor layer owns the build baseline. Its `versions_baseline.yaml` names one exact released version for each module the vendor layer implements. The vendor layer builds the interface libraries at those versions, provides the implementation of each, and installs and registers the modules at sysinit. The file need not list every module: a module it does not list is not implemented by that vendor layer and has no service on the device.
+The vendor layer owns the build baseline. Its `versions_baseline.yaml` names one exact released version for each module the vendor layer implements. The vendor layer builds the interface libraries at those versions, provides the implementation of each, and installs and registers the modules at sysinit. The build reads the baseline through `HALIF_VERSIONS_FILE` and installs to the vendor mount ([Yocto integration](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/standards/yocto_integration.md)). The file need not list every module: a module it does not list is not implemented by that vendor layer and has no service on the device.
 
 ### Middleware
 
@@ -69,7 +69,7 @@ sequenceDiagram
     end
 ```
 
-The middleware builds its own manifest from the vendor's baseline. For each module, it uses the same major version as the vendor and a minor version at or below the vendor's, as set out in [HAL Version Use Cases](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases) ([CON-2](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#con-2)). A middleware build shared by several vendor verticals stays at or below the lowest minor version that every vertical delivers ([CON-3](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#con-3)). At runtime the client checks each pairing with `halcompat::isCompatible()` before use.
+The middleware builds its own manifest from the vendor's baseline. For each module, it uses the same major version as the vendor and a minor version at or below the vendor's, as set out in [HAL Version Use Cases](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases) ([CON-2](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#con-2); [Versioning Guide](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/standards/versioning-guide.md); [Interface Version Alignment](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/whitepapers/interface_version_alignment.md)). A middleware build shared by several vendor verticals stays at or below the lowest minor version that every vertical delivers. That rule is proposed and not yet agreed ([CON-3](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#con-3)). At runtime the client checks each pairing with `halcompat::isCompatible()` before use.
 
 ### Worked example
 
@@ -116,3 +116,18 @@ components:
 | **REQ-PRD-1** Pre-V1 versions enter an image only by explicit choice | Met (with the client's build) | The version tells pre-V1 apart from V1 and later: a leading `0.` means pre-V1, and `getInterfaceVersion()` carries the same information as the era, read with `era()` in [halcompat.h](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/common/current/halcompat.h) (`1.0.0.0` encodes as 100000, above every `0.x.y.z`). In-development `current/` code can't reach a Yocto build, because the build planner only accepts released snapshots. The explicit choice is the vendor layer's baseline: only the modules and versions it lists are built and installed. |
 | **REQ-PRD-2-OUTLOOK** Immutable release baseline per software release | Met (with the client's build) | Frozen snapshots are immutable under the same governance as REQ-LIF-4, so a vendor baseline naming one frozen version per module always denotes the same definitions. The client's release process names that baseline after the software release it belongs to. |
 | **REQ-PRD-3-OUTLOOK** Same workflow from one release baseline to the next | Met | The manifest, isolated development and common build used before V1 apply unchanged between release baselines, through as many build baselines as the step needs. From V1 every version is backward compatible, which the audit enforces, so moving between baselines gets easier. |
+
+## References
+
+| Document | What it holds |
+|---|---|
+| [Requirements: Development Environment for AIDL-Based HALs](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Requirements:-Development-Environment-for-AIDL%E2%80%90Based-HALs) | The requirements assessed here. |
+| [HAL Delivery & Versioning SOP](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/governance/versioning-sop.md) | How components are versioned, reviewed, released and frozen. |
+| [HAL Version Use Cases](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases) | Every middleware and vendor version pairing, whether it works, and the rules behind it. |
+| [Versioning Guide](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/standards/versioning-guide.md) | The version scheme and the compatibility rule between client and service. |
+| [Third-Party Build Integration](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/standards/build_integration.md) | The per-module build contract a layer's build system follows. |
+| [Yocto integration](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/standards/yocto_integration.md) | The reference recipe: versions manifest, mount points and dependency resolution. |
+| [Client Usage of Stable AIDL](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/whitepapers/client_usage_of_stable_aidl.md) | How a client checks the service's version and falls back. |
+| [Interface Version Alignment](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/whitepapers/interface_version_alignment.md) | Aligning vendor wrapper versions with the HAL's major version. |
+| [halcompat.h](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/common/current/halcompat.h) | The version encoding and the `isCompatible()` runtime check. |
+| [Whitepaper: The Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-The-Brick-Model-%E2%80%94-how-the-RDK-stack-is-built,-versioned,-tested-and-released) | The same build, version and release story for product and programme readers. |

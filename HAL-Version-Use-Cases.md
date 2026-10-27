@@ -1,3 +1,34 @@
+**Status:** Draft. Requirements marked **Proposed** are not yet agreed.
+
+**Applies to:** rdk-halif-aidl 0.23.0 and later.
+
+## Purpose
+
+This document defines which pairings of middleware (MW) and vendor versions of a HAL module
+work, and the requirements on versioning, consumption, build and change control that make them
+work. It is written for architects, vendor and MW integrators, and release owners.
+
+## Scope
+
+In scope:
+
+- Version pairings, per module, between the MW (the client) and the vendor layer (the service),
+  before stable AIDL (era `0`) and after it (era `1`).
+- How each layer chooses, builds and checks the versions it uses.
+- The requirements those cases depend on: [Versioning](#versioning), [Consumption](#consumption),
+  [Build](#build), [Change control](#change-control), [Prioritisation](#prioritisation) and
+  [RAG](#rag).
+
+Out of scope: the design of individual HAL interfaces, the content of client and service
+implementations, and which modules a software release covers.
+
+The requirements here refine
+[Requirements: Development Environment for AIDL-Based HALs](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Requirements:-Development-Environment-for-AIDL%E2%80%90Based-HALs)
+for version pairing. The process that produces each version is the
+[HAL Delivery & Versioning SOP](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/governance/versioning-sop.md).
+
+## Versions and eras
+
 Every version of an interface is **released** the same way: the version is tagged, and a new
 `<component>/<version>/` directory is created for it. That released directory never changes.
 This is what "frozen" means, and it is the same before and after stable AIDL. What changes at
@@ -11,6 +42,8 @@ stable AIDL is the compatibility rule, not how a version is released:
 In era `0` the vendor must be on the **same major** as the MW, **at or above** its minor
 ([Versioning Guide](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/standards/versioning-guide.md)).
 Cases 1–16 are era `0`.
+
+## Reading the cases
 
 Requirement IDs refer to [Requirements](#requirements) at the end of this page.
 
@@ -427,7 +460,7 @@ flowchart LR
 |---|---|---|
 | <a id="chg-1"></a>CHG-1 | Every change **MUST** start as a GitHub issue, on a branch `feature/{issue}-{synopsis}`, merged through a PR. | Met |
 | <a id="chg-2"></a>CHG-2 | Every PR **MUST** carry exactly one change-class label. The label determines the version bump. | Met |
-| <a id="chg-3"></a>CHG-3 | The project's Interface Effect field (Major, CR-Major, New Interface, Minor, BugFix, Documentation, Infrastructure) **MUST** agree with the labels. One of the two is authoritative for the bump. | Gap [#825](https://github.com/rdkcentral/rdk-halif-aidl/issues/825), [#827](https://github.com/rdkcentral/rdk-halif-aidl/issues/827) |
+| <a id="chg-3"></a>CHG-3 | The project's Interface Effect field (Major, CR-Major, New Interface, Minor, BugFix, Documentation, Infrastructure) **MUST** agree with the labels. The Interface Effect field is authoritative for the bump; the labels mirror it. | Met [#825](https://github.com/rdkcentral/rdk-halif-aidl/issues/825), [#827](https://github.com/rdkcentral/rdk-halif-aidl/issues/827) |
 | <a id="chg-4"></a>CHG-4 | A Major or CR-Major change **MUST** link to the adoption plan for its new major ([CON-8](#con-8)). | Proposed |
 | <a id="chg-5"></a>CHG-5 | Every programme ticket **MUST** carry its Jira link in the project's Jira field, and its committed date in End date. | Met |
 
@@ -444,6 +477,5 @@ flowchart LR
 | ID | Requirement | Status |
 |---|---|---|
 | <a id="rag-1"></a>RAG-1 | Every component **MUST** carry RED / AMBER / GREEN in `metadata.yaml` per SOP §4. GREEN means implementable by vendors at its current version. | Met |
-| <a id="rag-2"></a>RAG-2 | The RAG report **MUST** show open Major or CR changes against a GREEN component. | Gap [#802](https://github.com/rdkcentral/rdk-halif-aidl/issues/802) |
 | <a id="rag-3"></a>RAG-3 | A major bump on a GREEN component **MUST** go through a new review cycle before it merges. | Met (SOP §4) |
 | <a id="rag-4"></a>RAG-4 | Every RAG change **MUST** be diffed against the previous snapshot, so each upgrade and downgrade is explicit. | Met (daily snapshots) |
