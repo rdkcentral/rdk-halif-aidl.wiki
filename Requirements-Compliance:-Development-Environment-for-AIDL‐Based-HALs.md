@@ -2,6 +2,30 @@ Assessment of [rdk-halif-aidl](https://github.com/rdkcentral/rdk-halif-aidl) rel
 
 **Split of responsibility.** rdk-halif-aidl defines, versions and releases the HAL interfaces, and supplies each released version as an immutable, self-contained snapshot. The client's build (vendor and middleware layers) chooses which versions it builds, records them as its build baseline, and builds them through the per-component contract. Where a requirement is met partly by the client's build, the table says so.
 
+## How the layers use a baseline
+
+```mermaid
+flowchart LR
+    subgraph V["Vendor layer"]
+        VB["versions_baseline.yaml<br/>module → exact version<br/>role: implements"] --> VL["Interface libraries<br/>at those versions"]
+        VB --> VI["HAL implementations<br/>at those versions"]
+        VI --> VS["sysinit installs and<br/>registers each listed module"]
+    end
+    subgraph M["Middleware"]
+        MM["Middleware manifest<br/>same major, minor at or<br/>below the vendor's<br/>role: uses"] --> ML["Interface libraries<br/>and clients"]
+    end
+    VB -- "baseline" --> MM
+    ML -. "binder, checked with<br/>isCompatible()" .-> VS
+```
+
+Each layer states, for each module, the interface version it builds and whether it implements that interface (the service side) or uses it (the client side). The vendor layer implements; the middleware uses.
+
+The vendor layer owns the build baseline. Its `versions_baseline.yaml` names one exact released version for each module the vendor layer implements. The vendor layer builds the interface libraries at those versions, provides the implementation of each, and installs and registers the modules at sysinit. The file need not list every module: a module it does not list is not implemented by that vendor layer and has no service on the device.
+
+The middleware builds its own manifest from the vendor's baseline. For each module, it uses the same major version as the vendor and a minor version at or below the vendor's, as set out in [HAL Version Use Cases](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases) ([CON-2](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#con-2)). A middleware build shared by several vendor verticals stays at or below the lowest minor version that every vertical delivers ([CON-3](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#con-3)). At runtime the client checks each pairing with `halcompat::isCompatible()` before use.
+
+From V1 the major versions no longer have to match. Every version is backward compatible, so any pairing works, and a client newer than the service checks the service's version before calling newer methods ([VER-7](https://github.com/rdkcentral/rdk-halif-aidl/wiki/HAL-Version-Use-Cases#ver-7)).
+
 ## Compliance
 
 | Req | Status | How it is met |
@@ -10,9 +34,9 @@ Assessment of [rdk-halif-aidl](https://github.com/rdkcentral/rdk-halif-aidl) rel
 | **REQ-LIF-2** Quotable `major.minor.bugfix` identifier for every pre-V1 revision | Met | Pre-V1 versions are `0.<generation>.<minor>.<patch>`. `release.sh` sets the number from each PR's change class: Major bumps the generation, Minor bumps minor, documentation bumps the patch. A removal is always released as Major, whatever the label says ([release.sh](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release.sh#L4138-L4140)). The number is also encoded into `getInterfaceVersion()`. The [Versioning SOP](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/governance/versioning-sop.md#L137-L146) lets a change remove a method that no client uses yet without a major bump. This is a transitional exception, and it is avoided wherever possible. |
 | **REQ-LIF-3** Pre-V1 revisions may break compatibility | Met | It is policy in the [Versioning SOP](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/governance/versioning-sop.md): a breaking change is allowed before V1 and bumps the generation, so consumers can see it from the version. |
 | **REQ-LIF-4** From V1, stable AIDL backward compatibility | Met | Frozen snapshots change only through the release architect, by reviewed and approved PRs. `release.sh --audit` rejects any breaking change to a component at V1 or later. The SOP requires a new, separately named interface for any break after V1. At runtime, [halcompat.h](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/common/current/halcompat.h) `isCompatible()` accepts any newer server from V1 onwards, and before V1 only a server of the same major generation and the same or a newer version. |
-| **REQ-LIF-5** Reproducible build baseline pinning one version per HAL | Met (with the client's build) | Every released version is committed side by side and is immutable, so a manifest of exact versions always gives the same definitions. The client's build creates and records that manifest; the recipe reads it through `HALIF_VERSIONS_FILE`. |
+| **REQ-LIF-5** Reproducible build baseline pinning one version per HAL | Met (with the client's build) | The vendor layer's `versions_baseline.yaml` is the build baseline: one exact released version for each module it implements ([How the layers use a baseline](#how-the-layers-use-a-baseline)). Every released version is committed side by side and never changes, so the same file always gives the same definitions. The middleware declares the baseline by building from it. The recipe reads a manifest through `HALIF_VERSIONS_FILE`. |
 | **REQ-CMP-1** Component developed in isolation against one chosen version | Met | Each version builds on its own from `<comp>/<ver>/CMakeLists.txt`, into `lib<comp>-v<ver>-cpp.so`, with headers under `include/<comp>/<ver>/`. `build_modules.sh <comp> --version X` builds one component without a product build. The owner chooses the version, and it stays fixed until they change it. |
 | **REQ-CMP-2** Component consumable by the common build | Met (with the client's build) | Each snapshot carries its generated C++ and declares its dependencies, so Yocto builds and installs it without manual steps ([Third-Party Build Integration](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/standards/build_integration.md)). CI tests this with real BitBake. The client's build records which client or service revision belongs to each baseline. |
-| **REQ-PRD-1** Pre-V1 versions enter an image only by explicit choice | Met (with the client's build) | The version tells pre-V1 apart from V1 and later: a leading `0.` means pre-V1, and `getInterfaceVersion()` carries the same information as the era, read with `era()` in [halcompat.h](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/common/current/halcompat.h) (`1.0.0.0` encodes as 100000, above every `0.x.y.z`). In-development `current/` code can't reach a Yocto build, because the build planner only accepts released snapshots. The explicit choice is the client's build selecting the versions in its manifest. |
-| **REQ-PRD-2-OUTLOOK** Immutable release baseline per software release | Met (with the client's build) | Frozen snapshots are immutable under the same governance as REQ-LIF-4, so a manifest naming one frozen version per HAL always denotes the same definitions. The client's release process names that manifest after the software release it belongs to. |
+| **REQ-PRD-1** Pre-V1 versions enter an image only by explicit choice | Met (with the client's build) | The version tells pre-V1 apart from V1 and later: a leading `0.` means pre-V1, and `getInterfaceVersion()` carries the same information as the era, read with `era()` in [halcompat.h](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/common/current/halcompat.h) (`1.0.0.0` encodes as 100000, above every `0.x.y.z`). In-development `current/` code can't reach a Yocto build, because the build planner only accepts released snapshots. The explicit choice is the vendor layer's baseline: only the modules and versions it lists are built and installed. |
+| **REQ-PRD-2-OUTLOOK** Immutable release baseline per software release | Met (with the client's build) | Frozen snapshots are immutable under the same governance as REQ-LIF-4, so a vendor baseline naming one frozen version per module always denotes the same definitions. The client's release process names that baseline after the software release it belongs to. |
 | **REQ-PRD-3-OUTLOOK** Same workflow from one release baseline to the next | Met | The manifest, isolated development and common build used before V1 apply unchanged between release baselines, through as many build baselines as the step needs. From V1 every version is backward compatible, which the audit enforces, so moving between baselines gets easier. |
