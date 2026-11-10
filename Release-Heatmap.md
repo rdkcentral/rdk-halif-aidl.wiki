@@ -1,6 +1,6 @@
 # Release heatmap
 
-_Generated 2026-11-10 17:38 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
+_Generated 2026-11-10 17:41 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
 
 117 open issues. A ticket on several components counts once on each. Each cell lists its tickets, most urgent first, as a badge coloured by its change class; each PR that closes a ticket is on the line below it, marked ↳:
 
