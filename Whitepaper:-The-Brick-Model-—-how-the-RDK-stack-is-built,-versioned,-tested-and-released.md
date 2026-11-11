@@ -31,7 +31,7 @@ Only the vendor wall differs between products. Middleware and app are the same r
 
 ![Development: teams make new bricks, on their own clock](images/brick-model/p2-development.png)
 
-Teams work on their own clock and can be years ahead of what products ship. Their work in progress ("develop") is never used in a product. A brick exists only when the team stamps a version on it, tests it on its own, and puts it in the **store**. One version may bundle many changes.
+Teams work on their own clock and can be years ahead of what products ship. Their work in progress ("develop") is never used in a product. A brick exists only when the team stamps a version on it, tests it on its own, and puts it in the **store**. One version may bundle many changes. A brick stays in the store for as long as any wall uses it.
 
 ![A group: bricks at their own versions, released as one unit](images/brick-model/p7-group.png)
 
@@ -56,6 +56,12 @@ If a brick fails, its team fixes it and stamps a new version, or the pick list g
 ![Image assembly: the RM chooses one release per layer](images/brick-model/p10-image-assembly.png)
 
 The **Release Manager** (a product role) builds a product from whole walls on the shelf, choosing the previous, current or next version of each. It never touches bricks and can never choose a wall that has not passed.
+
+![Walls of different ages build one product](images/brick-model/p12-mixed-ages.png)
+
+The walls in a product do not have to be the same age. A vendor wall built last year, with an older release of the build tools (Yocto), can sit under a middleware wall built this week. Image assembly only packs finished walls into an image and never remakes a brick, so when a wall was built, and with which release of the tools, makes no difference. Assembly is the same job for every product and every release: it is given the version of each wall and nothing else.
+
+This holds within one generation. An old wall fits for as long as the gold section it was built against is unchanged.
 
 ![Before a product takes a new layer, we compare test results](images/brick-model/p6-comparison.png)
 
@@ -99,6 +105,7 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 | What will an upgrade change? | The same tests are run on old and new; the difference is the answer. |
 | Does assembly rebuild anything? | No. The brick that ships is the brick that was tested. |
 | Can we replace one feature only? | Where that feature has its own top-down test, yes. |
+| Must every wall be rebuilt when the build tools are upgraded? | No. A wall built with an older release of the tools still fits, within one generation. |
 | When is a big rebuild needed? | When the gold section changes, which only happens at a new generation (RDK9 to RDK10). |
 
 ## Appendix: the words
@@ -110,7 +117,7 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 | Wall | A layer: vendor, middleware or application, with its own version number |
 | Gold section (VSI) | Vendor-supplied libraries used by every wall; fixed for a whole generation. Vendor System Interface, like Android's VNDK |
 | HAL | The join between the middleware wall and the vendor wall; a vendor can add to it without breaking the wall above |
-| Store | Where finished, versioned bricks live |
+| Store | Where finished, versioned bricks live, for as long as any wall uses them |
 | Shelf | Where tested, versioned walls live |
 | Pick list | The exact version of every brick (or wall) that goes into a build |
 | Layer Release Manager (LRM) | Engineering team that builds and tests walls from a pick list |
