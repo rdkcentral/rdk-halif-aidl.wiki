@@ -6,12 +6,13 @@
 
 ## Summary
 
-Open-source software is made of bricks like any other: each has a name and a fixed version, is built once, and lives in the store. Three rules are added for it.
+Open-source software is made of bricks like any other: each has a name and a fixed version. Four rules are added for it.
 
 | Rule | What it fixes |
 | --- | --- |
 | **One gate.** The OSS Group signs every open-source brick in, against written acceptance criteria. | Who decides what ships |
 | **Two sets.** Only the supported set ships. The open set is for building and trying. | What carries a promise of tests and security fixes |
+| **Built once by each wall.** A wall that picks a brick configures it, builds it and stores the package. It is never built again. | Where the binary comes from |
 | **Our own clock.** Each wall pins its own open-source versions in its pick list. The build tools do not choose them. | When a version changes, and why |
 
 ## Three sizes
@@ -38,7 +39,7 @@ A request for a new open-source brick, or for a newer version of one, can come f
 | A product | A requirement that needs a feature of a newer version |
 | An engineering team | A feature under development depends on it |
 
-The OSS Group signs the brick in against written acceptance criteria, which cover the features it is needed for and its security fixes. Nothing open-source reaches a product any other way.
+The OSS Group consumes the brick, tests it and approves it against written acceptance criteria, which cover the features it is needed for and its security fixes. What it approves is the source at one fixed version, ready for a wall to use. Nothing open-source reaches a product any other way.
 
 ## 2. Two sets
 
@@ -74,7 +75,22 @@ At every release of an open-source brick or group, the OSS Group tests it for co
 
 A security fix to a supported version is a new release of that brick, so it passes the same test before a wall can pick it.
 
-## 5. Each wall, its own copies, its own clock
+## 5. Built once by each wall
+
+![Approved once; built once by each wall](images/brick-model/p21-oss-build-once.png)
+
+Approval does not build the brick for a product. Each wall that picks an approved brick does that once, for itself.
+
+| Step | Vendor wall | Middleware wall |
+| --- | --- | --- |
+| Configure | For the SoC ideally; for the platform at worst | For the middleware |
+| Build | Once, for 32-bit and 64-bit as required, ideally with common compiler switches | The same |
+| Store | In the opkg package repository | In the opkg package repository |
+| Use | Taken into the vendor wall from the repository | Consumed into the middleware wall from the repository |
+
+After that the brick is never built again. Every later release of the wall, and every product image, uses the stored package.
+
+## 6. Each wall, its own copies, its own clock
 
 ![Each wall picks its open source on its own clock](images/brick-model/p15-oss-clock.png)
 
@@ -89,7 +105,7 @@ The walls therefore move separately. A vendor wall may keep the versions it pick
 
 The exception is the gold section. Only libraries that the walls share live there, and they change on a long cadence, at a new generation.
 
-## 6. Independent of the build system
+## 7. Independent of the build system
 
 ![The pick list decides; the build tools only pack](images/brick-model/p19-oss-build.png)
 
@@ -98,7 +114,7 @@ The build tools (Yocto and OpenEmbedded) have releases of their own, and each re
 | | Decides the version | Does the work |
 | --- | --- | --- |
 | Pick list | Yes: it names every open-source version in the wall | |
-| Build tools | No | Build the named version once, and pack what the pick list names |
+| Build tools | No | Build the named version once for the wall, and pack what the pick list names |
 
 A wall can move to a newer release of the build tools and keep every open-source version it had. It can also take one newer library without moving the tools.
 
@@ -125,6 +141,7 @@ Ubuntu governs its open source with the same two sets. The table gives the match
 | Whether build-only dependencies of a supported brick may come from the open set, as in Ubuntu | OSS Group |
 | Which open-source libraries change between releases of the build tools | Architecture |
 | How two versions of one library sit in one image, one in each wall | Architecture |
+| The common compiler switches, and how 32-bit and 64-bit packages are laid out in the opkg repository | Architecture |
 | Who, outside the owning team, may change a supported brick | OSS Group |
 
 ## The words

@@ -19,7 +19,7 @@
 # */
 
 """Draw the pictures for the open-source deep dive of the Brick Model:
-p17-oss-life, p18-oss-test, p19-oss-build and p20-oss-scale. Writes SVGs into the directory given;
+p17-oss-life, p18-oss-test, p19-oss-build, p20-oss-scale and p21-oss-build-once. Writes SVGs into the directory given;
 render each with rsvg-convert -w 2000."""
 import os
 import sys
@@ -252,9 +252,55 @@ def scale(path):
     write(path, o)
 
 
+def build_once(path):
+    o = list(HEAD)
+    o.append(scope(0))
+    o.append(text(80, 95, "Approved once; built once by each wall", 52, weight="bold"))
+    o.append(text(80, 145, "The OSS Group approves the source. Each wall configures it, builds it, "
+                           "and stores the package. It is never built again.", 26, MUTED))
+
+    o.append(panel(60, 192, 420, 816, "#fdf7e6"))
+    o.append(badge(116, 248, 1, "#8a6a00"))
+    o.append(text(164, 260, "Approved", 34, weight="bold"))
+    o += brick(270, 500, 30, "openssl v3", 24)
+    o.append(text(270, 690, "Ready for use", 30, weight="bold", anchor="middle"))
+    o.append(text(270, 732, "the source, at one version,", 24, MUTED, anchor="middle"))
+    o.append(text(270, 764, "consumed, tested, approved", 24, MUTED, anchor="middle"))
+    o.append(text(270, 796, "by the OSS Group", 24, MUTED, anchor="middle"))
+
+    rows = ((192, "Vendor wall", "#1f7a45", "#eef8f1",
+             (("Configure", "for the SoC ideally,", "the platform at worst"),
+              ("Build", "32/64-bit as needed;", "common switches, ideally"),
+              ("Store", "opkg package repository", ""),
+              ("Use", "into the vendor wall", "from the repository"))),
+            (610, "Middleware wall", "#1857a8", "#f1f5fc",
+             (("Configure", "for the middleware", ""),
+              ("Build", "32/64-bit as needed;", "common switches, ideally"),
+              ("Store", "opkg package repository", ""),
+              ("Use", "consumed into the", "middleware wall"))))
+    for y, name, col, fill, steps in rows:
+        o.append(arrow(484, y + 199, 556, y + 199))
+        o.append(panel(560, y, 1380, 398, fill))
+        o.append(text(600, y + 62, name, 32, col, "bold"))
+        for i, (head, l1, l2) in enumerate(steps):
+            x = 600 + i * 335
+            o.append('<rect x="%d" y="%d" width="295" height="230" rx="16" fill="#ffffff" stroke="%s" '
+                     'stroke-width="2.5"/>' % (x, y + 110, col))
+            o.append(badge(x + 50, y + 165, i + 1, col))
+            o.append(text(x + 96, y + 177, head, 30, weight="bold"))
+            o.append(text(x + 24, y + 250, l1, 20, MUTED))
+            o.append(text(x + 24, y + 282, l2, 20, MUTED))
+            if i < 3:
+                o.append(arrow(x + 297, y + 225, x + 333, y + 225))
+    o.append(text(1250, 1068, "Never built again: every later release of the wall, and every image, "
+                              "uses the stored package.", 26, INK, "bold", anchor="middle"))
+    write(path, o)
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     life(os.path.join(out, "p17-oss-life.svg"))
     test(os.path.join(out, "p18-oss-test.svg"))
     build(os.path.join(out, "p19-oss-build.svg"))
     scale(os.path.join(out, "p20-oss-scale.svg"))
+    build_once(os.path.join(out, "p21-oss-build-once.svg"))

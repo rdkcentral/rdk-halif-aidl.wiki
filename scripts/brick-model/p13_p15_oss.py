@@ -93,8 +93,8 @@ def gate(path):
     o = list(HEAD)
     o.append(scope(0, 1))
     o.append(text(80, 95, "Open source comes in through one gate", 52, weight="bold"))
-    o.append(text(80, 145, "Anyone can ask. The OSS Group signs it in. "
-                           "After that it is a brick like any other.", 26, MUTED))
+    o.append(text(80, 145, "Anyone can ask. The OSS Group consumes it, tests it and approves it. "
+                           "Then it is ready for a wall to use.", 26, MUTED))
 
     o.append(panel(60, 192, 600, 868, "#f1f5fc"))
     o.append(badge(116, 248, 1, "#1a5fc0"))
@@ -127,12 +127,12 @@ def gate(path):
 
     o.append(panel(1400, 192, 540, 868, "#f6f7f9"))
     o.append(badge(1456, 248, 3, "#4a5261"))
-    o.append(text(1504, 260, "Stamped and stored", 34, weight="bold"))
+    o.append(text(1504, 260, "Approved: ready for use", 34, weight="bold"))
     o += oss_brick(1600, 470, 34, "openssl v3", 27)
-    o.append(text(1670, 770, "An open-source brick", 30, weight="bold", anchor="middle"))
-    o.append(text(1670, 810, "one fixed version, built once", 26, MUTED, anchor="middle"))
-    o.append(text(1670, 900, "Walls pick it from the store", 24, MUTED, style="italic", anchor="middle"))
-    o.append(text(1670, 932, "by version, like any other brick.", 24, MUTED, style="italic", anchor="middle"))
+    o.append(text(1670, 770, "An approved brick", 30, weight="bold", anchor="middle"))
+    o.append(text(1670, 810, "the source, at one fixed version", 26, MUTED, anchor="middle"))
+    o.append(text(1670, 900, "Each wall that picks it configures", 24, MUTED, style="italic", anchor="middle"))
+    o.append(text(1670, 932, "and builds it once, for itself.", 24, MUTED, style="italic", anchor="middle"))
     o.append("</svg>")
     open(path, "w").write("\n".join(o))
 
