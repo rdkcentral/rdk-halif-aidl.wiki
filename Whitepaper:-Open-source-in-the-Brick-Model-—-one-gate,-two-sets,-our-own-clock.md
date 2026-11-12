@@ -103,6 +103,10 @@ Each wall carries its own copies of the open-source libraries it uses, and its p
 
 The walls therefore move separately. A vendor wall may keep the versions it picked years ago while the middleware wall picks newer ones, and one product image can hold two versions of the same library, one in each wall.
 
+![Each brick is consumed on its own cadence](images/brick-model/p22-oss-cadence.png)
+
+Inside a wall, each brick is consumed on its own cadence too. A wall release changes only the bricks its pick list changes, each for its own reason, and a newer version of one brick never brings newer versions of the others with it.
+
 The exception is the gold section. Only libraries that the walls share live there, and they change on a long cadence, at a new generation.
 
 ## 7. Independent of the build system
@@ -117,6 +121,22 @@ The build tools (Yocto and OpenEmbedded) have releases of their own, and each re
 | Build tools | No | Build the named version once for the wall, and pack what the pick list names |
 
 A wall can move to a newer release of the build tools and keep every open-source version it had. It can also take one newer library without moving the tools.
+
+## 8. A security fix after approval
+
+![A security fix after approval](images/brick-model/p23-oss-security-fix.png)
+
+A fix to a brick that is already in the supported set is a new version of that brick, and takes the same path as any version.
+
+| Step | Who | What happens |
+| --- | --- | --- |
+| 1 | Upstream | A fix for a vulnerability (CVE) is published |
+| 2 | OSS Group | Takes the fix into each version a wall uses, tests the brick and its groups, and approves the new version |
+| 3 | Each wall that uses it | Names the new version in its pick list, configures it as before, builds it once, and stores the package |
+| 4 | Layer Release Manager | Tests the wall again and releases it as a new wall version |
+| 5 | Release Manager | Takes the new wall into the product, and rolls it out in stages |
+
+A wall that does not use that version does nothing.
 
 ## How Ubuntu does the same thing
 
@@ -142,6 +162,8 @@ Ubuntu governs its open source with the same two sets. The table gives the match
 | Which open-source libraries change between releases of the build tools | Architecture |
 | How two versions of one library sit in one image, one in each wall | Architecture |
 | The common compiler switches, and how 32-bit and 64-bit packages are laid out in the opkg repository | Architecture |
+| Who watches upstream for vulnerabilities in supported bricks, and how soon a fix must reach a wall | OSS Group |
+| What makes a security fix serious enough for a wall to take it | OSS Group |
 | Who, outside the owning team, may change a supported brick | OSS Group |
 
 ## The words

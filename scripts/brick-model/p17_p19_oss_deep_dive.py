@@ -19,7 +19,8 @@
 # */
 
 """Draw the pictures for the open-source deep dive of the Brick Model:
-p17-oss-life, p18-oss-test, p19-oss-build, p20-oss-scale and p21-oss-build-once. Writes SVGs into the directory given;
+p17-oss-life, p18-oss-test, p19-oss-build, p20-oss-scale, p21-oss-build-once,
+p22-oss-cadence and p23-oss-security-fix. Writes SVGs into the directory given;
 render each with rsvg-convert -w 2000."""
 import os
 import sys
@@ -32,7 +33,7 @@ GOLD, RED = "#c98a00", "#ac1c31"
 MARKERS = "".join(
     '<marker id="%s" markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="30" refX="22" refY="15" '
     'orient="auto"><path d="M0,2 L28,15 L0,28 z" fill="%s"/></marker>' % m
-    for m in (("g", GOLD), ("r", RED))) + "</defs>"
+    for m in (("g", GOLD), ("r", RED), ("b", "#1857a8"))) + "</defs>"
 
 
 def write(path, o):
@@ -297,6 +298,93 @@ def build_once(path):
     write(path, o)
 
 
+def cadence(path):
+    o = list(HEAD)
+    o.append(scope(0))
+    o.append(text(80, 95, "Each brick is consumed on its own cadence", 52, weight="bold"))
+    o.append(text(80, 145, "A wall release changes only the bricks its pick list changes. "
+                           "Open source does not move as a train.", 26, MUTED))
+    o.append(panel(60, 192, 1880, 868, "#f6f7f9"))
+    x0, x1, blue = 520, 1860, "#1857a8"
+    rel = ((700, "wall v6"), (1050, "wall v7"), (1400, "wall v8"), (1750, "wall v9"))
+
+    o.append(text(110, 298, "Middleware wall", 30, blue, "bold"))
+    o.append(text(110, 332, "its releases", 23, blue, style="italic"))
+    o.append(line("M%d,300 L%d,300" % (x0, x1), blue, "a", 6).replace("url(#a)", "url(#b)"))
+    for x, lab in rel:
+        o.append('<path d="M%d,322 L%d,800" stroke="#c9d1dc" stroke-width="3" stroke-dasharray="4 8"/>' % (x, x))
+        o.append('<circle cx="%d" cy="300" r="13" fill="%s"/>' % (x, blue))
+        o.append(text(x, 262, lab, 25, INK, "bold", anchor="middle"))
+
+    def row(y, name, segs, note_x, note, col=MUTED):
+        o.append(text(110, y + 10, name, 30, weight="bold"))
+        for a, b, lab, fill in segs:
+            o.append('<rect x="%d" y="%d" width="%d" height="64" rx="12" fill="%s" stroke="#6b7280" '
+                     'stroke-width="2.5"/>' % (a + 4, y - 32, b - a - 8, fill))
+            o.append(text((a + b) / 2, y + 9, lab, 25, INK, "bold", anchor="middle"))
+        o.append(text(note_x, y + 66, note, 22, col, "bold", anchor="middle"))
+
+    row(440, "openssl", ((x0, 1050, "v1", "#e3e6eb"), (1050, x1, "v3", "#c3c8d1")),
+        1050, "changed at wall v7: a product requirement", "#1857a8")
+    row(590, "curl", ((x0, 1400, "v7", "#e3e6eb"), (1400, x1, "v8", "#c3c8d1")),
+        1400, "changed at wall v8: a security fix", "#8a6a00")
+    row(740, "zlib", ((x0, x1, "v1", "#e3e6eb"),),
+        1190, "no reason to change: it stays through every release")
+
+    o.append('<rect x="110" y="850" width="1780" height="170" rx="18" fill="#ffffff" stroke="#c9d1dc" '
+             'stroke-width="2"/>')
+    o.append(text(150, 912, "One brick, one decision", 28, weight="bold"))
+    o.append(text(560, 912, "Each change is asked for, approved and picked for that brick alone.", 26, MUTED))
+    o.append(text(150, 976, "No train", 28, weight="bold"))
+    o.append(text(560, 976, "A newer version of one brick never brings newer versions of the others with it.",
+                  26, MUTED))
+    write(path, o)
+
+
+def security_fix(path):
+    o = list(HEAD)
+    o.append(scope(0, 1))
+    o.append(text(80, 95, "A security fix after approval", 52, weight="bold"))
+    o.append(text(80, 145, "A fix is a new version of the brick. It takes the same path as any version, "
+                           "and only the walls that use it move.", 26, MUTED))
+    steps = (("Fix published", "#4a5261", "#f6f7f9",
+              ("upstream fixes a", "vulnerability (CVE)", "in a supported brick")),
+             ("OSS Group", "#8a6a00", "#fdf7e6",
+              ("fix taken into each", "version a wall uses;", "brick and groups tested;", "new version approved")),
+             ("Walls that use it", "#4a5261", "#f6f7f9",
+              ("pick list names the", "new version; configured", "as before, built once,", "stored in opkg")),
+             ("Wall gate", "#4a5261", "#f6f7f9",
+              ("the wall is tested", "again and released", "as a new wall version")),
+             ("Product gate", "#4a5261", "#f6f7f9",
+              ("the Release Manager", "takes the new wall;", "rollout in stages")))
+    for i, (head, col, fill, lines) in enumerate(steps):
+        x = 60 + i * 384
+        o.append(panel(x, 192, 344, 700, fill))
+        o.append(badge(x + 52, 248, i + 1, col))
+        o.append(text(x + 92, 259, head, 25, weight="bold"))
+        for j, l in enumerate(lines):
+            o.append(text(x + 172, 640 + j * 40, l, 24, MUTED, anchor="middle"))
+        if i < 4:
+            o.append(arrow(x + 346, 540, x + 382, 540))
+    o += brick(232, 440, 24, "3.0.1", 24)
+    o.append(text(232, 560, "vulnerable", 24, RED, "bold", anchor="middle"))
+    o += brick(616, 440, 24, "3.0.2", 24)
+    o.append(text(616, 560, "fixed", 24, "#1f7a45", "bold", anchor="middle"))
+    o.append(chip(1000, 400, "openssl 3.0.2"))
+    o.append(chip(1000, 460, "opkg package"))
+    o.append(text(1000, 560, "built once", 24, "#1f7a45", "bold", anchor="middle"))
+    g = Iso(1352, 380, 24)
+    g.wall(0, 0, 0, "blue", "v7.1", 28)
+    o += g.out
+    o.append(tick(1768, 450))
+    o.append(text(1768, 560, "to customers", 24, "#1f7a45", "bold", anchor="middle"))
+    o.append('<rect x="60" y="930" width="1880" height="130" rx="18" fill="#ffffff" stroke="#c9d1dc" '
+             'stroke-width="2"/>')
+    o.append(text(110, 1006, "A wall that does not use that version does nothing.", 28, weight="bold"))
+    o.append(text(990, 1006, "An older version still in a shipping wall gets its own fixed version.", 26, MUTED))
+    write(path, o)
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     life(os.path.join(out, "p17-oss-life.svg"))
@@ -304,3 +392,5 @@ if __name__ == "__main__":
     build(os.path.join(out, "p19-oss-build.svg"))
     scale(os.path.join(out, "p20-oss-scale.svg"))
     build_once(os.path.join(out, "p21-oss-build-once.svg"))
+    cadence(os.path.join(out, "p22-oss-cadence.svg"))
+    security_fix(os.path.join(out, "p23-oss-security-fix.svg"))
