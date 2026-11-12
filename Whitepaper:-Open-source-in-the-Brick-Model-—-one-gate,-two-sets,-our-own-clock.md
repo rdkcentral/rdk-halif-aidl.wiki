@@ -17,6 +17,10 @@ Open-source software is made of bricks like any other: each has a name and a fix
 
 ## Three sizes
 
+![Open source is a pile of bricks, each at its own version](images/brick-model/p26-oss-pile.png)
+
+Open source is not one thing with one version. It is a pile of components, each at its own version, with some kept at two versions and some released together as a group.
+
 ![Three sizes of open source](images/brick-model/p20-oss-scale.png)
 
 Open source in a product runs to hundreds of bricks, so every picture on this page says which size it is about, in the strip at its top right.

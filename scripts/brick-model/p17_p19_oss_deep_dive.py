@@ -20,16 +20,23 @@
 
 """Draw the pictures for the open-source deep dive of the Brick Model:
 p17-oss-life, p18-oss-test, p19-oss-build, p20-oss-scale, p21-oss-build-once,
-p22-oss-cadence, p23-oss-security-fix, p24-ubuntu-sets and p25-ubuntu-cve. Writes SVGs into the directory given;
+p22-oss-cadence, p23-oss-security-fix, p24-ubuntu-sets, p25-ubuntu-cve and p26-oss-pile. Writes SVGs into the directory given;
 render each with rsvg-convert -w 2000."""
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from p12_mixed_ages import Iso, text, badge  # noqa: E402
+from p12_mixed_ages import Iso, COL, text, badge  # noqa: E402
 from p13_p15_oss import HEAD, MUTED, INK, GREY, panel, tick, arrow, chip, oss_group, scope  # noqa: E402
 
 GOLD, RED = "#c98a00", "#ac1c31"
+COL.update({
+    "orange": ("#f6a35a", "#ee7d1c", "#c0620f", "#96500f", "#f9bb84"),
+    "teal": ("#3fb3bd", "#149aa6", "#0f7882", "#0b5d65", "#63c4cc"),
+    "purple": ("#9a7fe0", "#7656cf", "#5b40a6", "#463181", "#b29cea"),
+    "yellow": ("#f3cf55", "#e6b41a", "#b98f10", "#8f6f0c", "#f7dc80"),
+    "tan": ("#d9bb7d", "#c9a44f", "#a0843f", "#7a6530", "#e4cc9a"),
+})
 MARKERS = "".join(
     '<marker id="%s" markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="30" refX="22" refY="15" '
     'orient="auto"><path d="M0,2 L28,15 L0,28 z" fill="%s"/></marker>' % m
@@ -486,6 +493,48 @@ def ubuntu_cve(path):
     write(path, o)
 
 
+def pile(path):
+    o = list(HEAD)
+    o.append(scope(2))
+    o.append(text(80, 95, "Open source is a pile of bricks, each at its own version", 52, weight="bold"))
+    o.append(text(80, 145, "Hundreds of components, every one with its own version number. "
+                           "The picture shows twelve.", 26, MUTED))
+    o.append(panel(60, 192, 1300, 868, "#f6f7f9"))
+    g = Iso(610, 300, 40)
+    g.brick(0, 0, -0.35, 20.4, 14.2, 0.35, "tan", studs=False)
+    cols = ((("openssl v1", "red"), ("openssl v3", "red"), ("zlib v1", "teal"), ("glib v2", "blue")),
+            (("sqlite v3", "purple"), ("dbus v1", "green"), ("libpng v1", "yellow"), ("freetype v2", "grey")),
+            (("expat v2", "teal"), ("nghttp2 v1", "orange"), ("c-ares v1", "orange"), ("curl v8", "orange")))
+    items = []
+    for c, col in enumerate(cols):
+        for r, (lab, colour) in enumerate(col):
+            on_plate = c == 2 and r > 0
+            items.append((0.5 + c * 6.5, 0.5 + r * 3.6, 0.35 if on_plate else 0, lab, colour))
+    g.brick(13.1, 3.7, 0, 6.8, 10.1, 0.35, "yellow", studs=False)
+    for x, y, z, lab, colour in sorted(items, key=lambda t: (t[1], t[0])):
+        g.brick(x, y, z, 6, 2, 1.0, colour)
+        g.face_text(x + 0.3, y + 2, z + 0.3, lab, 25)
+    o += g.out
+    ax, ay = g.p(19.9, 9.5, 0.15)
+    o.append('<path d="M%.0f,%.0f L1150,952" stroke="#a37a00" stroke-width="3.5" fill="none"/>' % (ax, ay))
+    o.append('<rect x="1030" y="950" width="300" height="56" rx="28" fill="#f2b600" stroke="#a37a00" '
+             'stroke-width="3"/>')
+    o.append(text(1180, 987, "web group v4", 26, "#6b5200", "bold", anchor="middle"))
+
+    o.append(panel(1400, 192, 540, 868, "#ffffff"))
+    notes = (("One brick", ("one component", "at one version")),
+             ("Same colour, twice", ("one component at two", "versions: both are kept", "while a wall uses each")),
+             ("A plate of its own", ("a group: bricks released", "together under one", "group version")),
+             ("No common version", ("the pile has no version", "of its own; each brick", "moves when it needs to")))
+    y = 270
+    for head, lines in notes:
+        o.append(text(1450, y, head, 30, weight="bold"))
+        for j, l in enumerate(lines):
+            o.append(text(1450, y + 42 + j * 34, l, 25, MUTED))
+        y += 60 + len(lines) * 34 + 38
+    write(path, o)
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     life(os.path.join(out, "p17-oss-life.svg"))
@@ -497,3 +546,4 @@ if __name__ == "__main__":
     security_fix(os.path.join(out, "p23-oss-security-fix.svg"))
     ubuntu_sets(os.path.join(out, "p24-ubuntu-sets.svg"))
     ubuntu_cve(os.path.join(out, "p25-ubuntu-cve.svg"))
+    pile(os.path.join(out, "p26-oss-pile.svg"))
