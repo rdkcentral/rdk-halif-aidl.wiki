@@ -19,14 +19,14 @@
 # */
 
 """Draw the pictures for the open-source deep dive of the Brick Model:
-p17-oss-life, p18-oss-test and p19-oss-build. Writes SVGs into the directory given;
+p17-oss-life, p18-oss-test, p19-oss-build and p20-oss-scale. Writes SVGs into the directory given;
 render each with rsvg-convert -w 2000."""
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from p12_mixed_ages import Iso, text, badge  # noqa: E402
-from p13_p15_oss import HEAD, MUTED, INK, GREY, panel, tick, arrow, chip, oss_group  # noqa: E402
+from p13_p15_oss import HEAD, MUTED, INK, GREY, panel, tick, arrow, chip, oss_group, scope  # noqa: E402
 
 GOLD, RED = "#c98a00", "#ac1c31"
 MARKERS = "".join(
@@ -62,6 +62,7 @@ def brick(cx, cy, u, label, size):
 
 def life(path):
     o = list(HEAD)
+    o.append(scope(0))
     o.append(text(80, 95, "The life of one version", 52, weight="bold"))
     o.append(text(80, 145, "A version is signed in once, fixed for as long as a wall uses it, "
                            "and goes back when none does.", 26, MUTED))
@@ -116,6 +117,7 @@ def life(path):
 
 def test(path):
     o = list(HEAD)
+    o.append(scope(0, 1))
     o.append(text(80, 95, "The gate is also a test", 52, weight="bold"))
     o.append(text(80, 145, "At every release, the OSS Group tests the brick on its own "
                            "and each group it belongs to.", 26, MUTED))
@@ -149,6 +151,7 @@ def test(path):
 
 def build(path):
     o = list(HEAD)
+    o.append(scope(2))
     o.append(text(80, 95, "The pick list decides; the build tools only pack", 52, weight="bold"))
     o.append(text(80, 145, "A newer release of the build tools offers newer open source. "
                            "A wall takes it only if its pick list says so.", 26, MUTED))
@@ -164,6 +167,7 @@ def build(path):
         y = 470 + i * 84
         o.append(tick(182, y - 9))
         o.append(text(220, y, s_, 28, weight="bold"))
+    o.append(text(220, 706, "and every other one", 24, MUTED, style="italic"))
     o.append(text(330, 820, "Names every version", 30, weight="bold", anchor="middle"))
     o.append(text(330, 862, "changed only for a product", 25, MUTED, anchor="middle"))
     o.append(text(330, 894, "requirement or a security fix", 25, MUTED, anchor="middle"))
@@ -202,8 +206,55 @@ def build(path):
     write(path, o)
 
 
+def scale(path):
+    o = list(HEAD)
+    o.append(text(80, 95, "Three sizes of open source", 52, weight="bold"))
+    o.append(text(80, 145, "The gate and the test work on one brick or one group at a time. "
+                           "The supported set is everything that has passed.", 26, MUTED))
+
+    o.append(panel(60, 192, 540, 640, "#f6f7f9"))
+    o.append(badge(116, 248, 1, "#4a5261"))
+    o.append(text(164, 260, "One brick", 34, weight="bold"))
+    o += brick(330, 440, 34, "openssl 3.0.1", 22)
+    o.append(text(330, 640, "One component, one version", 28, weight="bold", anchor="middle"))
+    o.append(text(330, 682, "asked for, tested, signed in", 25, MUTED, anchor="middle"))
+    o.append(text(330, 714, "and picked by a wall, by version", 25, MUTED, anchor="middle"))
+
+    o.append(panel(730, 192, 540, 640, "#f6f7f9"))
+    o.append(badge(786, 248, 2, "#4a5261"))
+    o.append(text(834, 260, "A group", 34, weight="bold"))
+    o += oss_group(900, 380, 30)
+    for i, s_ in enumerate(("curl v8", "openssl v3", "nghttp2 v1", "zlib v1")):
+        o.append(chip(1160, 340 + i * 56, s_))
+    o.append(text(1000, 640, "Bricks released together", 28, weight="bold", anchor="middle"))
+    o.append(text(1000, 682, "each at its own version; tested", 25, MUTED, anchor="middle"))
+    o.append(text(1000, 714, "and signed in as one unit", 25, MUTED, anchor="middle"))
+
+    o.append(panel(1400, 192, 540, 640, "#fdf7e6"))
+    o.append(badge(1456, 248, 3, "#8a6a00"))
+    o.append(text(1504, 260, "The supported set", 34, weight="bold"))
+    for r in range(4):
+        for c in range(5):
+            g = Iso(1470 + c * 92 + (r % 2) * 30, 345 + r * 62, 10)
+            g.brick(0, 0, 0, 4, 2, 1.0, "grey")
+            o += g.out
+    o.append(text(1670, 640, "Hundreds of bricks", 28, weight="bold", anchor="middle"))
+    o.append(text(1670, 682, "some at several versions;", 25, MUTED, anchor="middle"))
+    o.append(text(1670, 714, "a catalogue walls pick from", 25, MUTED, anchor="middle"))
+
+    o.append('<rect x="60" y="870" width="1880" height="190" rx="18" fill="#ffffff" stroke="#c9d1dc" '
+             'stroke-width="2"/>')
+    o.append(text(110, 935, "One brick or one group", 28, weight="bold"))
+    o.append(text(520, 935, "is what goes through the gate, what is tested, and what a pick list names.", 26, MUTED))
+    o.append(text(110, 1015, "The supported set", 28, "#8a6a00", "bold"))
+    o.append(text(520, 1015, "is never released or tested as one thing. It grows one brick or group at a time.",
+                  26, MUTED))
+    write(path, o)
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     life(os.path.join(out, "p17-oss-life.svg"))
     test(os.path.join(out, "p18-oss-test.svg"))
     build(os.path.join(out, "p19-oss-build.svg"))
+    scale(os.path.join(out, "p20-oss-scale.svg"))

@@ -35,6 +35,22 @@ HEAD = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox=
         'refX="22" refY="15" orient="auto"><path d="M0,2 L28,15 L0,28 z" fill="%s"/></marker></defs>' % GREY]
 
 
+def scope(*on):
+    """Top-right strip saying how much open source the picture is about."""
+    labels = ("one brick", "a group", "all open source")
+    out, x = [], 1940.0
+    for i in (2, 1, 0):
+        w = 30 + len(labels[i]) * 11.6
+        x -= w
+        hit = i in on
+        out.append('<rect x="%.0f" y="14" width="%.0f" height="36" rx="18" fill="%s" stroke="%s" '
+                   'stroke-width="2"/>' % (x, w, INK if hit else "#ffffff", INK if hit else "#c9d1dc")
+                   + text(x + w / 2, 39, labels[i], 19, "#ffffff" if hit else GREY, "bold", anchor="middle"))
+        x -= 12
+    out.append(text(x - 4, 39, "This picture is about:", 19, MUTED, anchor="end"))
+    return "".join(out)
+
+
 def panel(x, y, w, h, fill):
     return ('<rect x="%d" y="%d" width="%d" height="%d" rx="28" fill="%s" stroke="#c9d1dc" '
             'stroke-width="2"/>' % (x, y, w, h, fill))
@@ -75,6 +91,7 @@ def oss_group(ox, oy, u):
 
 def gate(path):
     o = list(HEAD)
+    o.append(scope(0, 1))
     o.append(text(80, 95, "Open source comes in through one gate", 52, weight="bold"))
     o.append(text(80, 145, "Anyone can ask. The OSS Group signs it in. "
                            "After that it is a brick like any other.", 26, MUTED))
@@ -128,6 +145,7 @@ def chip(x, y, s_, stroke="#8a9099", fill="#ffffff", ink=INK):
 
 def clock(path):
     o = list(HEAD)
+    o.append(scope(0))
     o.append(text(80, 95, "Each wall picks its open source on its own clock", 52, weight="bold"))
     o.append(text(80, 145, "The build tools have releases of their own. "
                            "They do not decide which open-source versions a product ships.", 26, MUTED))
@@ -185,6 +203,7 @@ def clock(path):
 
 def tiers(path):
     o = list(HEAD)
+    o.append(scope(2))
     o.append(text(80, 95, "Two sets of open source; only one ships", 52, weight="bold"))
     o.append(text(80, 145, "Engineers can try anything. A product is built only from what the OSS Group "
                            "has signed in.", 26, MUTED))

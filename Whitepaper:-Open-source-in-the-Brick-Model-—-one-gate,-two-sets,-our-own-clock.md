@@ -14,6 +14,18 @@ Open-source software is made of bricks like any other: each has a name and a fix
 | **Two sets.** Only the supported set ships. The open set is for building and trying. | What carries a promise of tests and security fixes |
 | **Our own clock.** Each wall pins its own open-source versions in its pick list. The build tools do not choose them. | When a version changes, and why |
 
+## Three sizes
+
+![Three sizes of open source](images/brick-model/p20-oss-scale.png)
+
+Open source in a product runs to hundreds of bricks, so every picture on this page says which size it is about, in the strip at its top right.
+
+| Size | What it is | What happens at this size |
+| --- | --- | --- |
+| One brick | One component at one version | Asked for, tested, signed in, picked by a wall |
+| A group | Bricks released together, each at its own version | Tested and signed in as one unit |
+| All open source | The supported set: every brick and group that has passed | Nothing. It is a catalogue, and grows one brick or group at a time |
+
 ## 1. One gate
 
 ![Open source comes in through one gate](images/brick-model/p13-oss-gate.png)
