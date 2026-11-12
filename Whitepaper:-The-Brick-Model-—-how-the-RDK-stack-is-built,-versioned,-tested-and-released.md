@@ -91,6 +91,18 @@ There is always a known-good fallback, so a failure never means choosing between
 
 The goal is to replace one feature, say HDMI-CEC, without a whole new release: its bricks across the walls swapped as one column. That is only safe when the feature has its own test that runs from the top down through every brick it owns. Much of today's stack is older than this model, so features are being turned into swappable columns one at a time.
 
+## 7. Open source: one gate, our own clock
+
+![Open source comes in through one gate](images/brick-model/p13-oss-gate.png)
+
+Open-source software is made of bricks like any other: each has a name and a fixed version, is built once, and lives in the store. What differs is who decides. A request for a new open-source brick, or a newer version of one, can come from the community, from a product requirement, or from an engineering team that needs it for a feature. The **OSS Group** signs it in against written acceptance criteria, covering the features it is needed for and its security fixes. Nothing open-source reaches the store any other way.
+
+![Open source moves on our clock](images/brick-model/p15-oss-clock.png)
+
+The open-source bricks are released together, as an **open-source release**, on a clock the OSS Group sets. Between releases a brick changes only for a fix, most often a security fix, and every fix goes through the same gate. A newer upstream version waits for the next open-source release.
+
+That clock is ours. The build tools (Yocto and OpenEmbedded) have releases of their own, and each one offers newer open-source versions. Those never enter a product because the tools moved. What a product consumes is fixed by its pick lists and does not depend on the build system: the pick list names every version, and the build tools only pack what it names.
+
 ## What this means for product
 
 | You ask | The model answers |
@@ -106,6 +118,8 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 | Does assembly rebuild anything? | No. The brick that ships is the brick that was tested. |
 | Can we replace one feature only? | Where that feature has its own top-down test, yes. |
 | Must every wall be rebuilt when the build tools are upgraded? | No. A wall built with an older release of the tools still fits, within one generation. |
+| Who decides which open-source versions we ship? | The OSS Group, against written acceptance criteria. Anyone can ask. |
+| Does a build-tools upgrade change our open-source versions? | No. Pick lists fix them; open source moves on its own release clock. |
 | When is a big rebuild needed? | When the gold section changes, which only happens at a new generation (RDK9 to RDK10). |
 
 ## Appendix: the words
@@ -120,6 +134,8 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 | Store | Where finished, versioned bricks live, for as long as any wall uses them |
 | Shelf | Where tested, versioned walls live |
 | Pick list | The exact version of every brick (or wall) that goes into a build |
+| OSS Group | The group that signs open-source bricks into the store against acceptance criteria, and sets the open-source release clock |
+| Open-source release | The open-source bricks released together, with one version, on the OSS Group's clock |
 | Layer Release Manager (LRM) | Engineering team that builds and tests walls from a pick list |
 | Release Manager (RM) | Product role that chooses which version of each wall goes into a product |
 | Comparison test | The same tests run on the old and new release; the difference is what the upgrade changes |
