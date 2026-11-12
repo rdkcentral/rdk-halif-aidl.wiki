@@ -45,19 +45,13 @@ A supported brick may not depend on an open one. If it needs one, that brick goe
 
 ## 3. The life of a version
 
-```mermaid
-stateDiagram-v2
-    [*] --> Open: added by anyone
-    Open --> InReview: request to the OSS Group
-    InReview --> Open: criteria not met
-    InReview --> Supported: signed in
-    Supported --> Supported: security fix, tested again
-    Supported --> Open: no wall uses it any more
-```
+![The life of one version](images/brick-model/p17-oss-life.png)
 
 The unit that moves is one version of one brick, not the brick as a whole. The supported set is a catalogue, not a release train, so it can hold several versions of the same brick at once. An older version stays in it, and keeps getting security fixes, for as long as a wall in a shipping product uses it. When no wall uses it any more, it goes back to the open set.
 
 ## 4. The gate is also a test
+
+![The gate is also a test](images/brick-model/p18-oss-test.png)
 
 At every release of an open-source brick or group, the OSS Group tests it for compatibility at two levels.
 
@@ -84,6 +78,8 @@ The walls therefore move separately. A vendor wall may keep the versions it pick
 The exception is the gold section. Only libraries that the walls share live there, and they change on a long cadence, at a new generation.
 
 ## 6. Independent of the build system
+
+![The pick list decides; the build tools only pack](images/brick-model/p19-oss-build.png)
 
 The build tools (Yocto and OpenEmbedded) have releases of their own, and each release offers newer open-source versions. Those versions never enter a product because the tools moved.
 
