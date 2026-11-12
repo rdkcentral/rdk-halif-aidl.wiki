@@ -20,7 +20,7 @@
 
 """Draw the pictures for the open-source deep dive of the Brick Model:
 p17-oss-life, p18-oss-test, p19-oss-build, p20-oss-scale, p21-oss-build-once,
-p22-oss-cadence and p23-oss-security-fix. Writes SVGs into the directory given;
+p22-oss-cadence, p23-oss-security-fix, p24-ubuntu-sets and p25-ubuntu-cve. Writes SVGs into the directory given;
 render each with rsvg-convert -w 2000."""
 import os
 import sys
@@ -345,43 +345,144 @@ def security_fix(path):
     o = list(HEAD)
     o.append(scope(0, 1))
     o.append(text(80, 95, "A security fix after approval", 52, weight="bold"))
-    o.append(text(80, 145, "A fix is a new version of the brick. It takes the same path as any version, "
-                           "and only the walls that use it move.", 26, MUTED))
-    steps = (("Fix published", "#4a5261", "#f6f7f9",
-              ("upstream fixes a", "vulnerability (CVE)", "in a supported brick")),
-             ("OSS Group", "#8a6a00", "#fdf7e6",
-              ("fix taken into each", "version a wall uses;", "brick and groups tested;", "new version approved")),
-             ("Walls that use it", "#4a5261", "#f6f7f9",
-              ("pick list names the", "new version; configured", "as before, built once,", "stored in opkg")),
-             ("Wall gate", "#4a5261", "#f6f7f9",
-              ("the wall is tested", "again and released", "as a new wall version")),
-             ("Product gate", "#4a5261", "#f6f7f9",
-              ("the Release Manager", "takes the new wall;", "rollout in stages")))
-    for i, (head, col, fill, lines) in enumerate(steps):
-        x = 60 + i * 384
-        o.append(panel(x, 192, 344, 700, fill))
-        o.append(badge(x + 52, 248, i + 1, col))
-        o.append(text(x + 92, 259, head, 25, weight="bold"))
-        for j, l in enumerate(lines):
-            o.append(text(x + 172, 640 + j * 40, l, 24, MUTED, anchor="middle"))
-        if i < 4:
-            o.append(arrow(x + 346, 540, x + 382, 540))
-    o += brick(232, 440, 24, "3.0.1", 24)
-    o.append(text(232, 560, "vulnerable", 24, RED, "bold", anchor="middle"))
-    o += brick(616, 440, 24, "3.0.2", 24)
-    o.append(text(616, 560, "fixed", 24, "#1f7a45", "bold", anchor="middle"))
-    o.append(chip(1000, 400, "openssl 3.0.2"))
-    o.append(chip(1000, 460, "opkg package"))
-    o.append(text(1000, 560, "built once", 24, "#1f7a45", "bold", anchor="middle"))
-    g = Iso(1352, 380, 24)
-    g.wall(0, 0, 0, "blue", "v7.1", 28)
-    o += g.out
-    o.append(tick(1768, 450))
-    o.append(text(1768, 560, "to customers", 24, "#1f7a45", "bold", anchor="middle"))
-    o.append('<rect x="60" y="930" width="1880" height="130" rx="18" fill="#ffffff" stroke="#c9d1dc" '
-             'stroke-width="2"/>')
-    o.append(text(110, 1006, "A wall that does not use that version does nothing.", 28, weight="bold"))
-    o.append(text(990, 1006, "An older version still in a shipping wall gets its own fixed version.", 26, MUTED))
+    o.append(text(80, 145, "The OSS Group checks the fix and tells the teams. "
+                           "The business decides, wall by wall, whether to take it.", 26, MUTED))
+
+    o.append(panel(60, 192, 1340, 410, "#fdf7e6"))
+    o.append(badge(116, 248, 1, "#8a6a00"))
+    o.append(text(164, 260, "The OSS Group checks the fix", 34, weight="bold"))
+    steps = (("Check", "is the patch valid", "for our version?"),
+             ("Assess risk", "what it fixes,", "what it could break"),
+             ("Test", "the brick and", "each of its groups"),
+             ("Consume", "the fixed version joins", "the supported set"))
+    for i, (head, l1, l2) in enumerate(steps):
+        x = 100 + i * 320
+        o.append('<rect x="%d" y="310" width="290" height="150" rx="16" fill="#ffffff" stroke="%s" '
+                 'stroke-width="2.5"/>' % (x, GOLD))
+        o.append(text(x + 24, 362, head, 28, weight="bold"))
+        o.append(text(x + 24, 402, l1, 20, MUTED))
+        o.append(text(x + 24, 430, l2, 20, MUTED))
+        if i < 3:
+            o.append(arrow(x + 292, 385, x + 318, 385))
+    o.append('<path d="M100,490 L1350,490" stroke="%s" stroke-width="4" stroke-dasharray="14 10"/>' % RED)
+    o.append(cross(124, 540))
+    o.append(text(160, 550, "Rejected at any step: the fix is not consumed.", 26, RED, "bold"))
+
+    o.append(arrow(1402, 396, 1438, 396))
+    o.append(panel(1440, 192, 500, 410, "#f6f7f9"))
+    o.append(badge(1496, 248, 2, "#4a5261"))
+    o.append(text(1544, 260, "Security note", 34, weight="bold"))
+    o.append(text(1690, 380, "Goes out to the teams", 28, weight="bold", anchor="middle"))
+    for j, l in enumerate(("what is affected,", "the risk,", "and the fixed version")):
+        o.append(text(1690, 430 + j * 34, l, 24, MUTED, anchor="middle"))
+
+    o.append(line("M1690,606 L1690,626 L350,626 L350,646", GREY, "a", 5))
+
+    o.append(panel(60, 650, 580, 410, "#f1f5fc"))
+    o.append(badge(116, 706, 3, "#1a5fc0"))
+    o.append(text(164, 718, "The business decides", 34, weight="bold"))
+    o.append(text(350, 830, "Risk to each product", 28, weight="bold", anchor="middle"))
+    o.append(text(350, 872, "against its release schedule", 24, MUTED, anchor="middle"))
+    o.append(text(350, 950, "decided by a board", 24, MUTED, style="italic", anchor="middle"))
+    o.append(text(350, 982, "(a product board or an OSS board)", 24, MUTED, style="italic", anchor="middle"))
+
+    o.append(arrow(642, 855, 678, 855))
+    o.append(panel(680, 650, 1260, 410, "#f6f7f9"))
+    o.append(badge(736, 706, 4, "#4a5261"))
+    o.append(text(784, 718, "Each wall is asked to upgrade, or not", 34, weight="bold"))
+    o.append('<rect x="720" y="770" width="1180" height="112" rx="16" fill="#ffffff" stroke="#1857a8" '
+             'stroke-width="2.5"/>')
+    o.append(tick(772, 826))
+    o.append(text(812, 818, "Middleware wall: asked", 26, "#1857a8", "bold"))
+    o.append(text(812, 854, "its pick list names the fixed version; built once; the wall is tested and released",
+                  21, MUTED))
+    o.append('<rect x="720" y="906" width="1180" height="112" rx="16" fill="#ffffff" stroke="#1f7a45" '
+             'stroke-width="2.5"/>')
+    o.append('<circle cx="772" cy="962" r="17" fill="%s"/><path d="M763,962 L781,962" stroke="#ffffff" '
+             'stroke-width="4.5" stroke-linecap="round"/>' % GREY)
+    o.append(text(812, 954, "Vendor wall: not asked", 26, "#1f7a45", "bold"))
+    o.append(text(812, 990, "the wall is frozen, or the vulnerability has no effect on it: it stays as it is",
+                  21, MUTED))
+    write(path, o)
+
+
+def ubuntu_sets(path):
+    o = list(HEAD)
+    o.append(scope(2))
+    o.append(text(80, 95, "Ubuntu runs the same two sets", 52, weight="bold"))
+    o.append(text(80, 145, "Each part of the open-source model has a counterpart in how Ubuntu "
+                           "builds its distribution.", 26, MUTED))
+    rows = ((192, ("Ubuntu",), "#f6f7f9",
+             (("universe", None, ("maintained by", "the community")),
+              ("Main Inclusion Review", ("An owning team", "A test suite", "Dependencies in main"),
+               ("reviewed by the MIR team",)),
+              ("main", ("apt", "openssl", "curl"), ("supported by Canonical",)))),
+            (650, ("Brick", "Model"), "#fdf7e6",
+             (("Open set", None, ("anyone adds it;", "no promise")),
+              ("The gate", ("Needed for a feature", "Security fixes reviewed", "Acceptance criteria met"),
+               ("approved by the OSS Group",)),
+              ("Supported set", ("zlib v1", "openssl v3", "curl v8"), ("only these ship",)))))
+    for y, name, fill, cols in rows:
+        for j, n in enumerate(name):
+            o.append(text(80, y + 200 + j * 50, n, 42, weight="bold"))
+        for i, (head, items, lines) in enumerate(cols):
+            x = 320 + i * 560
+            o.append(panel(x, y, 500, 408, fill if i == 2 else "#f6f7f9"))
+            o.append(text(x + 40, y + 66, head, 32, weight="bold"))
+            if i == 1:
+                for k, it in enumerate(items):
+                    o.append(tick(x + 70, y + 136 + k * 56))
+                    o.append(text(x + 106, y + 145 + k * 56, it, 25, weight="bold"))
+            else:
+                if items is None:
+                    o.append('<g opacity="0.45">')
+                for k, (dx, dy) in enumerate(((120, 150), (330, 170), (220, 250))):
+                    o += brick(x + dx, y + dy, 20, items[k] if items else "", 16)
+                if items is None:
+                    o.append('</g>')
+            for k, l in enumerate(lines):
+                o.append(text(x + 250, y + 340 + k * 34, l, 24, MUTED, anchor="middle"))
+            if i < 2:
+                o.append(arrow(x + 502, y + 204, x + 558, y + 204))
+    for i in range(3):
+        o.append(text(570 + i * 560, 634, "the same as", 22, MUTED, style="italic", anchor="middle"))
+    write(path, o)
+
+
+def ubuntu_cve(path):
+    o = list(HEAD)
+    o.append(scope(0))
+    o.append(text(80, 95, "Ubuntu does not take every fix either", 52, weight="bold"))
+    o.append(text(80, 145, "Its security team reviews each vulnerability, sets a priority, "
+                           "and records a status for each release.", 26, MUTED))
+    heads = ((60, 400, "Review"), (500, 440, "Priority"), (980, 480, "Status, per release"), (1500, 440, "Notice"))
+    for i, (x, w, head) in enumerate(heads):
+        o.append(panel(x, 192, w, 640, "#f6f7f9"))
+        o.append(badge(x + 56, 248, i + 1, "#4a5261"))
+        o.append(text(x + 104, 260, head, 34, weight="bold"))
+        if i < 3:
+            o.append(arrow(x + w + 2, 512, x + w + 38, 512))
+    for j, l in enumerate(("The Ubuntu Security", "team reviews each new", "vulnerability and",
+                           "assesses its impact")):
+        o.append(text(260, 440 + j * 40, l, 26, MUTED if j else INK, "bold" if not j else "normal", anchor="middle"))
+    for j, (l, col) in enumerate((("Critical", RED), ("High", RED), ("Medium", "#8a6a00"),
+                                  ("Low", "#5b6472"), ("Negligible", "#5b6472"))):
+        o.append(chip(720, 330 + j * 62, l, col, "#ffffff", col))
+    o.append(text(720, 690, "low and negligible are usually", 22, MUTED, style="italic", anchor="middle"))
+    o.append(text(720, 720, "fixed only when something", 22, MUTED, style="italic", anchor="middle"))
+    o.append(text(720, 750, "else needs an update", 22, MUTED, style="italic", anchor="middle"))
+    for j, (l, col) in enumerate((("Not affected", "#5b6472"), ("Ignored: will not be fixed", "#5b6472"),
+                                  ("Vulnerable, fix deferred", "#8a6a00"), ("Fixed", "#1f7a45"))):
+        o.append(chip(1220, 350 + j * 78, l, col, "#ffffff", col))
+    o.append(text(1220, 720, "decided release by release", 22, MUTED, style="italic", anchor="middle"))
+    for j, l in enumerate(("An Ubuntu Security", "Notice is issued when", "the issue is fixed")):
+        o.append(text(1720, 460 + j * 40, l, 26, MUTED if j else INK, "bold" if not j else "normal", anchor="middle"))
+    o.append('<rect x="60" y="870" width="1880" height="190" rx="18" fill="#fdf7e6" stroke="%s" '
+             'stroke-width="2"/>' % GOLD)
+    o.append(text(110, 935, "In the Brick Model", 28, weight="bold"))
+    o.append(text(520, 935, "the OSS Group reviews, the risk is the priority, and the security note is the notice.",
+                  26, MUTED))
+    o.append(text(520, 1005, "The status is decided wall by wall, as Ubuntu decides it release by release.", 26, MUTED))
     write(path, o)
 
 
@@ -394,3 +495,5 @@ if __name__ == "__main__":
     build_once(os.path.join(out, "p21-oss-build-once.svg"))
     cadence(os.path.join(out, "p22-oss-cadence.svg"))
     security_fix(os.path.join(out, "p23-oss-security-fix.svg"))
+    ubuntu_sets(os.path.join(out, "p24-ubuntu-sets.svg"))
+    ubuntu_cve(os.path.join(out, "p25-ubuntu-cve.svg"))

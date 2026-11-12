@@ -126,21 +126,24 @@ A wall can move to a newer release of the build tools and keep every open-source
 
 ![A security fix after approval](images/brick-model/p23-oss-security-fix.png)
 
-A fix to a brick that is already in the supported set is a new version of that brick, and takes the same path as any version.
+A fix to an approved brick is not taken automatically. The OSS Group checks it and tells the teams; the business then decides, wall by wall, whether to take it.
 
 | Step | Who | What happens |
 | --- | --- | --- |
-| 1 | Upstream | A fix for a vulnerability (CVE) is published |
-| 2 | OSS Group | Takes the fix into each version a wall uses, tests the brick and its groups, and approves the new version |
-| 3 | Each wall that uses it | Names the new version in its pick list, configures it as before, builds it once, and stores the package |
-| 4 | Layer Release Manager | Tests the wall again and releases it as a new wall version |
-| 5 | Release Manager | Takes the new wall into the product, and rolls it out in stages |
+| 1 | OSS Group | Checks the patch is valid, assesses the risk, tests the brick and its groups, and consumes the fixed version into the supported set. The fix can be rejected at any of these steps |
+| 2 | OSS Group | Sends a security note to the teams |
+| 3 | The business | Decides the risk to each product, against its release schedule |
+| 4 | Each wall | Is asked to upgrade, or is not |
 
-A wall that does not use that version does nothing.
+A wall that is asked names the fixed version in its pick list, builds it once, and is tested and released as usual. A wall is not asked when it is frozen, or when the vulnerability has no effect on it: a fix with no effect is not taken.
 
 ## How Ubuntu does the same thing
 
-Ubuntu governs its open source with the same two sets. The table gives the matching rule and where Ubuntu states it.
+![Ubuntu runs the same two sets](images/brick-model/p24-ubuntu-sets.png)
+
+![Ubuntu does not take every fix either](images/brick-model/p25-ubuntu-cve.png)
+
+Ubuntu governs its open source with the same two sets, and decides on each security fix by risk. The table gives the matching rule and where Ubuntu states it.
 
 | Brick Model | Ubuntu | Source |
 | --- | --- | --- |
@@ -151,20 +154,9 @@ Ubuntu governs its open source with the same two sets. The table gives the match
 | Tests required | A non-trivial test suite is required | [MIR reporter's template](https://ubuntu.com/project/docs/MIR/mir-reporters-template/) |
 | Supported may not depend on open | Code and runtime dependencies must be in `main`; build-only dependencies may be in `universe` | [Main Inclusion Review](https://ubuntu.com/project/docs/MIR/main-inclusion-review/) |
 | A fix to a released version is tested before use | A stable release update waits at least 7 days in `proposed` | [Stable release updates](https://documentation.ubuntu.com/project/SRU/stable-release-updates) |
-
-## Open issues
-
-| Issue | Owner |
-| --- | --- |
-| The written acceptance criteria: the checklist a brick must pass to be signed in | OSS Group |
-| What the compatibility test covers at brick and at group level | OSS Group |
-| Whether build-only dependencies of a supported brick may come from the open set, as in Ubuntu | OSS Group |
-| Which open-source libraries change between releases of the build tools | Architecture |
-| How two versions of one library sit in one image, one in each wall | Architecture |
-| The common compiler switches, and how 32-bit and 64-bit packages are laid out in the opkg repository | Architecture |
-| Who watches upstream for vulnerabilities in supported bricks, and how soon a fix must reach a wall | OSS Group |
-| What makes a security fix serious enough for a wall to take it | OSS Group |
-| Who, outside the owning team, may change a supported brick | OSS Group |
+| The fix is checked and its risk assessed | The Ubuntu Security team reviews each vulnerability and assigns a priority, from critical to negligible | [About CVEs](https://ubuntu.com/security/cves/about) |
+| A fix with no effect is not taken | Each release gets a status, including "not affected", "ignored" and "fix deferred" | [About CVEs](https://ubuntu.com/security/cves/about) |
+| Security note to the teams | An Ubuntu Security Notice is issued when the issue is fixed | [Security notices](https://ubuntu.com/security/notices) |
 
 ## The words
 
