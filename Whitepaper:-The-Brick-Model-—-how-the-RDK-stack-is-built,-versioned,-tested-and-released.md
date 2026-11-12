@@ -95,7 +95,13 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 
 ![Open source comes in through one gate](images/brick-model/p13-oss-gate.png)
 
-Open-source software is made of bricks like any other: each has a name and a fixed version, is built once, and lives in the store. What differs is who decides. A request for a new open-source brick, or a newer version of one, can come from the community, from a product requirement, or from an engineering team that needs it for a feature. The **OSS Group** signs it in against written acceptance criteria, covering the features it is needed for and its security fixes. Nothing open-source reaches the store any other way.
+Open-source software is made of bricks like any other: each has a name and a fixed version, is built once, and lives in the store. What differs is who decides. A request for a new open-source brick, or a newer version of one, can come from the community, from a product requirement, or from an engineering team that needs it for a feature. The **OSS Group** signs it in against written acceptance criteria, covering the features it is needed for and its security fixes. Nothing open-source reaches a product any other way.
+
+![Two sets of open source; only one ships](images/brick-model/p16-oss-tiers.png)
+
+Open source is kept in two sets. The **supported set** holds the bricks the OSS Group has signed in: each has an owning team, tests, and security fixes for as long as a product uses it. Only these may go into a product. The **open set** is everything else engineers want to build with or try; it carries no promise and never ships.
+
+A brick moves from the open set to the supported set only through the gate. A supported brick may not depend on an open one: if it needs one, that brick goes through the gate too. A supported brick that no wall uses any more goes back to the open set. Ubuntu governs its own open source the same way, as [main and universe](https://ubuntu.com/project/docs/MIR/main-inclusion-review/).
 
 ![Open source moves on our clock](images/brick-model/p15-oss-clock.png)
 
@@ -119,6 +125,7 @@ That clock is ours. The build tools (Yocto and OpenEmbedded) have releases of th
 | Can we replace one feature only? | Where that feature has its own top-down test, yes. |
 | Must every wall be rebuilt when the build tools are upgraded? | No. A wall built with an older release of the tools still fits, within one generation. |
 | Who decides which open-source versions we ship? | The OSS Group, against written acceptance criteria. Anyone can ask. |
+| Can engineers use open source that is not signed in? | Yes, from the open set, to build with and try. It cannot ship until the OSS Group signs it in. |
 | Does a build-tools upgrade change our open-source versions? | No. Pick lists fix them; open source moves on its own release clock. |
 | When is a big rebuild needed? | When the gold section changes, which only happens at a new generation (RDK9 to RDK10). |
 
@@ -135,6 +142,8 @@ That clock is ours. The build tools (Yocto and OpenEmbedded) have releases of th
 | Shelf | Where tested, versioned walls live |
 | Pick list | The exact version of every brick (or wall) that goes into a build |
 | OSS Group | The group that signs open-source bricks into the store against acceptance criteria, and sets the open-source release clock |
+| Supported set | Open-source bricks the OSS Group has signed in: owned, tested and security-fixed. The only open source a product may use. Like Ubuntu's main |
+| Open set | Open-source bricks engineers may build with and try, with no promise. Never ships. Like Ubuntu's universe |
 | Open-source release | The open-source bricks released together, with one version, on the OSS Group's clock |
 | Layer Release Manager (LRM) | Engineering team that builds and tests walls from a pick list |
 | Release Manager (RM) | Product role that chooses which version of each wall goes into a product |
