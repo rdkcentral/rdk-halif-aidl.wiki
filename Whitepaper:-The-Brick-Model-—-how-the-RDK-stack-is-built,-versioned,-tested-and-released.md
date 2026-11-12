@@ -80,6 +80,7 @@ A test is a plate that clips on to the stack, proves one thing, and comes off be
 | Gate | Who | If it fails |
 | --- | --- | --- |
 | Brick gate | The brick's engineering team | No version stamped; it never reaches the store |
+| Open-source gate | OSS Group | Not signed in; the brick or group stays out of the supported set |
 | Wall gate | Layer Release Manager (engineering team) | Wall not released; the brick is fixed or backed out, and the wall tested again |
 | Product gate | Release Manager (product) | New wall rejected; the previous wall is used |
 
@@ -96,6 +97,8 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 ![Open source comes in through one gate](images/brick-model/p13-oss-gate.png)
 
 Open-source software is made of bricks like any other: each has a name and a fixed version, is built once, and lives in the store. What differs is who decides. A request for a new open-source brick, or a newer version of one, can come from the community, from a product requirement, or from an engineering team that needs it for a feature. The **OSS Group** signs it in against written acceptance criteria, covering the features it is needed for and its security fixes. Nothing open-source reaches a product any other way.
+
+The gate is also a test. At every release of an open-source brick or group, the OSS Group tests it for compatibility: the brick on its own, and each group it belongs to at the versions released together.
 
 ![Two sets of open source; only one ships](images/brick-model/p16-oss-tiers.png)
 
@@ -146,7 +149,7 @@ That clock is ours. The build tools (Yocto and OpenEmbedded) have releases of th
 | Store | Where finished, versioned bricks live, for as long as any wall uses them |
 | Shelf | Where tested, versioned walls live |
 | Pick list | The exact version of every brick (or wall) that goes into a build |
-| OSS Group | The group that signs open-source bricks into the store against acceptance criteria, and keeps the catalogue of supported versions |
+| OSS Group | The group that tests open-source bricks and groups for compatibility at every release, signs them into the supported set against acceptance criteria, and keeps the catalogue of supported versions |
 | Supported set | Open-source bricks the OSS Group has signed in: owned, tested and security-fixed. The only open source a product may use. Like Ubuntu's main |
 | Open set | Open-source bricks engineers may build with and try, with no promise. Never ships. Like Ubuntu's universe |
 | Layer Release Manager (LRM) | Engineering team that builds and tests walls from a pick list |
