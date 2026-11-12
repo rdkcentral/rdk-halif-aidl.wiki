@@ -80,7 +80,6 @@ A test is a plate that clips on to the stack, proves one thing, and comes off be
 | Gate | Who | If it fails |
 | --- | --- | --- |
 | Brick gate | The brick's engineering team | No version stamped; it never reaches the store |
-| Open-source gate | OSS Group | Not signed in; the brick or group stays out of the supported set |
 | Wall gate | Layer Release Manager (engineering team) | Wall not released; the brick is fixed or backed out, and the wall tested again |
 | Product gate | Release Manager (product) | New wall rejected; the previous wall is used |
 
@@ -91,30 +90,6 @@ There is always a known-good fallback, so a failure never means choosing between
 ![Transforming a legacy feature into a vertical](images/brick-model/p4-verticals.png)
 
 The goal is to replace one feature, say HDMI-CEC, without a whole new release: its bricks across the walls swapped as one column. That is only safe when the feature has its own test that runs from the top down through every brick it owns. Much of today's stack is older than this model, so features are being turned into swappable columns one at a time.
-
-## 7. Open source: one gate, our own clock
-
-![Open source comes in through one gate](images/brick-model/p13-oss-gate.png)
-
-Open-source software is made of bricks like any other: each has a name and a fixed version, is built once, and lives in the store. What differs is who decides. A request for a new open-source brick, or a newer version of one, can come from the community, from a product requirement, or from an engineering team that needs it for a feature. The **OSS Group** signs it in against written acceptance criteria, covering the features it is needed for and its security fixes. Nothing open-source reaches a product any other way.
-
-The gate is also a test. At every release of an open-source brick or group, the OSS Group tests it for compatibility: the brick on its own, and each group it belongs to at the versions released together.
-
-![Two sets of open source; only one ships](images/brick-model/p16-oss-tiers.png)
-
-Open source is kept in two sets. The **supported set** holds the bricks the OSS Group has signed in: each has an owning team, tests, and security fixes for as long as a product uses it. Only these may go into a product. The **open set** is everything else engineers want to build with or try; it carries no promise and never ships.
-
-A brick moves from the open set to the supported set only through the gate. A supported brick may not depend on an open one: if it needs one, that brick goes through the gate too. A supported brick that no wall uses any more goes back to the open set. Ubuntu governs its own open source the same way, as [main and universe](https://ubuntu.com/project/docs/MIR/main-inclusion-review/).
-
-![Each wall picks its open source on its own clock](images/brick-model/p15-oss-clock.png)
-
-Each wall carries its own copies of the open-source libraries it uses, and its pick list names their versions. They change on that wall's own clock, and only for a reason: a product requirement for that wall, or a security fix serious enough to need it. A vendor wall may keep the versions it picked years ago while the middleware wall picks newer ones.
-
-So the supported set is a catalogue, not a release train: it can hold several versions of the same brick at once. An older version stays in it, and keeps getting security fixes, for as long as a wall in a shipping product uses it. When that product is retired, the version goes.
-
-The one exception is the gold section. Only libraries that the walls share live there, and they change on a long cadence, at a new generation.
-
-That clock is ours. The build tools (Yocto and OpenEmbedded) have releases of their own, and each one offers newer open-source versions. Those never enter a product because the tools moved. What a product consumes is fixed by its pick lists and does not depend on the build system: the pick list names every version, and the build tools only pack what it names.
 
 ## What this means for product
 
@@ -131,10 +106,7 @@ That clock is ours. The build tools (Yocto and OpenEmbedded) have releases of th
 | Does assembly rebuild anything? | No. The brick that ships is the brick that was tested. |
 | Can we replace one feature only? | Where that feature has its own top-down test, yes. |
 | Must every wall be rebuilt when the build tools are upgraded? | No. A wall built with an older release of the tools still fits, within one generation. |
-| Who decides which open-source versions we ship? | The OSS Group, against written acceptance criteria. Anyone can ask. |
-| Can engineers use open source that is not signed in? | Yes, from the open set, to build with and try. It cannot ship until the OSS Group signs it in. |
-| Does a build-tools upgrade change our open-source versions? | No. Each wall's pick list fixes them, and they change on that wall's own clock. |
-| Must every wall use the same open-source versions? | No. Each wall carries its own copies at the versions it picked. Only the shared libraries in the gold section are common. |
+| Who decides which open-source versions we ship? | One group, the OSS Group; anyone can ask. Engineering detail is in [Open source in the Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-Open-source-in-the-Brick-Model-%E2%80%94-one-gate,-two-sets,-our-own-clock). |
 | When is a big rebuild needed? | When the gold section changes, which only happens at a new generation (RDK9 to RDK10). |
 
 ## Appendix: the words
@@ -149,9 +121,6 @@ That clock is ours. The build tools (Yocto and OpenEmbedded) have releases of th
 | Store | Where finished, versioned bricks live, for as long as any wall uses them |
 | Shelf | Where tested, versioned walls live |
 | Pick list | The exact version of every brick (or wall) that goes into a build |
-| OSS Group | The group that tests open-source bricks and groups for compatibility at every release, signs them into the supported set against acceptance criteria, and keeps the catalogue of supported versions |
-| Supported set | Open-source bricks the OSS Group has signed in: owned, tested and security-fixed. The only open source a product may use. Like Ubuntu's main |
-| Open set | Open-source bricks engineers may build with and try, with no promise. Never ships. Like Ubuntu's universe |
 | Layer Release Manager (LRM) | Engineering team that builds and tests walls from a pick list |
 | Release Manager (RM) | Product role that chooses which version of each wall goes into a product |
 | Comparison test | The same tests run on the old and new release; the difference is what the upgrade changes |
