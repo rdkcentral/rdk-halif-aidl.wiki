@@ -20,13 +20,13 @@
 
 """Draw the pictures for the open-source deep dive of the Brick Model:
 p17-oss-life, p18-oss-test, p19-oss-build, p20-oss-scale, p21-oss-build-once,
-p22-oss-cadence, p23-oss-security-fix, p24-ubuntu-sets, p25-ubuntu-cve and p26-oss-pile. Writes SVGs into the directory given;
+p22-oss-cadence, p23-oss-security-fix, p24-ubuntu-sets, p25-ubuntu-cve, and p27-oss-towers. Writes SVGs into the directory given;
 render each with rsvg-convert -w 2000."""
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from p12_mixed_ages import Iso, COL, text, badge  # noqa: E402
+from p12_mixed_ages import Iso, COL, C30, S30, FONT, text, badge  # noqa: E402
 from p13_p15_oss import HEAD, MUTED, INK, GREY, panel, tick, arrow, chip, oss_group, scope  # noqa: E402
 
 GOLD, RED = "#c98a00", "#ac1c31"
@@ -241,11 +241,7 @@ def scale(path):
     o.append(panel(1400, 192, 540, 640, "#fdf7e6"))
     o.append(badge(1456, 248, 3, "#8a6a00"))
     o.append(text(1504, 260, "The supported set", 34, weight="bold"))
-    for r in range(4):
-        for c in range(5):
-            g = Iso(1470 + c * 92 + (r % 2) * 30, 345 + r * 62, 10)
-            g.brick(0, 0, 0, 4, 2, 1.0, "grey")
-            o += g.out
+    o += tower_bricks(1640, 350, 14, 0).out
     o.append(text(1670, 640, "Hundreds of bricks", 28, weight="bold", anchor="middle"))
     o.append(text(1670, 682, "some at several versions;", 25, MUTED, anchor="middle"))
     o.append(text(1670, 714, "a catalogue walls pick from", 25, MUTED, anchor="middle"))
@@ -493,45 +489,81 @@ def ubuntu_cve(path):
     write(path, o)
 
 
-def pile(path):
+def ghost(g, x, y, z, w, d, h, col, label, size):
+    """A dashed, see-through brick: a version that is not in the set yet."""
+    top, left, right, edge, stop = COL[col]
+    P = g.p
+    faces = (([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)], 0.9),
+             ([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)], 0.6),
+             ([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], 0.45))
+    for pts, alpha in faces:
+        g.out.append('<polygon points="%s" fill="%s" fill-opacity="%.2f" stroke="%s" stroke-width="2" '
+                     'stroke-dasharray="7 5" stroke-linejoin="round"/>'
+                     % (" ".join("%.1f,%.1f" % q for q in pts), stop, alpha, edge))
+    if size:
+        ex, ey = P(x + 0.25, y + d, z + 0.3)
+        g.out.append('<text transform="matrix(%.4f,%.4f,0,1,%.1f,%.1f)" font-family="%s" font-size="%d" '
+                     'font-weight="bold" font-style="italic" fill="%s">%s</text>'
+                     % (C30, S30, ex, ey, FONT, size, edge, label))
+
+
+# One tower per component: (name, colour, versions in use, next version or None).
+BACK = (("openssl", "red", (1, 2, 3), 4), ("curl", "orange", (7, 8), 9),
+        ("nghttp2", "orange", (1, 2), 3), ("c-ares", "orange", (1, 2), 3))
+MIDDLE = (("glib", "blue", (2, 3), None), ("sqlite", "purple", (3,), 4),
+          ("zlib", "teal", (1, 2), None), ("dbus", "green", (1,), 2))
+FRONT = (("libpng", "yellow", (1,), None), ("expat", "grey", (2,), None),
+         ("pcre", "purple", (2,), None), ("icu", "red", (7,), None))
+PLATE = 0.35
+
+
+def tower_bricks(ox, oy, u, size):
+    """The open-source towers; size 0 leaves the labels off. The last three
+    towers of the back row are a group and stand on one gold plate."""
+    g = Iso(ox, oy, u)
+    g.brick(0, 0, -PLATE, 19.6, 14, PLATE, "tan", studs=False)
+    g.brick(4.9, 0.3, 0, 14.0, 2.4, PLATE, "yellow", studs=False)
+    for y, row in ((0.5, BACK), (6.9, MIDDLE), (11.3, FRONT)):
+        for c, (name, colour, versions, nxt) in enumerate(row):
+            x = 0.5 + c * 4.6
+            z = PLATE if row is BACK and c else 0
+            for v in versions:
+                g.brick(x, y, z, 4, 2, 1.0, colour)
+                if size:
+                    g.face_text(x + 0.25, y + 2, z + 0.3, "%s v%d" % (name, v), size)
+                z += 1
+            if nxt:
+                ghost(g, x, y, z, 4, 2, 1.0, colour, "%s v%d" % (name, nxt), size)
+    return g
+
+
+def towers(path):
     o = list(HEAD)
     o.append(scope(2))
-    o.append(text(80, 95, "Open source is a pile of bricks, each at its own version", 52, weight="bold"))
-    o.append(text(80, 145, "Hundreds of components, every one with its own version number. "
-                           "The picture shows twelve.", 26, MUTED))
+    o.append(text(80, 95, "Open source is a set of towers, one per component", 52, weight="bold"))
+    o.append(text(80, 145, "Each brick in a tower is one version still in use. "
+                           "Hundreds of components; the picture shows twelve.", 26, MUTED))
     o.append(panel(60, 192, 1300, 868, "#f6f7f9"))
-    g = Iso(610, 300, 40)
-    g.brick(0, 0, -0.35, 20.4, 14.2, 0.35, "tan", studs=False)
-    cols = ((("openssl v1", "red"), ("openssl v3", "red"), ("zlib v1", "teal"), ("glib v2", "blue")),
-            (("sqlite v3", "purple"), ("dbus v1", "green"), ("libpng v1", "yellow"), ("freetype v2", "grey")),
-            (("expat v2", "teal"), ("nghttp2 v1", "orange"), ("c-ares v1", "orange"), ("curl v8", "orange")))
-    items = []
-    for c, col in enumerate(cols):
-        for r, (lab, colour) in enumerate(col):
-            on_plate = c == 2 and r > 0
-            items.append((0.5 + c * 6.5, 0.5 + r * 3.6, 0.35 if on_plate else 0, lab, colour))
-    g.brick(13.1, 3.7, 0, 6.8, 10.1, 0.35, "yellow", studs=False)
-    for x, y, z, lab, colour in sorted(items, key=lambda t: (t[1], t[0])):
-        g.brick(x, y, z, 6, 2, 1.0, colour)
-        g.face_text(x + 0.3, y + 2, z + 0.3, lab, 25)
+    g = tower_bricks(610, 420, 36, 19)
     o += g.out
-    ax, ay = g.p(19.9, 9.5, 0.15)
-    o.append('<path d="M%.0f,%.0f L1150,952" stroke="#a37a00" stroke-width="3.5" fill="none"/>' % (ax, ay))
-    o.append('<rect x="1030" y="950" width="300" height="56" rx="28" fill="#f2b600" stroke="#a37a00" '
-             'stroke-width="3"/>')
-    o.append(text(1180, 987, "web group v4", 26, "#6b5200", "bold", anchor="middle"))
+    for i, (lab, nxt) in enumerate((("web group v3", 0), ("web group v4", 0), ("web group v5", 1))):
+        x, y = g.p(18.3, 1.5, PLATE + i + 0.5)
+        o.append('<path d="M%.0f,%.0f h34" stroke="#a37a00" stroke-width="3" %s/>'
+                 % (x + 34, y, 'stroke-dasharray="7 5"' if nxt else ""))
+        o.append(text(x + 76, y + 8, lab, 22, "#6b5200", "bold", "italic" if nxt else "normal"))
 
     o.append(panel(1400, 192, 540, 868, "#ffffff"))
-    notes = (("One brick", ("one component", "at one version")),
-             ("Same colour, twice", ("one component at two", "versions: both are kept", "while a wall uses each")),
-             ("A plate of its own", ("a group: bricks released", "together under one", "group version")),
-             ("No common version", ("the pile has no version", "of its own; each brick", "moves when it needs to")))
-    y = 270
+    notes = (("One tower", ("one component",)),
+             ("One brick in it", ("one version, kept for as", "long as a wall uses it")),
+             ("Gold plate", ("a group: its towers grow", "one level at a time; each", "level is one group version")),
+             ("Dashed brick", ("the next version, due in", "the next baseline")),
+             ("No common version", ("the set has no version", "of its own")))
+    y = 262
     for head, lines in notes:
         o.append(text(1450, y, head, 30, weight="bold"))
         for j, l in enumerate(lines):
             o.append(text(1450, y + 42 + j * 34, l, 25, MUTED))
-        y += 60 + len(lines) * 34 + 38
+        y += 56 + len(lines) * 34 + 30
     write(path, o)
 
 
@@ -546,4 +578,4 @@ if __name__ == "__main__":
     security_fix(os.path.join(out, "p23-oss-security-fix.svg"))
     ubuntu_sets(os.path.join(out, "p24-ubuntu-sets.svg"))
     ubuntu_cve(os.path.join(out, "p25-ubuntu-cve.svg"))
-    pile(os.path.join(out, "p26-oss-pile.svg"))
+    towers(os.path.join(out, "p27-oss-towers.svg"))
