@@ -17,9 +17,9 @@ Open-source software is made of bricks like any other: each has a name and a fix
 
 ## Three sizes
 
-![Open source is a pile of bricks, each at its own version](images/brick-model/p26-oss-pile.png)
+![Open source is a set of towers, one per component](images/brick-model/p27-oss-towers.png)
 
-Open source is not one thing with one version. It is a pile of components, each at its own version, with some kept at two versions and some released together as a group.
+Open source is not one thing with one version. It is a set of towers, one per component, and each brick in a tower is one version still in use. Components released together as a group stand on one plate and grow one level at a time. A dashed brick is the next version, due in the next baseline.
 
 ![Three sizes of open source](images/brick-model/p20-oss-scale.png)
 
