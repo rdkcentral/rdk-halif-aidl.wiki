@@ -94,6 +94,13 @@ Approval does not build the brick for a product. Each wall that picks an approve
 
 After that the brick is never built again. Every later release of the wall, and every product image, uses the stored package.
 
+![Each wall keeps its own copy](images/brick-model/p28-oss-copy-per-wall.png)
+
+1. Each wall builds and keeps its own copy of every open-source brick it uses. Outside the gold section, walls do not share a built package.
+2. A wall holds one version of a component at a time.
+3. A product image may therefore carry one copy of a component per wall, at the same version or at different ones. That is the accepted cost of walls moving independently, and the footprint of every copy counts against the product.
+4. Every version in the supported set has a recorded list of the walls and products that use it. A version with no users is retired.
+
 ## 6. Each wall, its own copies, its own clock
 
 ![Each wall picks its open source on its own clock](images/brick-model/p15-oss-clock.png)
@@ -105,7 +112,7 @@ Each wall carries its own copies of the open-source libraries it uses, and its p
 | A product requirement for that wall | A feature needs a newer version of a library |
 | A security fix serious enough to need it | A vulnerability in the version the wall ships |
 
-The walls therefore move separately. A vendor wall may keep the versions it picked years ago while the middleware wall picks newer ones, and one product image can hold two versions of the same library, one in each wall.
+The walls therefore move separately. A vendor wall may keep the versions it picked years ago while the middleware wall picks newer ones.
 
 ![Each brick is consumed on its own cadence](images/brick-model/p22-oss-cadence.png)
 

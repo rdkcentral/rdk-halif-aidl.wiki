@@ -107,6 +107,7 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 | Can we replace one feature only? | Where that feature has its own top-down test, yes. |
 | Must every wall be rebuilt when the build tools are upgraded? | No. A wall built with an older release of the tools still fits, within one generation. |
 | Who decides which open-source versions we ship? | One group, the OSS Group; anyone can ask. Engineering detail is in [Open source in the Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-Open-source-in-the-Brick-Model-%E2%80%94-one-gate,-two-sets,-our-own-clock). |
+| Why can a product carry the same open-source component twice? | Each wall keeps its own copy, so that walls can move independently. |
 | When is a big rebuild needed? | When the gold section changes, which only happens at a new generation (RDK9 to RDK10). |
 
 ## Appendix: the words
