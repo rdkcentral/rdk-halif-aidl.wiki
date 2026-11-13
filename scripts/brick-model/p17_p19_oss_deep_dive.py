@@ -20,7 +20,7 @@
 
 """Draw the pictures for the open-source deep dive of the Brick Model:
 p17-oss-life, p18-oss-test, p19-oss-build, p20-oss-scale, p21-oss-build-once,
-p22-oss-cadence, p23-oss-security-fix, p24-ubuntu-sets, p25-ubuntu-cve, and p27-oss-towers. Writes SVGs into the directory given;
+p22-oss-cadence, p23-oss-security-fix, p24-ubuntu-sets, p25-ubuntu-cve, p27-oss-towers and p28-oss-copy-per-wall. Writes SVGs into the directory given;
 render each with rsvg-convert -w 2000."""
 import os
 import sys
@@ -567,6 +567,55 @@ def towers(path):
     write(path, o)
 
 
+def copy_per_wall(path):
+    o = list(HEAD)
+    o.append(scope(0))
+    o.append(text(80, 95, "Each wall keeps its own copy", 52, weight="bold"))
+    o.append(text(80, 145, "A product may carry one copy of a component per wall. "
+                           "That is the cost of walls moving independently.", 26, MUTED))
+
+    o.append(panel(60, 192, 1000, 868, "#f6f7f9"))
+    o.append(badge(116, 248, 1, "#4a5261"))
+    o.append(text(164, 260, "Each wall builds its own", 34, weight="bold"))
+    rows = (("blue", "v7", 470, "#1857a8", "Middleware wall v7", "openssl v3",
+             ("keeps openssl v3,", "configured for the middleware")),
+            ("green", "v3", 820, "#1f7a45", "Vendor wall v3", "openssl v1",
+             ("keeps openssl v1,", "configured for the SoC")))
+    for col, lab, cy, ink, name, oss, lines in rows:
+        g = Iso(200, cy - 55, 26)
+        g.wall(0, 0, 0, col, lab, 30)
+        o += g.out
+        o.append(text(398, cy + 14, "+", 44, MUTED, "bold", anchor="middle"))
+        o += brick(510, cy - 6, 22, oss, 17)
+        o.append(text(640, cy - 22, name, 30, ink, "bold"))
+        for j, l in enumerate(lines):
+            o.append(text(640, cy + 16 + j * 34, l, 24, MUTED))
+
+    for cy in (470, 820):
+        o.append('<path d="M1064,%d C1135,%d 1135,640 1204,640" fill="none" stroke="%s" '
+                 'stroke-width="5" marker-end="url(#a)"/>' % (cy, cy, GREY))
+
+    o.append(panel(1210, 192, 730, 868, "#fdf7e6"))
+    o.append(badge(1266, 248, 2, "#8a6a00"))
+    o.append(text(1314, 260, "One product, two copies", 34, weight="bold"))
+    g = Iso(1440, 500, 25)
+    z = g.plate(-1, -1, 0, 14, 4)
+    for col, lab, oss in (("green", "v3", "openssl v1"), ("blue", "v7", "openssl v3")):
+        g.wall(0, 0, z, col, lab, 30)
+        g.brick(6, 0, z, 6, 2, 2.0, "grey")
+        g.face_text(6.3, 2, z + 0.75, oss, 21)
+        z += 2
+    g.wall(0, 0, z, "red", "v5", 30)
+    o += g.out
+    o.append(text(1575, 850, "One product image", 30, weight="bold", anchor="middle"))
+    o.append(text(1575, 890, "two copies of openssl, on purpose", 26, MUTED, anchor="middle"))
+    o.append(text(1575, 968, "Each wall moves on its own clock. The footprint", 23, MUTED, style="italic",
+                  anchor="middle"))
+    o.append(text(1575, 1000, "of both copies counts against the product.", 23, MUTED, style="italic",
+                  anchor="middle"))
+    write(path, o)
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     life(os.path.join(out, "p17-oss-life.svg"))
@@ -579,3 +628,4 @@ if __name__ == "__main__":
     ubuntu_sets(os.path.join(out, "p24-ubuntu-sets.svg"))
     ubuntu_cve(os.path.join(out, "p25-ubuntu-cve.svg"))
     towers(os.path.join(out, "p27-oss-towers.svg"))
+    copy_per_wall(os.path.join(out, "p28-oss-copy-per-wall.svg"))
