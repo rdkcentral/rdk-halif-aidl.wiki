@@ -1,6 +1,6 @@
 # Release heatmap
 
-_Generated 2026-11-17 21:17 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
+_Generated 2026-11-17 21:37 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
 
 111 open issues, each shown once: a ticket on several components is in the (several components) row, so the row totals add up to the open issues. Each cell lists its tickets, most urgent first, as a badge coloured by its change class; each of its open PRs is on the line below it, marked ↳:
 
