@@ -1,6 +1,6 @@
 # Release heatmap
 
-_Generated 2026-11-25 10:51 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
+_Generated 2026-11-25 10:56 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
 
 103 open issues, each shown once: a ticket on several components is in the row of its highest-priority component, so the row totals add up to the open issues. Every component is listed, with its version, whether or not it has tickets. Priority and devices come from each component's metadata.yaml; within a priority, components used on both STB and TV come first, then STB only, then TV only. Each cell lists its tickets, most urgent first, as a badge coloured by its change class; each of its open PRs is on the line below it, marked ↳:
 
@@ -10,7 +10,7 @@ PR: ![PR draft](https://img.shields.io/badge/%E2%86%B3PR-draft-6e7781) ![PR open
 
 ## P1 – Critical priority
 
-Components and changes needed for core IP set-top-box functionality, particularly Broadcom XI1.
+Worked on first.
 
 | Component | Devices | 0.23.1<br>due 2026-11-22 | 0.24.0<br>due 2026-11-30 | 0.24.1<br>no date | 0.25.0<br>due 2026-12-13 | 0.26.0<br>due 2027-01-31 | ⚠️ 0.23.0 closed<br>due 2026-10-23 | No milestone | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ Components and changes needed for core IP set-top-box functionality, particularl
 
 ## P2 – Medium priority
 
-Required work that can be deferred or delivered after higher-priority functionality.
+Worked on after P1.
 
 | Component | Devices | 0.23.1<br>due 2026-11-22 | 0.24.0<br>due 2026-11-30 | 0.24.1<br>no date | 0.25.0<br>due 2026-12-13 | 0.26.0<br>due 2027-01-31 | ⚠️ 0.23.0 closed<br>due 2026-10-23 | No milestone | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Required work that can be deferred or delivered after higher-priority functional
 
 ## P3 – Low priority
 
-Outside the current Broadcom IP set-top-box requirements, or the lowest priority.
+Worked on after P2.
 
 | Component | Devices | 0.23.1<br>due 2026-11-22 | 0.24.0<br>due 2026-11-30 | 0.24.1<br>no date | 0.25.0<br>due 2026-12-13 | 0.26.0<br>due 2027-01-31 | ⚠️ 0.23.0 closed<br>due 2026-10-23 | No milestone | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
