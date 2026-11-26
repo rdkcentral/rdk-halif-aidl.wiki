@@ -1,6 +1,6 @@
 # Release heatmap
 
-_Generated 2026-11-26 11:33 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
+_Generated 2026-11-26 11:35 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
 
 Issues open longer than a year are listed for review on [Backlog Review](Backlog-Review).
 
@@ -84,77 +84,3 @@ Components with no row in the [component priority list](https://github.com/rdkce
 | halcompat |  | · | · | [![#857 8w old](https://img.shields.io/badge/%23857-8w-bf8700)](https://github.com/rdkcentral/rdk-halif-aidl/issues/857) | · | · | · | 1 |
 | (overview) |  | · | [![#500 27w old](https://img.shields.io/badge/%23500-27w-d73a4a)](https://github.com/rdkcentral/rdk-halif-aidl/issues/500) [![#607 23w old](https://img.shields.io/badge/%23607-23w-d73a4a)](https://github.com/rdkcentral/rdk-halif-aidl/issues/607) | 🟩<br>[![#896 5w old](https://img.shields.io/badge/%23896-5w-bf8700)](https://github.com/rdkcentral/rdk-halif-aidl/issues/896)<br>[![PR 897 D open, 5w old](https://img.shields.io/badge/%E2%86%B3897-D%20open-bf8700)](https://github.com/rdkcentral/rdk-halif-aidl/pull/897) | [![#830 10w old](https://img.shields.io/badge/%23830-10w-d73a4a)](https://github.com/rdkcentral/rdk-halif-aidl/issues/830) | · | · | 4 |
 | **Tickets** |  | **0** | **2** | **9** | **1** | **0** | **0** | **12** |
-
-## Settling
-
-What each release did to a component's version: ![Major](https://img.shields.io/badge/B-major-d73a4a) a generation bump (an ABI break), ![Minor](https://img.shields.io/badge/m-minor-0969da) a minor or patch bump, ![New Interface](https://img.shields.io/badge/new-new%20interface-8250df) the first release with it, · nothing. Breaking work is every open Major or CR-Major ticket on the component, whichever row it is shown in above. A component takes only backwards-compatible changes once its last breaking milestone has shipped.
-
-| Component | →0.20.0 | →0.21.0 | →0.22.0 | →0.23.0 | In 0.23.0 | Breaking work open | Compatible-only |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Audio Decoder | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.3.0.0 | 0.24.0: [#767](https://github.com/rdkcentral/rdk-halif-aidl/issues/767) [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Audio Mixer | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.4.0.0 | 0.24.0: [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Audio Sink | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.3.0.0 | 0.24.0: [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) [#876](https://github.com/rdkcentral/rdk-halif-aidl/issues/876) [#882](https://github.com/rdkcentral/rdk-halif-aidl/issues/882) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| AV Buffer | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | · | ![Minor](https://img.shields.io/badge/m-minor-0969da) | 0.2.1.0 | 0.24.0: [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| AV Clock (Audio Sync, Video Sync) | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | ![Minor](https://img.shields.io/badge/m-minor-0969da) | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.3.0.0 | 0.24.0: [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Common | ![New Interface](https://img.shields.io/badge/new-new%20interface-8250df) | ![Major](https://img.shields.io/badge/B-major-d73a4a) | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.3.0.0 | 0.24.0: [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| DRM | · | · | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.2.0.0 | · | ![now](https://img.shields.io/badge/compatible-now-1a7f37) |
-| HDMI-CEC | · | · | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.2.0.0 | 0.24.0: [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) [#944](https://github.com/rdkcentral/rdk-halif-aidl/issues/944) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Indicator | · | · | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.2.0.0 | · | ![now](https://img.shields.io/badge/compatible-now-1a7f37) |
-| Plane Control | · | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.3.0.0 | 0.24.0: [#725](https://github.com/rdkcentral/rdk-halif-aidl/issues/725) [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Ring Buffer |  |  |  | ![New Interface](https://img.shields.io/badge/new-new%20interface-8250df) | 0.1.0.0 | 0.24.0: [#912](https://github.com/rdkcentral/rdk-halif-aidl/issues/912) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Sensor (Motion, Thermal) | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.3.0.0 | · | ![now](https://img.shields.io/badge/compatible-now-1a7f37) |
-| Video Decoder | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | ![Minor](https://img.shields.io/badge/m-minor-0969da) | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.3.0.0 | 0.24.0: [#767](https://github.com/rdkcentral/rdk-halif-aidl/issues/767) [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Video Sink | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.3.0.0 | 0.24.0: [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) [#876](https://github.com/rdkcentral/rdk-halif-aidl/issues/876) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| HDMI Output | · | · | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.2.0.0 | 0.24.0: [#726](https://github.com/rdkcentral/rdk-halif-aidl/issues/726) [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) [#944](https://github.com/rdkcentral/rdk-halif-aidl/issues/944) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Boot | · | · | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.2.0.0 | · | ![now](https://img.shields.io/badge/compatible-now-1a7f37) |
-| Broadcast | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | · | · | 0.1.0.0 | 0.24.0: [#912](https://github.com/rdkcentral/rdk-halif-aidl/issues/912) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Deep Sleep | · | · | · | ![Minor](https://img.shields.io/badge/m-minor-0969da) | 0.1.1.0 | 0.24.0: [#944](https://github.com/rdkcentral/rdk-halif-aidl/issues/944) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Device Info | · | · | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.2.0.0 | 0.24.0: [#816](https://github.com/rdkcentral/rdk-halif-aidl/issues/816) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Firmware Update | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | · | ![Minor](https://img.shields.io/badge/m-minor-0969da) | 0.2.0.1 | · | ![now](https://img.shields.io/badge/compatible-now-1a7f37) |
-| VSI Abstract File System | · | · | · | · | 0.0.0.1 | · | ![not defined yet](https://img.shields.io/badge/compatible-not%20defined%20yet-6e7781) |
-| RF4CE | · | · | · | · | 0.0.0.1 | · | ![not defined yet](https://img.shields.io/badge/compatible-not%20defined%20yet-6e7781) |
-| Composite Input | · | · | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.3.0.0 | 0.24.0: [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| HDMI Input | · | · | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.2.0.0 | 0.24.0: [#312](https://github.com/rdkcentral/rdk-halif-aidl/issues/312) [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| Panel | · | · | · | ![Major](https://img.shields.io/badge/B-major-d73a4a) | 0.2.0.0 | 0.24.0: [#869](https://github.com/rdkcentral/rdk-halif-aidl/issues/869) [#895](https://github.com/rdkcentral/rdk-halif-aidl/issues/895) | ![after 0.24.0](https://img.shields.io/badge/compatible-after%200.24.0-d73a4a) |
-| vsi/bluetooth | · | · | · | · | 0.0.0.1 | · | ![not defined yet](https://img.shields.io/badge/compatible-not%20defined%20yet-6e7781) |
-| vsi/filesystem | · | · | · | · | 0.0.0.1 | · | ![not defined yet](https://img.shields.io/badge/compatible-not%20defined%20yet-6e7781) |
-| vsi/graphics | · | · | · | · | 0.0.0.1 | · | ![not defined yet](https://img.shields.io/badge/compatible-not%20defined%20yet-6e7781) |
-| vsi/kernel | · | · | · | · | 0.0.0.1 | · | ![not defined yet](https://img.shields.io/badge/compatible-not%20defined%20yet-6e7781) |
-| vsi/linuxinput | · | · | · | · | 0.0.0.1 | · | ![not defined yet](https://img.shields.io/badge/compatible-not%20defined%20yet-6e7781) |
-| vsi/wifi | · | · | · | · | 0.0.0.1 | · | ![not defined yet](https://img.shields.io/badge/compatible-not%20defined%20yet-6e7781) |
-| ffv | · | · | · | · | 0.0.0.1 | · | ![not defined yet](https://img.shields.io/badge/compatible-not%20defined%20yet-6e7781) |
-
-```mermaid
-gantt
-    title When each component takes only compatible changes
-    dateFormat YYYY-MM-DD
-    axisFormat %d %b
-    section P1
-    Audio Decoder : crit, 2026-11-26, 2026-11-30
-    Audio Mixer : crit, 2026-11-26, 2026-11-30
-    Audio Sink : crit, 2026-11-26, 2026-11-30
-    AV Buffer : crit, 2026-11-26, 2026-11-30
-    AV Clock (Audio Sync, Video Sync) : crit, 2026-11-26, 2026-11-30
-    Common : crit, 2026-11-26, 2026-11-30
-    DRM : milestone, 2026-11-26, 0d
-    HDMI-CEC : crit, 2026-11-26, 2026-11-30
-    Indicator : milestone, 2026-11-26, 0d
-    Plane Control : crit, 2026-11-26, 2026-11-30
-    Ring Buffer : crit, 2026-11-26, 2026-11-30
-    Sensor (Motion, Thermal) : milestone, 2026-11-26, 0d
-    Video Decoder : crit, 2026-11-26, 2026-11-30
-    Video Sink : crit, 2026-11-26, 2026-11-30
-    HDMI Output : crit, 2026-11-26, 2026-11-30
-    section P2
-    Boot : milestone, 2026-11-26, 0d
-    Broadcast : crit, 2026-11-26, 2026-11-30
-    Deep Sleep : crit, 2026-11-26, 2026-11-30
-    Device Info : crit, 2026-11-26, 2026-11-30
-    Firmware Update : milestone, 2026-11-26, 0d
-    section P3
-    Composite Input : crit, 2026-11-26, 2026-11-30
-    HDMI Input : crit, 2026-11-26, 2026-11-30
-    Panel : crit, 2026-11-26, 2026-11-30
-```
-
-Breaking work on no single component, so on every one it reaches: [#500](https://github.com/rdkcentral/rdk-halif-aidl/issues/500) (0.24.0).
