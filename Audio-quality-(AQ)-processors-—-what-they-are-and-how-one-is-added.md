@@ -1,4 +1,4 @@
-> **Draft for a meeting review.** A short primer for the decision in [#840 Trade study: typed per-processor AQ interfaces vs a generic AQ parameter model](https://github.com/rdkcentral/rdk-halif-aidl/issues/840). It assumes no prior knowledge.
+A short introduction to audio quality processing in the audio mixer HAL, for anyone new to it.
 
 ## What is an AQ processor?
 
@@ -76,72 +76,34 @@ flowchart LR
 | [#448 Task: audiomixer - add DTS AQ Processor Settings](https://github.com/rdkcentral/rdk-halif-aidl/issues/448) | DTS Virtual:X controls |
 | [#449 Task: audiomixer - add Dolby MS12 2.6 & 2.8 SDK AQ Processor settings](https://github.com/rdkcentral/rdk-halif-aidl/issues/449) | Dolby MS12 2.8 controls |
 
-**The question:** how do we add a processor, or a new version of one, without the HAL becoming harder to maintain each time?
-
 ---
 
-## Option A: one interface per processor (what we do today)
+## How a new processor is added
+
+Each processor, and each new version of one, gets its own interface, in the same shape as the MS12 2.6 one.
 
 ```mermaid
 flowchart LR
-    P[Output port controller] --> D26[IDolbyMs12_2_6_Dap]
-    P --> D28[IDolbyMs12_2_8_Dap<br><i>new</i>]
-    P --> DTS[IDtsVirtualX<br><i>new</i>]
+    P[Output port controller] --> D26[IDolbyMs12_2_6_Dap<br>today]
+    P --> D28[IDolbyMs12_2_8_Dap<br><i>to add</i>]
+    P --> DTS[IDtsVirtualX<br><i>to add</i>]
 ```
 
-The client calls a named method:
+The client calls a named method, for example:
 
 ```
 dap.setDialogueEnhancer(5)
 ```
 
-| Good | Cost |
-| --- | --- |
-| The compiler catches a wrong name or type | A new interface for every processor and every version |
-| Easy to read and to implement | Each one is a few hundred lines of AIDL |
-| Same style as the rest of the HAL | Clients change code to use each new processor |
+- The compiler catches a wrong name or a wrong type of value.
+- Each platform's profile states which processors each output port has, and which of their controls it supports.
+- A processor's controls are published only as names, types and ranges. Nothing from Dolby's or DTS's licensed SDK documents goes in the HAL.
 
-## Option B: one shared interface, with controls listed as data
+To add one, the ticket needs the processor's control list: each control's name, type and range.
 
-```mermaid
-flowchart LR
-    P[Output port controller] --> AQ[IAQProcessor<br>one for all]
-    AQ --> Y[Control list from the profile<br>name, type, range, default]
-```
+## Still to settle
 
-The client asks what controls exist, then sets one by name:
-
-```
-aq.listControls()               -> dialogueEnhancer: 0 to 12, default 0, ...
-aq.set("dialogueEnhancer", 5)
-```
-
-| Good | Cost |
-| --- | --- |
-| A new processor or version is a profile change, with no new interface | A misspelt name or wrong value is caught only when it runs |
-| Clients can show any processor's controls without new code | Clients and tests must check every value against the list |
-| | Different from the rest of the HAL; the worked design is about 930 lines |
-
----
-
-## One more thing either option must answer
-
-**How does a client pick which processor is active?** The profile names a default processor, and the HAL lists `DTS_ULTRA` as a processor, but no call exists to choose between processors.
-
-## What decides it
-
-The size of the DTS Virtual:X control set:
-
-- **About ten fixed controls:** Option A is simpler.
-- **Many controls, or controls that change between versions:** Option B saves repeated interface work.
-
-That list is not written yet. Filling in #448 is the first step.
-
-## For the meeting
-
-1. Who can supply the DTS Virtual:X control list, with types and ranges, for #448?
-2. Is the Dolby MS12 2.8 change large enough to need its own interface?
-3. Who owns the decision, and by when?
+**How a client picks the active processor.** The profile names a default processor per output port, and the HAL lists `DTS_ULTRA` as a processor, but no call chooses between processors. This is tracked on [#982 Task: audiomixer behaviour and additions for multi-playback](https://github.com/rdkcentral/rdk-halif-aidl/issues/982).
 
 ---
 
