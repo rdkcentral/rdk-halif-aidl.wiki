@@ -19,9 +19,9 @@ The rest of this guide shows how each of those is made true, one picture at a ti
 
 ![A product is three walls stacked on a baseplate](images/brick-model/p1-product.png)
 
-Every software component is a **brick** with a name and a version number. Bricks are built into three **walls**: vendor, middleware and application. Each wall has a version number of its own: "middleware wall v7" always means the same exact set of bricks. The walls stand on the kernel, the base everything rests on.
+Every software component is a **brick** with a name and a version number. Bricks are built into three **walls**: vendor, middleware and application. Each wall has a version number of its own: "middleware wall v7" always means the same exact set of bricks. The walls stand on the kernel and the C library (glibc), the base everything rests on. The base is a controlled layer of its own: it takes minor updates at any time, a major change only at a new generation, and can stay frozen for longer than the gold section.
 
-The **gold section** is supplied by the vendor but used by every wall (the graphics and Bluetooth libraries, for example). It only changes at a new generation, RDK9 to RDK10, and when it does, everything above it is rebuilt.
+The **gold section** is supplied by the vendor but used by every wall (the graphics and Bluetooth libraries, for example). A minor change to it, one that stays compatible, is taken at any time and rebuilds nothing. A major change, one that breaks compatibility, comes only at a new generation, RDK9 to RDK10, and when it does, everything above it is rebuilt.
 
 ![One middleware layer, one app layer, every product](images/brick-model/p8-reuse.png)
 
@@ -61,7 +61,7 @@ The **Release Manager** (a product role) builds a product from whole walls on th
 
 The walls in a product do not have to be the same age. A vendor wall built last year, with an older release of the build tools (Yocto), can sit under a middleware wall built this week. Image assembly only packs finished walls into an image and never remakes a brick, so when a wall was built, and with which release of the tools, makes no difference. Assembly is the same job for every product and every release: it is given the version of each wall and nothing else.
 
-This holds within one generation. An old wall fits for as long as the gold section it was built against is unchanged.
+This holds within one generation. An old wall fits until the gold section it was built against takes a major change.
 
 ![Before a product takes a new layer, we compare test results](images/brick-model/p6-comparison.png)
 
@@ -108,7 +108,7 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 | Must every wall be rebuilt when the build tools are upgraded? | No. A wall built with an older release of the tools still fits, within one generation. |
 | Who decides which open-source versions we ship? | One group, the OSS Group; anyone can ask. Engineering detail is in [Open source in the Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-Open-source-in-the-Brick-Model-%E2%80%94-one-gate,-two-sets,-our-own-clock). |
 | Why can a product carry the same open-source component twice? | Each wall keeps its own copy, so that walls can move independently. |
-| When is a big rebuild needed? | When the gold section changes, which only happens at a new generation (RDK9 to RDK10). |
+| When is a big rebuild needed? | When the gold section takes a major change, which only happens at a new generation (RDK9 to RDK10). A minor change to it rebuilds nothing. |
 
 ## Appendix: the words
 
@@ -117,7 +117,7 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 | Brick | A software component with a name and a version |
 | Group | Bricks that must be used at matching versions, released together with one version |
 | Wall | A layer: vendor, middleware or application, with its own version number |
-| Gold section (VSI) | Vendor-supplied libraries used by every wall; fixed for a whole generation. Vendor System Interface, like Android's VNDK |
+| Gold section (VSI) | Vendor-supplied libraries used by every wall; compatible for a whole generation, with a major change only at a new one. Vendor System Interface, like Android's VNDK |
 | HAL | The join between the middleware wall and the vendor wall; a vendor can add to it without breaking the wall above |
 | Store | Where finished, versioned bricks live, for as long as any wall uses them |
 | Shelf | Where tested, versioned walls live |

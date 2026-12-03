@@ -194,9 +194,10 @@ def clock(path):
     o.append(text(150, 977, "shipping product uses it. When the product is retired, it goes.", 23, MUTED))
     o += oss_brick(1040, 880, 20, "openssl v1", 16)
     o += oss_brick(1260, 880, 20, "openssl v3", 16)
-    o.append(text(1470, 915, "Shared libraries are the exception:", 23, MUTED, style="italic"))
-    o.append(text(1470, 947, "they live in the VSI and change", 23, MUTED, style="italic"))
-    o.append(text(1470, 979, "only at a new generation.", 23, MUTED, style="italic"))
+    o.append(text(1470, 899, "Shared libraries are the exception:", 23, MUTED, style="italic"))
+    o.append(text(1470, 931, "they live in the VSI and take a", 23, MUTED, style="italic"))
+    o.append(text(1470, 963, "major change only at a new", 23, MUTED, style="italic"))
+    o.append(text(1470, 995, "generation.", 23, MUTED, style="italic"))
     o.append("</svg>")
     open(path, "w").write("\n".join(o))
 

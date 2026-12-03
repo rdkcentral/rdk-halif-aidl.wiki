@@ -6,7 +6,7 @@
 
 ## Summary
 
-Open-source software is made of bricks like any other: each has a name and a fixed version. Four rules are added for it.
+Open-source software is made of bricks like any other: each has a name and a fixed version. One thing differs: an open-source brick is approved as source, and built by the wall that picks it. The OSS Group patches, tests and tags that source, one component at a time, and builds and configures nothing. Four rules are added for it.
 
 | Rule | What it fixes |
 | --- | --- |
@@ -43,7 +43,7 @@ A request for a new open-source brick, or for a newer version of one, can come f
 | A product | A requirement that needs a feature of a newer version |
 | An engineering team | A feature under development depends on it |
 
-The OSS Group consumes the brick, tests it and approves it against written acceptance criteria, which cover the features it is needed for and its security fixes. What it approves is the source at one fixed version, ready for a wall to use. Nothing open-source reaches a product any other way.
+The OSS Group consumes the brick, tests it and approves it against written acceptance criteria, which cover the features it is needed for and its security fixes. What it approves is the source at one fixed version, ready for a wall to use. Signing a brick in means recording that approval against a tagged version of its source; no package is built or cryptographically signed at the gate. Each component has its own repository and its own tags, so each moves on its own cadence. Nothing open-source reaches a product any other way.
 
 ## 2. Two sets
 
@@ -94,6 +94,8 @@ Approval does not build the brick for a product. Each wall that picks an approve
 
 After that the brick is never built again. Every later release of the wall, and every product image, uses the stored package.
 
+The build configuration belongs to the wall. A wall that needs a different configuration of the same version, an OpenSSL cipher switched on for example, builds the brick again as a new package revision, stores it, and passes its wall gate again before release. The approved source and its version stay as they are, and no other wall is affected.
+
 ![Each wall keeps its own copy](images/brick-model/p28-oss-copy-per-wall.png)
 
 1. Each wall builds and keeps its own copy of every open-source brick it uses. Outside the gold section, walls do not share a built package.
@@ -118,7 +120,7 @@ The walls therefore move separately. A vendor wall may keep the versions it pick
 
 Inside a wall, each brick is consumed on its own cadence too. A wall release changes only the bricks its pick list changes, each for its own reason, and a newer version of one brick never brings newer versions of the others with it.
 
-The exception is the gold section. Only libraries that the walls share live there, and they change on a long cadence, at a new generation.
+The exception is the gold section. Only libraries that the walls share live there, and they take a major change only at a new generation.
 
 ## 7. Independent of the build system
 

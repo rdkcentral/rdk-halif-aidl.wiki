@@ -153,8 +153,8 @@ def main(path):
     o += g.out
     o.append(text(1575, 860, "One product image", 30, weight="bold", anchor="middle"))
     o.append(text(1575, 898, "every wall exactly as it was tested", 26, "#5b6472", anchor="middle"))
-    o.append(text(1575, 990, "Holds within one generation. When the VSI changes", 23, "#5b6472", style="italic", anchor="middle"))
-    o.append(text(1575, 1022, "(RDK9 to RDK10), every wall is rebuilt.", 23, "#5b6472", style="italic", anchor="middle"))
+    o.append(text(1575, 990, "Holds within one generation. A major VSI change", 23, "#5b6472", style="italic", anchor="middle"))
+    o.append(text(1575, 1022, "(RDK9 to RDK10) rebuilds every wall.", 23, "#5b6472", style="italic", anchor="middle"))
     o.append("</svg>")
     open(path, "w").write("\n".join(o))
 
