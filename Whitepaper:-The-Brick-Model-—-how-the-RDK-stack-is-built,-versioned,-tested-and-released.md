@@ -85,6 +85,8 @@ A test is a plate that clips on to the stack, proves one thing, and comes off be
 
 There is always a known-good fallback, so a failure never means choosing between broken and nothing, only which working version to ship.
 
+A failure found at the wall gate or the product gate goes back to the brick's own tests before it is fixed: [Test strategy in the Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-Test-strategy-in-the-Brick-Model-%E2%80%94-a-failure-becomes-a-brick-test).
+
 ## 6. Swapping one feature
 
 ![Transforming a legacy feature into a vertical](images/brick-model/p4-verticals.png)
