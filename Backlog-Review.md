@@ -1,12 +1,12 @@
 # Backlog review
 
-_Generated 2026-12-04 11:30 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
+_Generated 2026-12-04 11:56 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
 
 3 open issues with no PR have been open for 365 days or more. An issue open that long is probably not important: review each one, then close it or give it a milestone. Nothing here is closed automatically. The open work by component is on [Release heatmap](Release-Heatmap).
 
 | Issue | Title | Component | Milestone | Age | Last activity |
 | --- | --- | --- | --- | --- | --- |
-| [![#61 documentation, P1](https://img.shields.io/badge/P1-%2361-c2e0c6?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/61) | Task: VSI: Bluetooth - Specifcation Documentation | vsi/bluetooth | 0.25.0 | 1y+ | 2026-09-22 |
+| [![#61 documentation, P1](https://img.shields.io/badge/P1-%2361-c2e0c6?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/61) | Task: VSI: Bluetooth - Specifcation Documentation | vsi/bluetooth | 0.25.0 | 1y+ | 2026-12-04 |
 | [![#63 documentation, P1](https://img.shields.io/badge/P1-%2363-c2e0c6?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/63) | Task: VSI: WiFi: Specification Documentation | vsi/wifi | 0.25.0 | 1y+ | 2026-09-22 |
 | [![#165 Interface Change, P1, needs triage](https://img.shields.io/badge/T%20P1-%23165-fbca04?labelColor=4d23df)](https://github.com/rdkcentral/rdk-halif-aidl/issues/165) | Task: DeepSleep: Apply the agreed WG feedback | bootreason, deepsleep | 0.25.0 | 1y+ | 2026-12-04 |
 
