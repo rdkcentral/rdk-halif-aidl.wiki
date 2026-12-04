@@ -45,6 +45,8 @@ A request for a new open-source brick, or for a newer version of one, can come f
 
 The OSS Group consumes the brick, tests it and approves it against written acceptance criteria, which cover the features it is needed for and its security fixes. What it approves is the source at one fixed version, ready for a wall to use. Signing a brick in means recording that approval against a tagged version of its source; no package is built or cryptographically signed at the gate. Each component has its own repository and its own tags, so each moves on its own cadence. Nothing open-source reaches a product any other way.
 
+The OSS Group keeps its own mirror of every open-source repository it approves, and the approved tags live on that mirror. A wall takes its source from the mirror, never from the internet: the internet is an unverified source, and malware can come in through it. A patch, a security fix included, is applied and tagged on the mirror.
+
 ## 2. Two sets
 
 ![Two sets of open source; only one ships](images/brick-model/p16-oss-tiers.png)
@@ -176,6 +178,7 @@ Ubuntu governs its open source with the same two sets, and decides on each secur
 | Word | Meaning |
 | --- | --- |
 | OSS Group | The group that tests open-source bricks and groups for compatibility at every release, signs them into the supported set against acceptance criteria, and keeps the catalogue of supported versions |
+| Mirror | The OSS Group's own copy of an upstream open-source repository. The only place a wall takes open-source source from |
 | Supported set | Open-source bricks the OSS Group has signed in: owned, tested and security-fixed. The only open source a product may use. Like Ubuntu's `main` |
 | Open set | Open-source bricks engineers may build with and try, with no promise. Never ships. Like Ubuntu's `universe` |
 | Open-source gate | The OSS Group's sign-in of a brick or group; if it fails, the brick stays out of the supported set |
