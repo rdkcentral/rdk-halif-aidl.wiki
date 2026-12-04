@@ -130,9 +130,10 @@ def gate(path):
     o.append(text(1504, 260, "Approved: ready for use", 34, weight="bold"))
     o += oss_brick(1600, 470, 34, "openssl v3", 27)
     o.append(text(1670, 770, "An approved brick", 30, weight="bold", anchor="middle"))
-    o.append(text(1670, 810, "the source, at one fixed version", 26, MUTED, anchor="middle"))
-    o.append(text(1670, 900, "Each wall that picks it configures", 24, MUTED, style="italic", anchor="middle"))
-    o.append(text(1670, 932, "and builds it once, for itself.", 24, MUTED, style="italic", anchor="middle"))
+    o.append(text(1670, 810, "the source, at one fixed version,", 26, MUTED, anchor="middle"))
+    o.append(text(1670, 846, "tagged on the OSS Group's mirror", 26, MUTED, anchor="middle"))
+    o.append(text(1670, 916, "Each wall takes it from the mirror,", 24, MUTED, style="italic", anchor="middle"))
+    o.append(text(1670, 948, "configures it and builds it once.", 24, MUTED, style="italic", anchor="middle"))
     o.append("</svg>")
     open(path, "w").write("\n".join(o))
 
