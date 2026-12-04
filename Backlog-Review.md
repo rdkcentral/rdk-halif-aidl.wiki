@@ -1,6 +1,6 @@
 # Backlog review
 
-_Generated 2026-12-04 12:28 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
+_Generated 2026-12-04 12:50 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
 
 3 open issues with no PR have been open for 365 days or more. An issue open that long is probably not important: review each one, then close it or give it a milestone. Nothing here is closed automatically. The open work by component is on [Release heatmap](Release-Heatmap).
 
@@ -49,7 +49,7 @@ _Generated 2026-12-04 12:28 UTC by [`scripts/release_heatmap.py`](https://github
 | [#874 No notify ATMOS on an audiomixer audio output + Additional ATMOS questions](https://github.com/rdkcentral/rdk-halif-aidl/discussions/874) | Interface Discussion / Triage Points | 8w | 2026-10-21 | 2 | — |
 | [#878 Media Metrics: Missing Event Semantics in AIDL Compared to DPI-9 GstMessage Design](https://github.com/rdkcentral/rdk-halif-aidl/discussions/878) | General | 7w | 2026-11-06 | 1 | — |
 | [#900 Improve Decoder Error Reporting and Frame Drop Metrics for Corrupted and Dependent Frames](https://github.com/rdkcentral/rdk-halif-aidl/discussions/900) | General | 6w | 2026-10-19 | 0 | — |
-| [#922 Clarifications on Audio/Video Capability Advertisement](https://github.com/rdkcentral/rdk-halif-aidl/discussions/922) | General | 6w | 2026-11-06 | 3 | — |
+| [#922 Clarifications on Audio/Video Capability Advertisement](https://github.com/rdkcentral/rdk-halif-aidl/discussions/922) | General | 6w | 2026-12-04 | 4 | — |
 | [#946 Parity (MFR): legacy mfr* APIs and serialized types to Polaris HAL](https://github.com/rdkcentral/rdk-halif-aidl/discussions/946) | Interface Discussion / Triage Points | 5w | 2026-11-06 | 2 | — |
 | [#949 Clarifications on Panel API Design and Consistency](https://github.com/rdkcentral/rdk-halif-aidl/discussions/949) | General | 5w | 2026-11-10 | 4 | — |
 | [#991 Video/audio decoder: what happens after onDecodeError?](https://github.com/rdkcentral/rdk-halif-aidl/discussions/991) | Interface Discussion / Triage Points | 4w | 2026-11-06 | 1 | — |
