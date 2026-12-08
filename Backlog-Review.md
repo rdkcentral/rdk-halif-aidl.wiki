@@ -1,6 +1,6 @@
 # Backlog review
 
-_Generated 2026-12-08 09:45 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
+_Generated 2026-12-08 10:22 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
 
 3 open issues with no PR have been open for 365 days or more. An issue open that long is probably not important: review each one, then close it or give it a milestone. Nothing here is closed automatically. The open work by component is on [Release heatmap](Release-Heatmap).
 
@@ -12,7 +12,7 @@ _Generated 2026-12-08 09:45 UTC by [`scripts/release_heatmap.py`](https://github
 
 ## Open discussions
 
-50 open discussions, oldest first. Each one needs an outcome: a conclusion written into it, an issue raised from it, or closing. A discussion is never closed automatically.
+51 open discussions, oldest first. Each one needs an outcome: a conclusion written into it, an issue raised from it, or closing. A discussion is never closed automatically.
 
 | Discussion | Category | Age | Last activity | Comments | Answered |
 | --- | --- | --- | --- | --- | --- |
@@ -66,3 +66,4 @@ _Generated 2026-12-08 09:45 UTC by [`scripts/release_heatmap.py`](https://github
 | [#1097 Audio sink behaviour when audio mixer/default Speaker output is unavailable](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1097) | General | 7d | 2026-12-01 | 0 | — |
 | [#1098 Playback Rate vs Clock Attachment Order](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1098) | General | 7d | 2026-12-01 | 0 | — |
 | [#1099 Clarify Panel source selection and dynamic-range mapping](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1099) | General | 6d | 2026-12-02 | 0 | — |
+| [#1124 Clarification needed on frame rendering events and metrics](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1124) | Interface Discussion / Triage Points | 0d | 2026-12-08 | 0 | — |
