@@ -1,3 +1,4 @@
+<!-- Mirrored from docs/whitepapers/brick_model.md. Edit it there; this page is overwritten. -->
 # Whitepaper: The Brick Model
 
 *How the RDK stack is built, versioned, tested and released.*
@@ -19,13 +20,21 @@ The rest of this guide shows how each of those is made true, one picture at a ti
 
 ![A product is three walls stacked on a baseplate](images/brick-model/p1-product.png)
 
-Every software component is a **brick** with a name and a version number. Bricks are built into three **walls**: vendor, middleware and application. Each wall has a version number of its own: "middleware wall v7" always means the same exact set of bricks. The walls stand on the kernel and the C library (glibc), the base everything rests on. The base is a controlled layer of its own: it takes minor updates at any time, a major change only at a new generation, and can stay frozen for longer than the gold section.
+Every software component is a **brick** with a name and a version number. Bricks are built into three **walls**: vendor, middleware and application. Each wall has a version number of its own: "middleware wall v7" always means the same exact set of bricks. The walls stand on the **base**: the kernel and the C library (glibc). The glibc is optimised for the SoC, and it arrives with the kernel as one kernel delivery.
 
-The **gold section** is supplied by the vendor but used by every wall (the graphics and Bluetooth libraries, for example). A minor change to it, one that stays compatible, is taken at any time and rebuilds nothing. A major change, one that breaks compatibility, comes only at a new generation, RDK9 to RDK10, and when it does, everything above it is rebuilt.
+The **gold section** is supplied by the vendor but used by every wall (the graphics and Bluetooth libraries, for example).
+
+The base and the gold section follow the RDK release cycle: RDK10, RDK11, RDK12. One RDK release is one **generation**. Each release sets, for the kernel and for every part of the gold section, a minimum version, a maximum version and a build configuration, and a vendor delivers inside those limits. The limits change only at the next RDK release, never during the year. A new RDK release is the only point at which the walls above may have to be rebuilt.
 
 ![One middleware layer, one app layer, every product](images/brick-model/p8-reuse.png)
 
 Only the vendor wall differs between products. Middleware and app are the same release on all of them, down to the last byte.
+
+One binary for every platform is a choice with a cost: it is built for the least capable chip in the range. Which parts of the stack are built once, and which are built for the SoC, is set out with both cases in [One binary or one per SoC](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-One-binary-or-one-per-SoC-%E2%80%94-the-build-choice-in-the-Brick-Model).
+
+![One middleware finds what each vendor wall offers](images/brick-model/p34-discovery.png)
+
+The middleware does not assume what is underneath it. When it starts, it asks each HAL interface for its version and for what it supports, and switches on only the features that vendor wall offers. A vendor can therefore add a feature in a newer wall: the middleware release already in the field uses it there, and leaves it off on every other wall.
 
 ## 2. Making bricks
 
@@ -61,7 +70,9 @@ The **Release Manager** (a product role) builds a product from whole walls on th
 
 The walls in a product do not have to be the same age. A vendor wall built last year, with an older release of the build tools (Yocto), can sit under a middleware wall built this week. Image assembly only packs finished walls into an image and never remakes a brick, so when a wall was built, and with which release of the tools, makes no difference. Assembly is the same job for every product and every release: it is given the version of each wall and nothing else.
 
-This holds within one generation. An old wall fits until the gold section it was built against takes a major change.
+This holds within one generation. An old wall fits until a new RDK release changes the limits of the base or the gold section it was built against.
+
+A newer middleware wall on an older vendor wall meets an older version of the HAL. How the middleware handles that is specified in [Client usage of stable AIDL](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/docs/whitepapers/client_usage_of_stable_aidl.md).
 
 ![Before a product takes a new layer, we compare test results](images/brick-model/p6-comparison.png)
 
@@ -87,6 +98,10 @@ There is always a known-good fallback, so a failure never means choosing between
 
 A failure found at the wall gate or the product gate goes back to the brick's own tests before it is fixed: [Test strategy in the Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-Test-strategy-in-the-Brick-Model-%E2%80%94-a-failure-becomes-a-brick-test).
 
+The test suites themselves are proved on a vendor wall that runs on virtual hardware: [vDevice in the Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-vDevice-in-the-Brick-Model-%E2%80%94-a-vendor-wall-on-virtual-hardware).
+
+What a developer does day to day is in the [developer guide](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Developer-guide:-working-with-bricks).
+
 ## 6. Swapping one feature
 
 ![Transforming a legacy feature into a vertical](images/brick-model/p4-verticals.png)
@@ -111,7 +126,8 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 | Who decides which open-source versions we ship? | One group, the OSS Group; anyone can ask. Engineering detail is in [Open source in the Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-Open-source-in-the-Brick-Model-%E2%80%94-one-gate,-two-sets,-our-own-clock). |
 | Where does our open-source code come from? | From the OSS Group's own mirrors, where it is checked, patched and tagged. Never straight from the internet, which is an unverified source. |
 | Why can a product carry the same open-source component twice? | Each wall keeps its own copy, so that walls can move independently. |
-| When is a big rebuild needed? | When the gold section takes a major change, which only happens at a new generation (RDK9 to RDK10). A minor change to it rebuilds nothing. |
+| When is a big rebuild needed? | Only at a new RDK release (RDK10 to RDK11), when the limits of the kernel or the gold section change. |
+| Can the kernel or the gold section be upgraded during the year? | No. They follow the RDK release cycle and change only at the next RDK release. |
 
 ## Appendix: the words
 
@@ -120,7 +136,9 @@ The goal is to replace one feature, say HDMI-CEC, without a whole new release: i
 | Brick | A software component with a name and a version |
 | Group | Bricks that must be used at matching versions, released together with one version |
 | Wall | A layer: vendor, middleware or application, with its own version number |
-| Gold section (VSI) | Vendor-supplied libraries used by every wall; compatible for a whole generation, with a major change only at a new one. Vendor System Interface, like Android's VNDK |
+| Base | The kernel and the glibc optimised for the SoC, delivered together |
+| Gold section (VSI) | Vendor-supplied libraries used by every wall. Vendor System Interface, like Android's VNDK |
+| Generation | One RDK release: RDK10, RDK11, RDK12. It sets a minimum version, a maximum version and a build configuration for the kernel and each part of the gold section |
 | HAL | The join between the middleware wall and the vendor wall; a vendor can add to it without breaking the wall above |
 | Store | Where finished, versioned bricks live, for as long as any wall uses them |
 | Shelf | Where tested, versioned walls live |
