@@ -1,6 +1,6 @@
 # Backlog review
 
-_Generated 2026-12-10 11:44 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
+_Generated 2026-12-11 08:40 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
 
 3 open issues with no PR have been open for 365 days or more. An issue open that long is probably not important: review each one, then close it or give it a milestone. Nothing here is closed automatically. The open work by component is on [Release heatmap](Release-Heatmap).
 
@@ -20,7 +20,7 @@ _Generated 2026-12-10 11:44 UTC by [`scripts/release_heatmap.py`](https://github
 | [#310 HDMI Input Queries for Develop branch changes](https://github.com/rdkcentral/rdk-halif-aidl/discussions/310) | Q&A | 50w | 2026-04-09 | 5 | no |
 | [#343 HDMI Output - HLD Architect Review Discussion Points](https://github.com/rdkcentral/rdk-halif-aidl/discussions/343) | Interface Discussion / Triage Points | 41w | 2026-05-13 | 2 | — |
 | [#1040 Discussion: ParcelableHolder extension vs AIDL versioning vs spec-driven properties](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1040) | Interface Discussion / Triage Points | 36w | 2026-11-17 | 1 | — |
-| [#406 RFC: Thermal Sensor HAL — state machine completeness, trigger terminology, and per-sensor telemetry](https://github.com/rdkcentral/rdk-halif-aidl/discussions/406) | Interface Discussion / Triage Points | 34w | 2026-04-16 | 1 | — |
+| [#406 RFC: Thermal Sensor HAL — state machine completeness, trigger terminology, and per-sensor telemetry](https://github.com/rdkcentral/rdk-halif-aidl/discussions/406) | Interface Discussion / Triage Points | 35w | 2026-04-16 | 1 | — |
 | [#415 Firebolt video output: separation of concerns across hdmioutput / panel / videosink — what is missing?](https://github.com/rdkcentral/rdk-halif-aidl/discussions/415) | Interface Discussion / Triage Points | 34w | 2026-04-16 | 1 | — |
 | [#418 Video decoder , Sink & Plane Control - Review Points](https://github.com/rdkcentral/rdk-halif-aidl/discussions/418) | Q&A | 34w | 2026-07-24 | 3 | yes |
 | [#424 Are supportedDynamicRanges and supportedColorimetries Codec‑Specific or Decoder‑Instance‑Specific on Multi‑Codec SoCs?](https://github.com/rdkcentral/rdk-halif-aidl/discussions/424) | General | 33w | 2026-12-09 | 5 | — |
@@ -46,24 +46,24 @@ _Generated 2026-12-10 11:44 UTC by [`scripts/release_heatmap.py`](https://github
 | [#799 AudioMixer: Interface Clarifications and Missing Configuration APIs](https://github.com/rdkcentral/rdk-halif-aidl/discussions/799) | General | 13w | 2026-10-06 | 1 | — |
 | [#856 Define and Standardise Video Decoder/Sink buffer Underflow Event Semantics](https://github.com/rdkcentral/rdk-halif-aidl/discussions/856) | General | 10w | 2026-10-13 | 1 | — |
 | [#860 Audio legacy-to-AIDL mapping triage (from #859): Atmos, delay, formats, DAP, ARC](https://github.com/rdkcentral/rdk-halif-aidl/discussions/860) | Interface Discussion / Triage Points | 9w | 2026-11-06 | 5 | — |
-| [#874 No notify ATMOS on an audiomixer audio output + Additional ATMOS questions](https://github.com/rdkcentral/rdk-halif-aidl/discussions/874) | Interface Discussion / Triage Points | 8w | 2026-10-21 | 2 | — |
+| [#874 No notify ATMOS on an audiomixer audio output + Additional ATMOS questions](https://github.com/rdkcentral/rdk-halif-aidl/discussions/874) | Interface Discussion / Triage Points | 9w | 2026-10-21 | 2 | — |
 | [#878 Media Metrics: Missing Event Semantics in AIDL Compared to DPI-9 GstMessage Design](https://github.com/rdkcentral/rdk-halif-aidl/discussions/878) | General | 8w | 2026-11-06 | 1 | — |
 | [#900 Improve Decoder Error Reporting and Frame Drop Metrics for Corrupted and Dependent Frames](https://github.com/rdkcentral/rdk-halif-aidl/discussions/900) | General | 7w | 2026-10-19 | 0 | — |
-| [#922 Clarifications on Audio/Video Capability Advertisement](https://github.com/rdkcentral/rdk-halif-aidl/discussions/922) | General | 6w | 2026-12-04 | 4 | — |
+| [#922 Clarifications on Audio/Video Capability Advertisement](https://github.com/rdkcentral/rdk-halif-aidl/discussions/922) | General | 7w | 2026-12-04 | 4 | — |
 | [#946 Parity (MFR): legacy mfr* APIs and serialized types to Polaris HAL](https://github.com/rdkcentral/rdk-halif-aidl/discussions/946) | Interface Discussion / Triage Points | 6w | 2026-11-06 | 2 | — |
 | [#949 Clarifications on Panel API Design and Consistency](https://github.com/rdkcentral/rdk-halif-aidl/discussions/949) | General | 6w | 2026-11-10 | 4 | — |
 | [#991 Video/audio decoder: what happens after onDecodeError?](https://github.com/rdkcentral/rdk-halif-aidl/discussions/991) | Interface Discussion / Triage Points | 5w | 2026-11-06 | 1 | — |
 | [#992 RFC: panel — turn the PQ capability model the right way up (context-major query, normalized Capabilities, string-keyed parameters)](https://github.com/rdkcentral/rdk-halif-aidl/discussions/992) | Interface Discussion / Triage Points | 5w | 2026-11-05 | 0 | — |
 | [#997 Hdmiinput : Should registerEventListener() Trigger an Initial onStateChanged() Callback?](https://github.com/rdkcentral/rdk-halif-aidl/discussions/997) | General | 5w | 2026-11-06 | 1 | — |
-| [#1000 Member variable name Property::sizeInBytes is misleading](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1000) | Interface Discussion / Triage Points | 4w | 2026-11-06 | 0 | — |
+| [#1000 Member variable name Property::sizeInBytes is misleading](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1000) | Interface Discussion / Triage Points | 5w | 2026-11-06 | 0 | — |
 | [#1005 VideoDecoder: should FrameMetadata flag a corrupted or concealed frame?](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1005) | Interface Discussion / Triage Points | 4w | 2026-11-10 | 0 | — |
 | [#1013 Clarify whether decoder flush() completes synchronously before returning](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1013) | General | 4w | 2026-11-11 | 0 | — |
 | [#1050 DRM interface queries](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1050) | Q&A | 3w | 2026-11-23 | 2 | no |
-| [#1055 PlaneControl AIDL: Extend AspectRatio to support legacy DeviceSettings video zoom modes](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1055) | General | 2w | 2026-11-26 | 2 | — |
+| [#1055 PlaneControl AIDL: Extend AspectRatio to support legacy DeviceSettings video zoom modes](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1055) | General | 3w | 2026-11-26 | 2 | — |
 | [#1056 [PlaneControl] Add property to set display frame rate](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1056) | General | 2w | 2026-11-25 | 1 | — |
 | [#1059 [audiodecoder] Opus Codec-Specific Data Support in AudioDecoder HAL](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1059) | General | 2w | 2026-11-26 | 1 | — |
 | [#1060 onVideoSourceChanged() Trigger Conditions](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1060) | General | 2w | 2026-11-27 | 2 | — |
-| [#1097 Audio sink behaviour when audio mixer/default Speaker output is unavailable](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1097) | General | 9d | 2026-12-01 | 0 | — |
-| [#1098 Playback Rate vs Clock Attachment Order](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1098) | General | 9d | 2026-12-01 | 0 | — |
-| [#1099 Clarify Panel source selection and dynamic-range mapping](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1099) | General | 8d | 2026-12-10 | 1 | — |
-| [#1124 Clarification needed on frame rendering events and metrics](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1124) | Interface Discussion / Triage Points | 2d | 2026-12-08 | 0 | — |
+| [#1097 Audio sink behaviour when audio mixer/default Speaker output is unavailable](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1097) | General | 10d | 2026-12-01 | 0 | — |
+| [#1098 Playback Rate vs Clock Attachment Order](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1098) | General | 10d | 2026-12-01 | 0 | — |
+| [#1099 Clarify Panel source selection and dynamic-range mapping](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1099) | General | 9d | 2026-12-10 | 1 | — |
+| [#1124 Clarification needed on frame rendering events and metrics](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1124) | Interface Discussion / Triage Points | 3d | 2026-12-08 | 0 | — |
