@@ -1,6 +1,6 @@
 # Backlog review
 
-_Generated 2026-12-15 23:41 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
+_Generated 2026-12-15 23:52 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
 
 3 open issues with no PR have been open for 365 days or more. An issue open that long is probably not important: review each one, then close it or give it a milestone. Nothing here is closed automatically. The open work by component is on [Release heatmap](Release-Heatmap).
 
