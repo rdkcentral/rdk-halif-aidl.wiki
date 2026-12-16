@@ -1,6 +1,6 @@
 # Backlog review
 
-_Generated 2026-12-16 14:17 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
+_Generated 2026-12-16 14:19 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
 
 3 open issues with no PR have been open for 365 days or more. An issue open that long is probably not important: review each one, then close it or give it a milestone. Nothing here is closed automatically. The open work by component is on [Release heatmap](Release-Heatmap).
 
@@ -22,7 +22,7 @@ _Generated 2026-12-16 14:17 UTC by [`scripts/release_heatmap.py`](https://github
 | [#1040 Discussion: ParcelableHolder extension vs AIDL versioning vs spec-driven properties](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1040) | Interface Discussion / Triage Points | 37w | 2026-11-17 | 1 | — |
 | [#406 RFC: Thermal Sensor HAL — state machine completeness, trigger terminology, and per-sensor telemetry](https://github.com/rdkcentral/rdk-halif-aidl/discussions/406) | Interface Discussion / Triage Points | 35w | 2026-04-16 | 1 | — |
 | [#415 Firebolt video output: separation of concerns across hdmioutput / panel / videosink — what is missing?](https://github.com/rdkcentral/rdk-halif-aidl/discussions/415) | Interface Discussion / Triage Points | 35w | 2026-04-16 | 1 | — |
-| [#418 Video decoder , Sink & Plane Control - Review Points](https://github.com/rdkcentral/rdk-halif-aidl/discussions/418) | Q&A | 34w | 2026-07-24 | 3 | yes |
+| [#418 Video decoder , Sink & Plane Control - Review Points](https://github.com/rdkcentral/rdk-halif-aidl/discussions/418) | Q&A | 34w | 2026-12-16 | 3 | yes |
 | [#424 Are supportedDynamicRanges and supportedColorimetries Codec‑Specific or Decoder‑Instance‑Specific on Multi‑Codec SoCs?](https://github.com/rdkcentral/rdk-halif-aidl/discussions/424) | General | 34w | 2026-12-09 | 5 | — |
 | [#425 HDMI Input Queries from HAL perspective](https://github.com/rdkcentral/rdk-halif-aidl/discussions/425) | Q&A | 34w | 2026-06-08 | 4 | no |
 | [#426 RFC: Motion Sensor HFP — physical environment parameters for test suite setup](https://github.com/rdkcentral/rdk-halif-aidl/discussions/426) | Interface Discussion / Triage Points | 34w | 2026-04-22 | 0 | — |
