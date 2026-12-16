@@ -1,6 +1,6 @@
 # Release heatmap
 
-_Generated 2026-12-16 15:59 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
+_Generated 2026-12-16 16:57 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
 
 **How to read it.** A row is a component, grouped by priority. A column is a due date; **No date** is a milestone without one, **Triage required** is no milestone. A cell lists its issues, most urgent first, each with its open PRs below it, marked ↳. Only a PR shows a change class: an arrow and its letter in the class's colour, then its review state; the badge links to the PR.
 
@@ -16,7 +16,7 @@ Squares are the coming changes, from the open issues and their PRs: 🟧 a Major
 
 Worked on before everything else.
 
-| Component | Devices | ⚠️ 2026‑12‑14<br>overdue&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
+| Component | Devices | 2026‑12‑18&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 🟢 Device Info<br>Version: ![0.2.0.0](https://img.shields.io/badge/0.2.0.0-0969da) | STB, TV | · | · | · | · | · | 0 |
 | 🟢 🟧 HDMI-CEC<br>Version: ![0.2.0.0](https://img.shields.io/badge/0.2.0.0-0969da) | STB, TV | 🟧<br>[![#1008 Interface Change, P1](https://img.shields.io/badge/P1-%231008-fbca04?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/1008)<br>[![PR 1014 Major changes](https://img.shields.io/badge/%E2%86%B3%20M-changes-bc4c00?labelColor=d73a4a)](https://github.com/rdkcentral/rdk-halif-aidl/pull/1014) | · | · | · | · | 1 |
@@ -28,7 +28,7 @@ Worked on before everything else.
 
 Worked on after P0.
 
-| Component | Devices | ⚠️ 2026‑12‑14<br>overdue&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
+| Component | Devices | 2026‑12‑18&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 🟢 ⬜ Audio Decoder<br>Version: ![0.3.1.0](https://img.shields.io/badge/0.3.1.0-0969da) | STB, TV | ⬜<br>[![#783 Interface Change, P1](https://img.shields.io/badge/P1-%23783-fbca04?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/783)<br>[![PR 792 Minor review](https://img.shields.io/badge/%E2%86%B3%20m-review-bf8700?labelColor=0969da)](https://github.com/rdkcentral/rdk-halif-aidl/pull/792)<br>[![#767 Interface Change, P1](https://img.shields.io/badge/P1-%23767-fbca04?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/767) | · | ⬜<br>[![#743 Interface Change, P1](https://img.shields.io/badge/P1-%23743-fbca04?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/743)<br>[![#793 documentation, P1](https://img.shields.io/badge/P1-%23793-c2e0c6?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/793)<br>[![PR 897 Documentation review](https://img.shields.io/badge/%E2%86%B3%20D-review-bf8700?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/pull/897)<br>[![#822 documentation, P1](https://img.shields.io/badge/P1-%23822-c2e0c6?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/822)<br>[![PR 823 Documentation review](https://img.shields.io/badge/%E2%86%B3%20D-review-bf8700?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/pull/823)<br>[![#1094 documentation, not prioritised](https://img.shields.io/badge/P%3F-%231094-c2e0c6?labelColor=d0d7de)](https://github.com/rdkcentral/rdk-halif-aidl/issues/1094)<br>[![PR 1095 Documentation draft](https://img.shields.io/badge/%E2%86%B3%20D-draft-6e7781?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/pull/1095) | · | · | 6 |
 | 🟡 🟧 Audio Mixer<br>Version: ![0.4.1.0](https://img.shields.io/badge/0.4.1.0-0969da) | STB, TV | · | · | 🟧<br>[![#679 Interface Change, P1](https://img.shields.io/badge/P1-%23679-fbca04?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/679)<br>[![#1101 Interface Change, not prioritised](https://img.shields.io/badge/P%3F-%231101-fbca04?labelColor=d0d7de)](https://github.com/rdkcentral/rdk-halif-aidl/issues/1101)<br>[![PR 1102 Major changes](https://img.shields.io/badge/%E2%86%B3%20M-changes-bc4c00?labelColor=d73a4a)](https://github.com/rdkcentral/rdk-halif-aidl/pull/1102) | ⬜<br>[![#448 Interface Change, P1](https://img.shields.io/badge/P1-%23448-fbca04?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/448) [![#449 Interface Change, P1](https://img.shields.io/badge/P1-%23449-fbca04?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/449) | · | 4 |
@@ -54,7 +54,7 @@ Worked on after P0.
 
 Worked on after P1.
 
-| Component | Devices | ⚠️ 2026‑12‑14<br>overdue&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
+| Component | Devices | 2026‑12‑18&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 🟢 🟩 Broadcast<br>Version: ![0.1.0.0](https://img.shields.io/badge/0.1.0.0-0969da) | STB, TV | 🟩<br>[![#913 documentation, P2](https://img.shields.io/badge/P2-%23913-c2e0c6?labelColor=0969da)](https://github.com/rdkcentral/rdk-halif-aidl/issues/913)<br>[![PR 1092 Documentation review](https://img.shields.io/badge/%E2%86%B3%20D-review-bf8700?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/pull/1092) | · | · | · | · | 1 |
 | 🟢 🟩 Deep Sleep<br>Version: ![0.1.1.0](https://img.shields.io/badge/0.1.1.0-0969da) | STB, TV | 🟩<br>[![#944 documentation, P1](https://img.shields.io/badge/P1-%23944-c2e0c6?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/944) | · | · | · | · | 1 |
@@ -64,7 +64,7 @@ Worked on after P1.
 
 Worked on after P2.
 
-| Component | Devices | ⚠️ 2026‑12‑14<br>overdue&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
+| Component | Devices | 2026‑12‑18&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 🟡 🟪 RF4CE<br>Version: ![0.0.0.1](https://img.shields.io/badge/0.0.0.1-0969da) | STB, TV | · | · | 🟪<br>[![#819 Interface Change, P3](https://img.shields.io/badge/P3-%23819-fbca04?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/issues/819) | · | · | 1 |
 | 🟡 🟪 VSI Abstract File System<br>Version: ![0.0.0.1](https://img.shields.io/badge/0.0.0.1-0969da) | STB, TV | 🟪<br>[![#821 Interface Change, P3](https://img.shields.io/badge/P3-%23821-fbca04?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/issues/821) | · | · | · | · | 1 |
@@ -83,7 +83,7 @@ Worked on after P2.
 
 Components with no priority in their metadata.yaml, and labels with no component directory yet.
 
-| Component | Devices | ⚠️ 2026‑12‑14<br>overdue&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
+| Component | Devices | 2026‑12‑18&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 🔴 Common |  | · | · | · | · | · | 0 |
 | 🔴 🟪 Crypto |  | · | · | 🟪<br>[![#385 Interface Change, P3](https://img.shields.io/badge/P3-%23385-fbca04?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/issues/385)<br>[![PR 387 New Interface review](https://img.shields.io/badge/%E2%86%B3%20NI-review-bf8700?labelColor=8250df)](https://github.com/rdkcentral/rdk-halif-aidl/pull/387)<br>[![#636 Interface Change, P3](https://img.shields.io/badge/P3-%23636-fbca04?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/issues/636)<br>[![PR 387 New Interface review](https://img.shields.io/badge/%E2%86%B3%20NI-review-bf8700?labelColor=8250df)](https://github.com/rdkcentral/rdk-halif-aidl/pull/387)<br>[![#637 Interface Change, P3](https://img.shields.io/badge/P3-%23637-fbca04?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/issues/637)<br>[![PR 387 New Interface review](https://img.shields.io/badge/%E2%86%B3%20NI-review-bf8700?labelColor=8250df)](https://github.com/rdkcentral/rdk-halif-aidl/pull/387) | · | · | 3 |
