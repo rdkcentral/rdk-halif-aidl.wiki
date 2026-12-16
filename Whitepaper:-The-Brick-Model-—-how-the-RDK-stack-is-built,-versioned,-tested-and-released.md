@@ -28,7 +28,7 @@ The base and the gold section follow the RDK release cycle: RDK10, RDK11, RDK12.
 
 ![One middleware layer, one app layer, every product](images/brick-model/p8-reuse.png)
 
-Only the vendor wall differs between products. Middleware and app are the same release on all of them, down to the last byte.
+Only the vendor wall differs between products. Middleware and app are the same release on all of them. Where generic builds share an architecture and binary interface, they are the same binaries, down to the last byte. A 32-bit Arm, a 64-bit Arm and an x86-64 product each need their own build.
 
 One binary for every platform is a choice with a cost: it is built for the least capable chip in the range. Which parts of the stack are built once, and which are built for the SoC, is set out with both cases in [One binary or one per SoC](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-One-binary-or-one-per-SoC-%E2%80%94-the-build-choice-in-the-Brick-Model).
 
@@ -44,7 +44,7 @@ Teams work on their own clock and can be years ahead of what products ship. Thei
 
 ![A group: bricks at their own versions, released as one unit](images/brick-model/p7-group.png)
 
-Some bricks only work at matching versions. Those are released as a **group** with one version of its own, and are always picked together. A group is a list, not a new binary: it names the exact version of each brick in it. Each brick is still built, versioned, tested and stored on its own.
+Some bricks only work at matching versions. Those are released as a **group** with one version of its own, and are always picked together.
 
 ![A brick is built once; after that it is only ever assembled](images/brick-model/p5-build-once.png)
 
@@ -100,30 +100,11 @@ A failure found at the wall gate or the product gate goes back to the brick's ow
 
 The test suites themselves are proved on a vendor wall that runs on virtual hardware: [vDevice in the Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-vDevice-in-the-Brick-Model-%E2%80%94-a-vendor-wall-on-virtual-hardware).
 
-What a developer does day to day is in the [developer guide](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Developer-guide:-working-with-bricks).
-
 ## 6. Swapping one feature
 
 ![Transforming a legacy feature into a vertical](images/brick-model/p4-verticals.png)
 
 The goal is to replace one feature, say HDMI-CEC, without a whole new release: its bricks across the walls swapped as one column. That is only safe when the feature has its own test that runs from the top down through every brick it owns. Much of today's stack is older than this model, so features are being turned into swappable columns one at a time.
-
-## 7. Bricks all the way up
-
-![Bricks all the way up: an image, a wall and a group are lists](images/brick-model/p46-bricks-all-the-way-up.png)
-
-A group, a wall and an image are each a list. None of them is a new binary. The only binaries in a product are its bricks, and every list above them names the same brick binaries at fixed versions.
-
-| Thing | What it is | What it names |
-| --- | --- | --- |
-| Brick | A component binary: built once, tested, versioned | Nothing. It is the binary |
-| Group | A versioned list | Bricks, each at an exact version |
-| Wall | A versioned list: the pick list | Groups and bricks, each at an exact version |
-| Image | A versioned list | One wall for each layer, on a base |
-
-Read from the top, an image names its walls, each wall names its groups and bricks, and each group names its bricks. Followed to the bottom, an image is a set of brick binaries at fixed versions and nothing else.
-
-So bricks still matter at every level. A fault in an image is a fault in a named brick at a named version. Two images differ only where their lists differ. A change to a product is always a change to which brick versions its lists name, never a change to a binary.
 
 ## What this means for product
 
@@ -131,14 +112,13 @@ So bricks still matter at every level. A fault in an image is a fault in a named
 | --- | --- |
 | Is it ready? | Only bricks that passed their test have a version and reach the store. |
 | Will it work together? | Every wall passes its test before release; the product passes its test before it ships. |
-| One build for many devices? | Yes. One middleware wall and one app wall, reused on every product. Only the vendor wall differs. |
+| One build for many devices? | Yes, for generic builds that share an architecture and binary interface: one middleware wall and one app wall, reused on those products. Only the vendor wall differs. Each architecture needs its own build, and a brick may be built per SoC where a measured gain justifies it ([One binary or one per SoC](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-One-binary-or-one-per-SoC-%E2%80%94-the-build-choice-in-the-Brick-Model)). |
 | Must we take the latest? | No. You can choose the previous, current or next version of each wall. |
 | What if the latest fails? | Fall back to the last working version. Something working always ships. |
 | Can we release on a fixed date? | A date is a target. The release goes when it passes, not because the date arrived. |
 | How fast can a new wall reach customers? | Never faster than one full pass: lab, then trial homes, then everyone. A failure adds a fix-and-retest loop. |
 | What will an upgrade change? | The same tests are run on old and new; the difference is the answer. |
 | Does assembly rebuild anything? | No. The brick that ships is the brick that was tested. |
-| What is an image, exactly? | A list of walls, which are lists of bricks. In the end it is a set of brick binaries at fixed versions. |
 | Can we replace one feature only? | Where that feature has its own top-down test, yes. |
 | Must every wall be rebuilt when the build tools are upgraded? | No. A wall built with an older release of the tools still fits, within one generation. |
 | Who decides which open-source versions we ship? | One group, the OSS Group; anyone can ask. Engineering detail is in [Open source in the Brick Model](https://github.com/rdkcentral/rdk-halif-aidl/wiki/Whitepaper:-Open-source-in-the-Brick-Model-%E2%80%94-one-gate,-two-sets,-our-own-clock). |
@@ -152,9 +132,8 @@ So bricks still matter at every level. A fault in an image is a fault in a named
 | Term | Plain meaning |
 | --- | --- |
 | Brick | A software component with a name and a version |
-| Group | A versioned list of bricks that must be used at matching versions. It holds no binary of its own; each brick stays a separate binary |
-| Wall | A layer: vendor, middleware or application, with its own version number. It is a list of groups and bricks at exact versions, not a binary |
-| Image | What goes on a product: a list of one wall for each layer, on a base. In the end, a set of brick binaries at fixed versions |
+| Group | Bricks that must be used at matching versions, released together with one version |
+| Wall | A layer: vendor, middleware or application, with its own version number |
 | Base | The kernel and the glibc optimised for the SoC, delivered together |
 | Gold section (VSI) | Vendor-supplied libraries used by every wall. Vendor System Interface, like Android's VNDK |
 | Generation | One RDK release: RDK10, RDK11, RDK12. It sets a minimum version, a maximum version and a build configuration for the kernel and each part of the gold section |
