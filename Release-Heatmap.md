@@ -1,6 +1,6 @@
 # Release heatmap
 
-_Generated 2026-12-16 06:52 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
+_Generated 2026-12-16 09:39 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
 
 **How to read it.** A row is a component, grouped by priority. A column is a due date; **No date** is a milestone without one, **Triage required** is no milestone. A cell lists its issues, most urgent first, each with its open PRs below it, marked ↳. Only a PR shows a change class: an arrow and its letter in the class's colour, then its review state; the badge links to the PR.
 
@@ -89,7 +89,6 @@ Components with no priority in their metadata.yaml, and labels with no component
 | 🔴 🟪 Crypto |  | · | · | 🟪<br>[![#385 Interface Change, P3](https://img.shields.io/badge/P3-%23385-fbca04?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/issues/385)<br>[![PR 387 New Interface review](https://img.shields.io/badge/%E2%86%B3%20NI-review-bf8700?labelColor=8250df)](https://github.com/rdkcentral/rdk-halif-aidl/pull/387)<br>[![#636 Interface Change, P3](https://img.shields.io/badge/P3-%23636-fbca04?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/issues/636)<br>[![PR 387 New Interface review](https://img.shields.io/badge/%E2%86%B3%20NI-review-bf8700?labelColor=8250df)](https://github.com/rdkcentral/rdk-halif-aidl/pull/387)<br>[![#637 Interface Change, P3](https://img.shields.io/badge/P3-%23637-fbca04?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/issues/637)<br>[![PR 387 New Interface review](https://img.shields.io/badge/%E2%86%B3%20NI-review-bf8700?labelColor=8250df)](https://github.com/rdkcentral/rdk-halif-aidl/pull/387) | · | · | 3 |
 | 🔴 🟪 Service_manager |  | · | · | 🟪<br>[![#1114 Interface Change, not prioritised](https://img.shields.io/badge/P%3F-%231114-fbca04?labelColor=d0d7de)](https://github.com/rdkcentral/rdk-halif-aidl/issues/1114) | · | · | 1 |
 | 🔴 🟪 Videocapture |  | · | · | 🟪<br>[![#781 Interface Change, P2](https://img.shields.io/badge/P2-%23781-fbca04?labelColor=0969da)](https://github.com/rdkcentral/rdk-halif-aidl/issues/781)<br>[![PR 782 New Interface review](https://img.shields.io/badge/%E2%86%B3%20NI-review-bf8700?labelColor=8250df)](https://github.com/rdkcentral/rdk-halif-aidl/pull/782) | · | · | 1 |
-| ⬜ (no component) |  | · | · | · | · | ⬜<br>[![#1140 Interface Change, not prioritised](https://img.shields.io/badge/P%3F-%231140-fbca04?labelColor=d0d7de)](https://github.com/rdkcentral/rdk-halif-aidl/issues/1140) | 1 |
-| **Tickets** |  | **0** | **0** | **5** | **0** | **1** | **6** |
+| **Tickets** |  | **0** | **0** | **5** | **0** | **0** | **5** |
 
 Issues open longer than a year: [Backlog Review](Backlog-Review).
