@@ -1,6 +1,6 @@
 # Backlog review
 
-_Generated 2026-12-18 09:38 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
+_Generated 2026-12-18 11:47 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py). Do not edit it by hand._
 
 3 open issues with no PR have been open for 365 days or more. An issue open that long is probably not important: review each one, then close it or give it a milestone. Nothing here is closed automatically. The open work by component is on [Release heatmap](Release-Heatmap).
 
@@ -61,7 +61,7 @@ _Generated 2026-12-18 09:38 UTC by [`scripts/release_heatmap.py`](https://github
 | [#1056 [PlaneControl] Add property to set display frame rate](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1056) | General | 3w | 2026-12-14 | 2 | — |
 | [#1059 [audiodecoder] Opus Codec-Specific Data Support in AudioDecoder HAL](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1059) | General | 3w | 2026-11-26 | 1 | — |
 | [#1060 onVideoSourceChanged() Trigger Conditions](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1060) | General | 3w | 2026-11-27 | 2 | — |
-| [#1098 Playback Rate vs Clock Attachment Order](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1098) | General | 2w | 2026-12-01 | 0 | — |
+| [#1098 Playback Rate vs Clock Attachment Order](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1098) | General | 2w | 2026-12-18 | 1 | — |
 | [#1099 Clarify Panel source selection and dynamic-range mapping](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1099) | General | 2w | 2026-12-10 | 1 | — |
 | [#1124 Clarification needed on frame rendering events and metrics](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1124) | Interface Discussion / Triage Points | 10d | 2026-12-08 | 0 | — |
 | [#1136 AVClock fetch time when stream is paused or flushed.](https://github.com/rdkcentral/rdk-halif-aidl/discussions/1136) | General | 4d | 2026-12-15 | 2 | — |
