@@ -1,6 +1,6 @@
 # Release heatmap
 
-_Generated 2026-12-22 17:30 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
+_Generated 2026-12-22 17:42 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
 
 **How to read it.** A row is a component, grouped by priority. A column is a due date; **No date** is a milestone without one, **Triage required** is no milestone. A cell lists its issues, most urgent first, each with its open PRs below it, marked ↳. Only a PR shows a change class: an arrow and its letter in the class's colour, then its review state; the badge links to the PR.
 
@@ -56,9 +56,9 @@ Worked on after P1.
 
 | Component | Devices | ⚠️ 2026‑12‑18<br>overdue&nbsp;&nbsp; | 2026‑12‑28&nbsp;&nbsp; | 2027‑01‑14&nbsp;&nbsp; | 2027‑02‑14&nbsp;&nbsp; | Triage required&nbsp;&nbsp; | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 🟢 ⬜ Broadcast<br>Version: ![0.1.0.0](https://img.shields.io/badge/0.1.0.0-0969da) | STB, TV | 🟩<br>[![#913 documentation, P2](https://img.shields.io/badge/P2-%23913-c2e0c6?labelColor=0969da)](https://github.com/rdkcentral/rdk-halif-aidl/issues/913)<br>[![PR 1092 Documentation approved](https://img.shields.io/badge/%E2%86%B3%20D-approved-1a7f37?labelColor=6e7781)](https://github.com/rdkcentral/rdk-halif-aidl/pull/1092) | · | · | · | ⬜<br>[![#1144 Interface Change, not prioritised](https://img.shields.io/badge/P%3F-%231144-fbca04?labelColor=d0d7de)](https://github.com/rdkcentral/rdk-halif-aidl/issues/1144) | 2 |
+| 🟢 ⬜ Broadcast<br>Version: ![0.1.0.0](https://img.shields.io/badge/0.1.0.0-0969da) | STB, TV | · | · | · | · | ⬜<br>[![#1144 Interface Change, not prioritised](https://img.shields.io/badge/P%3F-%231144-fbca04?labelColor=d0d7de)](https://github.com/rdkcentral/rdk-halif-aidl/issues/1144) | 1 |
 | 🟢 🟩 Deep Sleep<br>Version: ![0.1.1.0](https://img.shields.io/badge/0.1.1.0-0969da) | STB, TV | 🟩<br>[![#944 documentation, P1](https://img.shields.io/badge/P1-%23944-c2e0c6?labelColor=bc4c00)](https://github.com/rdkcentral/rdk-halif-aidl/issues/944) | · | · | · | · | 1 |
-| **Tickets** |  | **2** | **0** | **0** | **0** | **1** | **3** |
+| **Tickets** |  | **1** | **0** | **0** | **0** | **1** | **2** |
 
 ## P3 – Low priority
 
