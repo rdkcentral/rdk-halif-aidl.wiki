@@ -1,6 +1,6 @@
 # Release heatmap
 
-_Generated 2026-12-23 14:42 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
+_Generated 2026-12-23 14:45 UTC by [`scripts/release_heatmap.py`](https://github.com/rdkcentral/rdk-halif-aidl/blob/develop/scripts/release_heatmap.py) from the open issues and the [halif_aidl](https://github.com/orgs/rdkcentral/projects/41) project. It updates itself when a ticket changes; do not edit it by hand._
 
 **How to read it.** A row is a component, grouped by priority. A column is a due date; **No date** is a milestone without one, **Triage required** is no milestone. A cell lists its issues, most urgent first, each with its open PRs below it, marked ↳. Only a PR shows a change class: an arrow and its letter in the class's colour, then its review state; the badge links to the PR.
 
