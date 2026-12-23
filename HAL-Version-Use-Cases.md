@@ -448,7 +448,7 @@ flowchart LR
 | <a id="bld-1"></a>BLD-1 | Each layer **MUST** build from its own versions manifest. The manifest is identifiable and reproducible: the released cohort at a repo tag. | 14 | Met |
 | <a id="bld-2"></a>BLD-2 | The closure **MUST** build every `(component, version)` a dependent links, one `lib<comp>-v<ver>-cpp.so` per version, installed under that layer's mount. | 14, 15 | Met |
 | <a id="bld-3"></a>BLD-3 | Client and server **MUST** each be buildable and testable in isolation against a chosen version, without the other side or a full product build. | 1 | Met |
-| <a id="bld-4"></a>BLD-4 | A common integration build **MUST** build MW and vendor against one baseline and call every interface over binder. | 4, 5 | Gap [#817](https://github.com/rdkcentral/rdk-halif-aidl/issues/817), [#815](https://github.com/rdkcentral/rdk-halif-aidl/issues/815) |
+| <a id="bld-4"></a>BLD-4 | A common integration build **MUST** build MW and vendor against one baseline and call every interface over binder. | 4, 5 | Met by the [unified VTS](https://github.com/rdkcentral/rdk-halif-aidl-unified-vts) |
 | <a id="bld-5"></a>BLD-5 | Each layer **MUST** resolve its own libraries at runtime (per-layer `RUNPATH`). | 14 | Met |
 | <a id="bld-6"></a>BLD-6 | The alignment in [CON-2](#con-2) **MUST** be checked with `halcompat::isCompatible()`, so a mismatch is reported, not found by failure. | 6, 12 | Met |
 | <a id="bld-7"></a>BLD-7 | Development builds (CI and merges to `develop`) **MAY** build any revision, pre-release and `current/` included. They are the development cycle and release nothing. | 16 | Met |
